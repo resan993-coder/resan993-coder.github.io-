@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ly.pharmacyhub.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ly.pharmacyhub.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '3.0-local'
+    }
+}
