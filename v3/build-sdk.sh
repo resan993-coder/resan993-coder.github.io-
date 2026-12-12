@@ -8,7 +8,7 @@ for p in "$TOOLS/aapt2" "$TOOLS/d8" "$TOOLS/zipalign" "$TOOLS/apksigner" "$JAR";
 rm -rf out
 mkdir -p out/classes out/dex
 # Manifest attributes normally injected by Gradle.
-sed 's/<manifest xmlns:android=/<manifest package="ly.pharmacyhub.online" android:versionCode="5" android:versionName="4.0-pilot" xmlns:android=/' app/src/main/AndroidManifest.xml > out/AndroidManifest.xml
+sed 's/<manifest xmlns:android=/<manifest package="ly.pharmacyhub.publiccatalog" android:versionCode="6" android:versionName="4.1-free" xmlns:android=/' app/src/main/AndroidManifest.xml > out/AndroidManifest.xml
 "$TOOLS/aapt2" compile --dir app/src/main/res -o out/res.zip
 "$TOOLS/aapt2" link -I "$JAR" --manifest out/AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 34 -A app/src/main/assets -o out/unsigned.apk out/res.zip
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -d out/classes $(find app/src/main/java -name '*.java')
@@ -16,8 +16,8 @@ javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -d out/classes $
 (cd out/dex && zip -q ../unsigned.apk classes*.dex)
 "$TOOLS/zipalign" -f 4 out/unsigned.apk out/aligned.apk
 keytool -genkeypair -keystore out/test.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Pharmacy Hub Test,O=Development,C=LY' -noprompt
-"$TOOLS/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/PharmacyPriceHub-v4-pilot.apk out/aligned.apk
-"$TOOLS/apksigner" verify --verbose --print-certs out/PharmacyPriceHub-v4-pilot.apk
-"$TOOLS/zipalign" -c 4 out/PharmacyPriceHub-v4-pilot.apk
-"$TOOLS/aapt2" dump badging out/PharmacyPriceHub-v4-pilot.apk
-unzip -t out/PharmacyPriceHub-v4-pilot.apk
+"$TOOLS/apksigner" sign --ks out/test.jks --ks-pass pass:android --key-pass pass:android --out out/PharmacyPriceHub-v4.1-Free.apk out/aligned.apk
+"$TOOLS/apksigner" verify --verbose --print-certs out/PharmacyPriceHub-v4.1-Free.apk
+"$TOOLS/zipalign" -c 4 out/PharmacyPriceHub-v4.1-Free.apk
+"$TOOLS/aapt2" dump badging out/PharmacyPriceHub-v4.1-Free.apk
+unzip -t out/PharmacyPriceHub-v4.1-Free.apk
