@@ -1,8 +1,8 @@
-name: Build Pharmacy Hub v3 APK
+name: Build Pharmacy Hub v4 online pilot
 on:
   workflow_dispatch:
   push:
-    branches: [pharmacy-hub-v3-android]
+    branches: [pharmacy-hub-v4-online]
     paths: ['v3/READY']
 permissions:
   contents: read
@@ -23,19 +23,23 @@ jobs:
             test -x "$SDKMANAGER"
             "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
           fi
+      - name: Verify bundled JavaScript syntax
+        run: |
+          python3 -c 'import pathlib; s=pathlib.Path("v3/app/src/main/assets/index.html").read_text(); pathlib.Path("/tmp/hub.js").write_text(s.split("<script>",1)[1].split("</script>",1)[0])'
+          node --check /tmp/hub.js
       - name: Compile and verify APK directly with SDK
         run: bash v3/build-sdk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: PharmacyPriceHub-v3.1-test
-          path: v3/out/PharmacyPriceHub-v3.1-test.apk
+          name: PharmacyPriceHub-v4-pilot
+          path: v3/out/PharmacyPriceHub-v4-pilot.apk
           if-no-files-found: error
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Test offline Android launch
+      - name: Test online Android login screen
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -47,7 +51,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: PharmacyHub-v3.1-launch-evidence
+          name: PharmacyHub-v4-login-evidence
           path: |
             v3/out/ui-*.xml
             v3/out/screen-*.png
