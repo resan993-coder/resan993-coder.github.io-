@@ -46,12 +46,12 @@ public class MainActivity extends Activity {
     final class Bridge {
         @JavascriptInterface public void saveFile(String name,String content,String mime) {
             if(content==null||content.length()>85_000_000)return;
-            runOnUiThread(()->{
+            runOnUiThread(new Runnable(){ @Override public void run(){
                 if(pendingContent!=null){Toast.makeText(MainActivity.this,"An export is already open",Toast.LENGTH_SHORT).show();return;}
                 pendingContent=content;
                 Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType(mime);i.putExtra(Intent.EXTRA_TITLE,name);
                 try{startActivityForResult(i,SAVE);}catch(Exception e){pendingContent=null;Toast.makeText(MainActivity.this,"Cannot open file picker",Toast.LENGTH_LONG).show();}
-            });
+            }});
         }
     }
     @Override protected void onActivityResult(int req,int result,Intent data){
@@ -59,5 +59,5 @@ public class MainActivity extends Activity {
         if(req==PICK&&chooser!=null){chooser.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));chooser=null;}
         if(req==SAVE){String content=pendingContent;pendingContent=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&content!=null){try(OutputStream o=getContentResolver().openOutputStream(data.getData(),"wt")){if(o==null)throw new Exception("Cannot open destination");o.write(content.getBytes(StandardCharsets.UTF_8));Toast.makeText(this,"Export saved",Toast.LENGTH_SHORT).show();}catch(Exception e){Toast.makeText(this,"Export failed: "+e.getMessage(),Toast.LENGTH_LONG).show();}}}
     }
-    @Override public void onBackPressed(){view.evaluateJavascript("document.getElementById('modal').open ? (closeModal(), true) : false",x->{if(!"true".equals(x))finish();});}
+    @Override public void onBackPressed(){view.evaluateJavascript("document.getElementById('modal').open ? (closeModal(), true) : false",new ValueCallback<String>() { @Override public void onReceiveValue(String x) { if(!"true".equals(x))finish(); }});}
 }
