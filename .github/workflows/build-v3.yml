@@ -27,6 +27,28 @@ jobs:
         run: bash v3/build-sdk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: PharmacyPriceHub-v3-test
-          path: v3/out/PharmacyPriceHub-v3-test.apk
+          name: PharmacyPriceHub-v3.1-test
+          path: v3/out/PharmacyPriceHub-v3.1-test.apk
           if-no-files-found: error
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test offline Android launch
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash v3/smoke-test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PharmacyHub-v3.1-launch-evidence
+          path: |
+            v3/out/ui-*.xml
+            v3/out/screen-*.png
+          if-no-files-found: warn
