@@ -1,8 +1,8 @@
-name: Build Pharmacy Hub Editable v4.2
+name: Build Pharmacy Hub Online v4.4
 on:
   workflow_dispatch:
   push:
-    branches: [pharmacy-hub-v4-editable]
+    branches: [pharmacy-hub-v4-shared]
     paths: ['v3/READY']
 permissions:
   contents: read
@@ -27,19 +27,39 @@ jobs:
         run: |
           python3 -c 'import pathlib; s=pathlib.Path("v3/app/src/main/assets/index.html").read_text(); pathlib.Path("/tmp/hub.js").write_text(s.split("<script>",1)[1].split("</script>",1)[0])'
           node --check /tmp/hub.js
+      - name: Test live API and password setup rejection
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,json,urllib.request,urllib.error
+          s=pathlib.Path("v3/app/src/main/assets/index.html").read_text()
+          key=json.loads(re.search(r'const PUBLIC_KEY=([^;]+);',s)[1])
+          root="https://nitbotlsdbfsqpfvjziv.supabase.co"
+          def req(path,body=None,method=None):
+              r=urllib.request.Request(root+path,data=None if body is None else json.dumps(body).encode(),headers={"apikey":key,"Content-Type":"application/json"},method=method)
+              try:
+                  with urllib.request.urlopen(r,timeout=30) as a: return a.status,json.load(a)
+              except urllib.error.HTTPError as e: return e.code,json.load(e)
+          status,data=req("/rest/v1/phub_v4_staff_catalog?id=eq.main&select=revision,document")
+          assert status==200 and len(data)==1 and len(data[0]["document"]["products"])==273,(status,"catalog read")
+          status,data=req("/functions/v1/pharmacy-editor",{"action":"setup","code":"0"*48,"password":"invalid-test-password-123"})
+          assert status==403,(status,data.get("message"))
+          status,data=req("/rest/v1/phub_v4_staff_catalog?id=eq.nonexistent",{"revision":2},method="PATCH")
+          assert status in (401,403),(status,"anonymous update rejection")
+          print("Public API access, invalid setup code rejection and anonymous update denial passed")
+          PY
       - name: Compile and verify APK directly with SDK
         run: bash v3/build-sdk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: PharmacyPriceHub-v4.2-Editable
-          path: v3/out/PharmacyPriceHub-v4.2-Editable.apk
+          name: PharmacyPriceHub-v4.4-Online
+          path: v3/out/PharmacyPriceHub-v4.4-Online.apk
           if-no-files-found: error
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Test editable Android catalog and live download
+      - name: Test online Android catalog and password-only editor
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -51,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: PharmacyHub-v4.2-editable-evidence
+          name: PharmacyHub-v4.4-online-evidence
           path: |
             v3/out/ui-*.xml
             v3/out/screen-*.png
