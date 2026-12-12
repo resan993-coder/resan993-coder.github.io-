@@ -22,14 +22,14 @@ public class MainActivity extends Activity {
         WebSettings s=view.getSettings();
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false); s.setAllowContentAccess(true);
-        s.setBlockNetworkLoads(true); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setBlockNetworkLoads(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         view.addJavascriptInterface(new Bridge(),"AndroidHub");
         view.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){return true;}
         });
         view.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onConsoleMessage(ConsoleMessage message){
-                if(message.message().startsWith("HUB_READY") || message.messageLevel()==ConsoleMessage.MessageLevel.ERROR) android.util.Log.i("PharmacyHub",message.message());
+                if(message.message().startsWith("HUB_") || message.messageLevel()==ConsoleMessage.MessageLevel.ERROR) android.util.Log.i("PharmacyHub",message.message());
                 return true;
             }
             @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> cb,FileChooserParams p){
