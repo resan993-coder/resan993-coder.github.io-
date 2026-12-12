@@ -3,10 +3,10 @@ android {
     namespace 'ly.pharmacyhub.app'
     compileSdk 35
     defaultConfig {
-        applicationId 'ly.pharmacyhub.publiccatalog'
+        applicationId 'ly.pharmacyhub.editable'
         minSdk 26
         targetSdk 34
-        versionCode 6
-        versionName '4.1-free'
+        versionCode 7
+        versionName '4.2-editable'
     }
 }
