@@ -14,9 +14,9 @@ vm.runInContext(js,ctx);
  const pub=publicDocument(state);if(pub.products[0].notes||pub.sources.length!==2||pub.prices.some(q=>q.type!=='sale'||q.verified||q.notes))throw Error('privacy projection');
  const cols=['id',...fields.map(([k])=>k),'new_sale_price','archive'];
  const line=[p.id,...fields.map(([k])=>k==='brand'?'renamed test':p[k]||''),'17.125','no'];
- const t=cols.join('\\\\t')+'\\\\n'+line.join('\\\\t');
+ const t=cols.join(String.fromCharCode(9))+String.fromCharCode(10)+line.join(String.fromCharCode(9));
  const plan=buildEditPlan(t,state);if(plan.length!==1||plan[0].price!==17.125||plan[0].patch.brand!=='renamed test')throw Error('bulk edit');
- try{buildEditPlan(t+'\\\\n'+line.join('\\\\t'),state);throw Error('duplicate accepted')}catch(e){if(e.message==='duplicate accepted')throw e}
+ try{buildEditPlan(t+String.fromCharCode(10)+line.join(String.fromCharCode(9)),state);throw Error('duplicate accepted')}catch(e){if(e.message==='duplicate accepted')throw e}
  if(state.products[0].brand==='renamed test')throw Error('preview mutated state');
  let sent;shared=cleanBackup(pub);state=shared;sharedRevision=1;syncError=false;mode='shared';db=null;
  request=async(path,opts)=>{sent=JSON.parse(opts.body);return [{revision:2,document:sent.document}]};
