@@ -22,26 +22,32 @@ public class MainActivity extends Activity {
         WebSettings s=view.getSettings();
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false); s.setAllowContentAccess(true);
-        s.setBlockNetworkLoads(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setBlockNetworkLoads(true); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         view.addJavascriptInterface(new Bridge(),"AndroidHub");
         view.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){return true;}
-            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r){
-                Uri u=r.getUrl();
-                if ("https".equals(u.getScheme()) && "hub.local".equals(u.getHost()) && "/index.html".equals(u.getPath())) {
-                    try {return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));}catch(Exception ignored){}
-                }
-                return null;
-            }
         });
         view.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onConsoleMessage(ConsoleMessage message){
+                if(message.message().startsWith("HUB_READY") || message.messageLevel()==ConsoleMessage.MessageLevel.ERROR) android.util.Log.i("PharmacyHub",message.message());
+                return true;
+            }
             @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> cb,FileChooserParams p){
                 if(chooser!=null)chooser.onReceiveValue(null);chooser=cb;
                 try{startActivityForResult(p.createIntent(),PICK);}catch(Exception e){chooser.onReceiveValue(null);chooser=null;}
                 return true;
             }
         });
-        view.loadUrl("https://hub.local/index.html");
+        try (java.io.InputStream input = getAssets().open("index.html");
+             java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream()) {
+            byte[] bytes = new byte[8192]; int count;
+            while ((count=input.read(bytes))!=-1) buffer.write(bytes,0,count);
+            view.loadDataWithBaseURL("https://hub.local/index.html",buffer.toString("UTF-8"),"text/html","UTF-8",null);
+        } catch (Exception e) {
+            android.util.Log.e("PharmacyHub","Unable to load bundled application",e);
+            android.widget.TextView error = new android.widget.TextView(this);
+            error.setText("Unable to load Pharmacy Hub: "+e.getMessage());setContentView(error);
+        }
     }
     final class Bridge {
         @JavascriptInterface public void saveFile(String name,String content,String mime) {
