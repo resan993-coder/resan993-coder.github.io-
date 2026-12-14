@@ -3,10 +3,10 @@ android {
     namespace 'ly.pharmacyhub.app'
     compileSdk 35
     defaultConfig {
-        applicationId 'ly.pharmacyhub.reference'
+        applicationId 'ly.pharmacyhub.guarded'
         minSdk 26
         targetSdk 34
-        versionCode 9
-        versionName '5.0-reference'
+        versionCode 10
+        versionName '5.1-guarded'
     }
 }
