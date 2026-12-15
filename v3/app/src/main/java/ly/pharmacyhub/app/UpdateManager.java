@@ -124,7 +124,7 @@ final class UpdateManager {
         if(!busy.compareAndSet(false,true))return;
         toast("Downloading verified update...");
         new Thread(new Runnable(){public void run(){
-            File tmp=new File(activity.getCacheDir(),"update.part");tmp.delete();
+            File tmp=new File(activity.getCacheDir(),"update.part.apk");tmp.delete();
             try{
                 MessageDigest digest=MessageDigest.getInstance("SHA-256");
                 HttpsURLConnection c=connect(r.url());long total=0;
