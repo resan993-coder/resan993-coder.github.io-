@@ -41,3 +41,11 @@ adb shell cat /sdcard/hub-edit.xml > v3/out/ui-edit.xml
 grep -qi 'Editing password' v3/out/ui-edit.xml
 grep -qi 'Unlock editing' v3/out/ui-edit.xml
 adb exec-out screencap -p > v3/out/screen-edit.png
+
+# The app must contact the actual release channel without showing a login.
+for ((i=0;i<25;i++)); do
+ adb logcat -d -s PharmacyHub:I > /tmp/hub-update.log
+ if grep -q 'HUB_UPDATE_CURRENT installed=' /tmp/hub-update.log; then break; fi
+ sleep 2
+done
+grep 'HUB_UPDATE_CURRENT installed=' /tmp/hub-update.log
