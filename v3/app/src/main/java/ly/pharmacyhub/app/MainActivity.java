@@ -11,11 +11,13 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private WebView view;
+    private UpdateManager updates;
     private ValueCallback<Uri[]> chooser;
     private String pendingContent;
     private static final int PICK=701, SAVE=702;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
+        updates=new UpdateManager(this);
         getWindow().setStatusBarColor(0xff00695e);
         getWindow().setNavigationBarColor(0xff00695e);
         view = new WebView(this); setContentView(view);
@@ -43,6 +45,7 @@ public class MainActivity extends Activity {
             byte[] bytes = new byte[8192]; int count;
             while ((count=input.read(bytes))!=-1) buffer.write(bytes,0,count);
             view.loadDataWithBaseURL("https://hub.local/index.html",buffer.toString("UTF-8"),"text/html","UTF-8",null);
+            view.postDelayed(new Runnable(){public void run(){updates.check(false);}},1500);
         } catch (Exception e) {
             android.util.Log.e("PharmacyHub","Unable to load bundled application",e);
             android.widget.TextView error = new android.widget.TextView(this);
@@ -50,6 +53,7 @@ public class MainActivity extends Activity {
         }
     }
     final class Bridge {
+        @JavascriptInterface public void checkForUpdates(){runOnUiThread(new Runnable(){public void run(){updates.check(true);}});}
         @JavascriptInterface public void saveFile(String name,String content,String mime) {
             if(content==null||content.length()>85_000_000)return;
             runOnUiThread(new Runnable(){ @Override public void run(){
@@ -62,6 +66,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int req,int result,Intent data){
         super.onActivityResult(req,result,data);
+        if(req==UpdateManager.INSTALL_PERMISSION){updates.permissionResult();return;}
         if(req==PICK&&chooser!=null){chooser.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));chooser=null;}
         if(req==SAVE){String content=pendingContent;pendingContent=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&content!=null){try(OutputStream o=getContentResolver().openOutputStream(data.getData(),"wt")){if(o==null)throw new Exception("Cannot open destination");o.write(content.getBytes(StandardCharsets.UTF_8));Toast.makeText(this,"Export saved",Toast.LENGTH_SHORT).show();}catch(Exception e){Toast.makeText(this,"Export failed: "+e.getMessage(),Toast.LENGTH_LONG).show();}}}
     }
