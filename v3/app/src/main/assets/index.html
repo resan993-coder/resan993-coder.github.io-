@@ -47,8 +47,9 @@ function unlockScreen(){
  $('main').innerHTML='<h1>'+tr('Edit catalog','تعديل القائمة')+'</h1><div class="panel stack"><p>'+tr('Editing is locked to prevent accidental changes. Browsing remains free.','التعديل مقفل لمنع التغييرات بالخطأ. التصفح مجاني.')+'</p><form id="editUnlock" class="stack"><label>'+tr('Editing password','كلمة مرور التعديل')+'<input id="editPass" type="password" autocomplete="off" required></label><button class="primary">'+tr('Unlock editing','فتح التعديل')+'</button><p id="unlockError" role="alert"></p></form></div>';
  $('editUnlock').onsubmit=e=>{e.preventDefault();const pass=$('editPass').value.trim().toLowerCase();$('editPass').value='';if(pass!=='12345asd'){$('unlockError').textContent=tr('Incorrect password','كلمة المرور غير صحيحة');return}unlocked=true;editView='products';render();console.log('HUB_EDIT_UNLOCKED')};
 }
+function checkForAppUpdates(){if(globalThis.AndroidHub?.checkForUpdates)AndroidHub.checkForUpdates();else toast(tr('Updates are available in the installed Android application.','التحديثات متاحة في تطبيق أندرويد المثبت.'))}
 function browsingSettings(){
- $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><p>'+esc(editStatus())+'</p><button onclick="pullShared(false)">'+tr('Refresh shared prices','تحديث الأسعار المشتركة')+'</button><button onclick="changeMode()">'+tr(mode==='shared'?'Open My pharmacy':'Open shared reference',mode==='shared'?'فتح صيدليتي':'فتح المرجع المشترك')+'</button><button onclick="setTab(\'sources\')">'+tr('Suppliers & costs','الموردون والتكاليف')+'</button><button onclick="setTab(\'edit\')">'+tr('Editing & database tools','التعديل وأدوات البيانات')+'</button></div><p class="muted">'+tr('v5.1 · Price reference only. Editing lock prevents accidental changes.','الإصدار 5.1 · مرجع أسعار فقط. القفل يمنع التغييرات بالخطأ.')+'</p>';
+ $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><p>'+esc(editStatus())+'</p><button onclick="checkForAppUpdates()">'+tr('Check for app updates','التحقق من تحديث التطبيق')+'</button><button onclick="pullShared(false)">'+tr('Refresh shared prices','تحديث الأسعار المشتركة')+'</button><button onclick="changeMode()">'+tr(mode==='shared'?'Open My pharmacy':'Open shared reference',mode==='shared'?'فتح صيدليتي':'فتح المرجع المشترك')+'</button><button onclick="setTab(\'sources\')">'+tr('Suppliers & costs','الموردون والتكاليف')+'</button><button onclick="setTab(\'edit\')">'+tr('Editing & database tools','التعديل وأدوات البيانات')+'</button></div><p class="muted">'+tr('v5.2 · Price reference only. Editing lock prevents accidental changes.','الإصدار 5.2 · مرجع أسعار فقط. القفل يمنع التغييرات بالخطأ.')+'</p>';
 }
 function render(){
  state.settings.lang=language;document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';$('title').textContent=mode==='shared'?'Pharmacy Price Hub':state.settings.name;$('offline').textContent=editStatus();$('lang').textContent=tr('العربية','English');
@@ -202,13 +203,13 @@ async function pullShared(quiet=false){
  if(mode==='shared'&&$('modal').open){if(!quiet)toast(tr('Close the editor before refreshing','أغلق المحرر قبل التحديث'));return}
  shared=next;sharedRevision=rows[0].revision;lastSync=new Date().toISOString();syncError=false;if(mode==='shared')state=shared;
  try{await persist()}catch{}if(mode==='shared'){if(changed||!quiet)render();else $('offline').textContent=editStatus()}
- console.log('HUB_V51_ONLINE products='+shared.products.length+' revision='+sharedRevision);
+ console.log('HUB_V52_ONLINE products='+shared.products.length+' revision='+sharedRevision);
  }catch(e){syncError=true;if(mode==='shared')$('offline').textContent=editStatus();if(!quiet)toast(tr('Offline copy retained; refresh before shared edits','تم الاحتفاظ بالنسخة المحلية؛ حدّث قبل التعديل'));console.log('HUB_V5_SYNC_ERROR '+e.message)}finally{pulling=false}
 }
 async function init(){
  shared=seed();local=seed();state=shared;
  try{db=await openDB();const x=await load();if(x?.v===5){shared=cleanBackup(x.shared);local=cleanBackup(x.local);sharedRevision=Number(x.sharedRevision)||0;lastSync=x.lastSync||null;language=x.language==='ar'?'ar':'en';favorites=Array.isArray(x.favorites)?x.favorites:[];recent=Array.isArray(x.recent)?x.recent:[];mode=x.mode==='private'?'private':'shared'}else local=seed();state=mode==='shared'?shared:local;state.settings.lang=language;await persist()}catch(e){console.warn('Local storage unavailable',e.message)}
- render();console.log('HUB_V51_READY products='+state.products.length);pullShared(true);
+ render();console.log('HUB_V52_READY products='+state.products.length);pullShared(true);
  setInterval(()=>{if(mode==='shared'&&tab!=='edit'&&!$('modal').open&&document.activeElement!==$('q'))pullShared(true)},60000)
 }
 init();
