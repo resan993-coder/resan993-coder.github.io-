@@ -67,3 +67,44 @@ for ((i=0;i<25;i++)); do
 done
 grep 'HUB_UPDATE_CURRENT installed=' /tmp/hub-public.log || grep 'HUB_UPDATE_CURRENT installed=' /tmp/hub-update.log
 
+# Exercise real Android camera preview, manual fallback, and returning to the same WebView.
+tap_nav 0
+wait_screen 'HUB_SCREEN tab=search unlocked=false'
+adb shell pm grant "$PKG" android.permission.CAMERA
+adb logcat -c
+python3 - <<'PYTAP'
+import re,subprocess,xml.etree.ElementTree as ET
+root=ET.parse('v3/out/ui-public.xml').getroot()
+v=next(n for n in root.iter('node') if n.get('class')=='android.webkit.WebView')
+x1,y1,x2,y2=map(int,re.findall(r'\d+',v.get('bounds')))
+d=int(re.findall(r'(?:Override|Physical) density: (\d+)',subprocess.check_output(['adb','shell','wm','density'],text=True))[-1])/160
+x=round(x2-38*d)
+y=round(y1+108*d)
+for n in root.iter('node'):
+ if 'Scan barcode' in [n.get('content-desc'),n.get('text')]:
+  a,b,c,e=map(int,re.findall(r'\d+',n.get('bounds')))
+  x,y=(a+c)//2,(b+e)//2
+  break
+subprocess.check_call(['adb','shell','input','tap',str(x),str(y)])
+PYTAP
+sleep 3
+adb exec-out screencap -p > v3/out/screen-scanner.png
+wait_screen 'HUB_CAMERA_FRAME'
+adb shell uiautomator dump /sdcard/hub-scanner.xml
+adb shell cat /sdcard/hub-scanner.xml > v3/out/ui-scanner.xml
+python3 - <<'PYTYPE'
+import re,subprocess,xml.etree.ElementTree as ET
+root=ET.parse('v3/out/ui-scanner.xml').getroot()
+n=next(n for n in root.iter('node') if n.get('text','').lower()=='type code')
+a,b,c,d=map(int,re.findall(r'\d+',n.get('bounds')))
+subprocess.check_call(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)])
+PYTYPE
+sleep 1
+adb shell input text 4006381333931
+adb shell input keyevent KEYCODE_ENTER
+wait_screen 'HUB_SCAN_LOOKUP'
+sleep 1
+adb exec-out screencap -p > v3/out/screen-lookup.png
+adb shell pidof "$PKG"
+if adb logcat -d -s AndroidRuntime:E | grep -q 'FATAL EXCEPTION'; then exit 1; fi
+echo 'PASS camera frame, type barcode, bridge callback'

@@ -18,8 +18,16 @@ pathlib.Path('out/AndroidManifest.xml').write_text(s)
 PY
 "$TOOLS/aapt2" compile --dir app/src/main/res -o out/res.zip
 "$TOOLS/aapt2" link -I "$JAR" --manifest out/AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 34 -A app/src/main/assets -o out/unsigned.apk out/res.zip
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -d out/classes $(find app/src/main/java -name '*.java')
-"$TOOLS/d8" --release --min-api 26 --lib "$JAR" --output out/dex $(find out/classes -name '*.class')
+# Bundle the decoder. No Play services, model download or remote scanning.
+ZXING=out/zxing-core-3.5.4.jar
+curl --proto '=https' --fail --silent --show-error --retry 3 --max-time 90 \
+  https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.4/core-3.5.4.jar -o "$ZXING"
+echo "71de5d89341b5fcf5dd89da7f44e84d825d0e084cdf3ec77c9abe26b0f0ceb13  $ZXING" | sha256sum --check -
+mkdir -p out/test
+javac --release 8 -cp "$ZXING" -d out/test app/src/main/java/ly/pharmacyhub/app/PackDecoder.java tests/DecoderTest.java
+java -cp "out/test:$ZXING" ly.pharmacyhub.app.DecoderTest
+javac -cp "$ZXING" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -d out/classes $(find app/src/main/java -name '*.java')
+"$TOOLS/d8" --release --min-api 26 --lib "$JAR" --output out/dex "$ZXING" $(find out/classes -name '*.class')
 (cd out/dex && zip -q ../unsigned.apk classes*.dex)
 "$TOOLS/zipalign" -f 4 out/unsigned.apk out/aligned.apk
 KS=$(mktemp)

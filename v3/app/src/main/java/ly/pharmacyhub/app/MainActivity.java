@@ -14,12 +14,13 @@ public class MainActivity extends Activity {
     private UpdateManager updates;
     private ValueCallback<Uri[]> chooser;
     private String pendingContent;
-    private static final int PICK=701, SAVE=702;
+    private static final int PICK=701, SAVE=702, SCAN=703;
+    private int scanToken;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
         updates=new UpdateManager(this);
-        getWindow().setStatusBarColor(0xff00695e);
-        getWindow().setNavigationBarColor(0xff00695e);
+        getWindow().setStatusBarColor(0xff102e42);
+        getWindow().setNavigationBarColor(0xff102e42);
         view = new WebView(this); setContentView(view);
         WebSettings s=view.getSettings();
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
@@ -52,7 +53,26 @@ public class MainActivity extends Activity {
             error.setText("Unable to load Pharmacy Hub: "+e.getMessage());setContentView(error);
         }
     }
+    private void finishScan(String code) {
+        int token=scanToken;
+        scanToken=0;
+        if(token==0 || isFinishing() || isDestroyed())return;
+        String value=code==null?"null":org.json.JSONObject.quote(code);
+        view.evaluateJavascript("window.packScanned && window.packScanned("+token+","+value+")",null);
+    }
     final class Bridge {
+        @JavascriptInterface public void scanPack(int token,boolean arabic){
+            runOnUiThread(()->{
+                if(scanToken!=0||token<=0||isFinishing()||isDestroyed())return;
+                scanToken=token;
+                try{
+                    startActivityForResult(new Intent(MainActivity.this,ScannerActivity.class)
+                        .putExtra("ar",arabic),SCAN);
+                }catch(RuntimeException ex){
+                    finishScan("");
+                }
+            });
+        }
         @JavascriptInterface public void checkForUpdates(){runOnUiThread(new Runnable(){public void run(){updates.check(true);}});}
         @JavascriptInterface public void saveFile(String name,String content,String mime) {
             if(content==null||content.length()>85_000_000)return;
@@ -66,6 +86,10 @@ public class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int req,int result,Intent data){
         super.onActivityResult(req,result,data);
+        if(req==SCAN){
+            finishScan(result==RESULT_OK&&data!=null?data.getStringExtra("code"):null);
+            return;
+        }
         if(req==UpdateManager.INSTALL_PERMISSION){updates.permissionResult();return;}
         if(req==PICK&&chooser!=null){chooser.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));chooser=null;}
         if(req==SAVE){String content=pendingContent;pendingContent=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&content!=null){try(OutputStream o=getContentResolver().openOutputStream(data.getData(),"wt")){if(o==null)throw new Exception("Cannot open destination");o.write(content.getBytes(StandardCharsets.UTF_8));Toast.makeText(this,"Export saved",Toast.LENGTH_SHORT).show();}catch(Exception e){Toast.makeText(this,"Export failed: "+e.getMessage(),Toast.LENGTH_LONG).show();}}}

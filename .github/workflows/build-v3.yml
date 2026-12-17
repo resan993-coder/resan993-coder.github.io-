@@ -59,7 +59,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back emulated
           script: bash v3/smoke-test.sh
       - uses: actions/upload-artifact@v4
         if: always()
@@ -136,4 +136,3 @@ jobs:
           assert base64.b64decode(check['content'])==manifest,'Published channel verification failed'
           print('Release and update channel published:',new['versionName'])
           PY
-
