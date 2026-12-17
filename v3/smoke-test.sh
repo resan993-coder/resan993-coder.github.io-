@@ -14,38 +14,56 @@ cat /tmp/hub-public.log
 grep -q 'HUB_V52_READY products=273' /tmp/hub-public.log
 grep -q 'HUB_V52_ONLINE products=' /tmp/hub-public.log
 adb shell pidof "$PKG"
+# WebView accessibility nodes can be absent on some emulator images. Capture evidence
+# and exercise actual taps, verifying the app's own render markers via logcat.
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+sleep 4
+adb exec-out screencap -p > v3/out/screen-public.png
 adb shell uiautomator dump /sdcard/hub-ui.xml
 adb shell cat /sdcard/hub-ui.xml > v3/out/ui-public.xml
-grep -qi 'Find a price' v3/out/ui-public.xml
-grep -qi 'Browse by letter' v3/out/ui-public.xml
-if grep -qi '＋ Add' v3/out/ui-public.xml; then exit 1; fi
-if grep -qi 'Sign in' v3/out/ui-public.xml; then exit 1; fi
-adb exec-out screencap -p > v3/out/screen-public.png
-
-python3 - <<'PY'
-import xml.etree.ElementTree as ET,re,subprocess
+grep -q 'HUB_COUNTER_STORAGE_READY' /tmp/hub-public.log
+# Use the real WebView bounds (in pixels) plus density to find the bottom nav.
+tap_nav() {
+  python3 - "$1" <<'PYTAP'
+import re,sys,subprocess,xml.etree.ElementTree as ET
 root=ET.parse('v3/out/ui-public.xml').getroot()
-for n in root.iter('node'):
- t=' '.join([n.get('text',''),n.get('content-desc','')]).strip()
- if re.search(r'\bEdit\b',t,re.I) and len(t)<25:
-  v=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
-  if len(v)==4 and v[2]>v[0] and v[3]>v[1]:
-   subprocess.check_call(['adb','shell','input','tap',str((v[0]+v[2])//2),str((v[1]+v[3])//2)])
-   break
-else:
- raise SystemExit('Edit tab not found')
-PY
-sleep 2
+views=[n for n in root.iter('node') if n.get('class')=='android.webkit.WebView']
+assert views,'WebView missing from foreground hierarchy'
+x1,y1,x2,y2=map(int,re.findall(r'\d+',views[0].get('bounds')))
+density=subprocess.check_output(['adb','shell','wm','density'],text=True)
+dpi=int(re.findall(r'(?:Override|Physical) density: (\d+)',density)[-1])
+# Menu has five equal-width buttons, Search/Review/Counter/Edit/More.
+i=int(sys.argv[1]); x=round(x1+(x2-x1)*(i+0.5)/5)
+y=round(y2-28*dpi/160)
+subprocess.check_call(['adb','shell','input','tap',str(x),str(y)])
+PYTAP
+}
+wait_screen() {
+  for ((n=0;n<12;n++)); do
+    adb logcat -d -s PharmacyHub:I AndroidRuntime:E > /tmp/hub-screen.log
+    if grep -q "$1" /tmp/hub-screen.log; then return 0; fi
+    sleep 1
+  done
+  cat /tmp/hub-screen.log;return 1
+}
+adb logcat -c
+tap_nav 2
+wait_screen 'HUB_SCREEN tab=sales unlocked=false'
+adb exec-out screencap -p > v3/out/screen-counter.png
+adb shell uiautomator dump /sdcard/hub-counter.xml
+adb shell cat /sdcard/hub-counter.xml > v3/out/ui-counter.xml
+adb logcat -c
+tap_nav 3
+wait_screen 'HUB_SCREEN tab=edit unlocked=false'
+adb exec-out screencap -p > v3/out/screen-edit.png
 adb shell uiautomator dump /sdcard/hub-edit.xml
 adb shell cat /sdcard/hub-edit.xml > v3/out/ui-edit.xml
-grep -qi 'Editing password' v3/out/ui-edit.xml
-grep -qi 'Unlock editing' v3/out/ui-edit.xml
-adb exec-out screencap -p > v3/out/screen-edit.png
-
 # The app must contact the actual release channel without showing a login.
 for ((i=0;i<25;i++)); do
  adb logcat -d -s PharmacyHub:I > /tmp/hub-update.log
- if grep -q 'HUB_UPDATE_CURRENT installed=' /tmp/hub-update.log; then break; fi
+ if grep -q 'HUB_UPDATE_CURRENT installed=' /tmp/hub-public.log /tmp/hub-update.log; then break; fi
  sleep 2
 done
-grep 'HUB_UPDATE_CURRENT installed=' /tmp/hub-update.log
+grep 'HUB_UPDATE_CURRENT installed=' /tmp/hub-public.log || grep 'HUB_UPDATE_CURRENT installed=' /tmp/hub-update.log
+

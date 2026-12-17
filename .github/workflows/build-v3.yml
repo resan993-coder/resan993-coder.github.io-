@@ -33,7 +33,14 @@ jobs:
           python3 -c 'import pathlib; s=pathlib.Path("v3/app/src/main/assets/index.html").read_text(); pathlib.Path("/tmp/hub.js").write_text(s.split("<script>",1)[1].split("</script>",1)[0])'
           node --check /tmp/hub.js
       - name: Test app logic
-        run: node v3/test-v5.cjs
+        run: |
+          node v3/test-v5.cjs
+          node v3/test-counter.cjs
+      - name: Test real browser offline receipt workflow
+        run: |
+          python3 -m pip install --quiet playwright==1.51.0
+          python3 -m playwright install chromium
+          python3 v3/test-counter-browser.py
       - name: Compile and verify APK directly with SDK
         env:
           PHUB_KEYSTORE_B64: ${{ secrets.PHUB_KEYSTORE_B64 }}
@@ -61,6 +68,7 @@ jobs:
           path: |
             v3/out/ui-*.xml
             v3/out/screen-*.png
+            counter-*.png
           if-no-files-found: warn
 
       - name: Check release eligibility
@@ -127,3 +135,4 @@ jobs:
           assert base64.b64decode(check['content'])==manifest,'Published channel verification failed'
           print('Release and update channel published:',new['versionName'])
           PY
+
