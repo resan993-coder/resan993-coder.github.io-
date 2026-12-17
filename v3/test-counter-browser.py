@@ -17,6 +17,8 @@ with sync_playwright() as p:
  page.goto('http://127.0.0.1:8765/')
  expect(page.get_by_role('heading',name='Find a price')).to_be_visible()
  expect(page.locator('#results')).to_contain_text('273 items')
+ page.locator('#alphabet').click()
+ page.screenshot(path='counter-picker.png')
  page.get_by_role('button',name='A',exact=True).click()
  expect(page.locator('#results')).to_contain_text('Adol')
  page.locator('nav button').filter(has_text='Edit').click()
