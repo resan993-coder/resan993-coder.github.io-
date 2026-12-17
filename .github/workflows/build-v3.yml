@@ -119,6 +119,7 @@ jobs:
           old=json.loads(base64.b64decode(prev['content']))
           manifest=pathlib.Path('release/update.json').read_bytes()
           new=json.loads(manifest)
+          if new['signerSha256']!='9881db1bc70b63bad3f12272eea2524030b1f07ad5575d7bb8969b0e0e4b3b58': raise SystemExit('Unexpected production certificate')
           assert new['versionCode']>old['versionCode'], 'Release version must increase'
           if old['versionCode']>0:
               assert new['signerSha256']==old['signerSha256'], 'Signing certificate changed; refusing publication'
