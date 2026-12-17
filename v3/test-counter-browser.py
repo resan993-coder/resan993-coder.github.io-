@@ -90,4 +90,38 @@ with sync_playwright() as p:
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
  assert not errors,errors
  print('PASS: offline 273-item catalog, alphabetical navigation, lock, two-line receipt, exact arithmetic, reload, cash change, receipt export, Arabic.')
+ # Exercise the exact v6 storage writer and v7 reader at the same WebView origin.
+ if Path('.git').exists():
+  import subprocess,hashlib
+  commit='63e434d6e9a7335a361cf7d165344fbcae4718a8'
+  if subprocess.run(['git','cat-file','-e',commit],capture_output=True).returncode:
+   subprocess.run(['git','fetch','--depth=1','origin',commit],check=True)
+  legacy=subprocess.check_output(['git','show',commit+':v3/app/src/main/assets/index.html'])
+  assert hashlib.sha256(legacy).hexdigest()=='efab0cf2ff4d9e20c692c6b11b062e479db53908c62e1844256bee79340a40c8'
+  upgrade=browser.new_context(viewport={'width':360,'height':780},is_mobile=True,has_touch=True)
+  u=upgrade.new_page()
+  u.route('https://**',lambda r:r.abort())
+  url='http://127.0.0.1:8765/'
+  u.route(url,lambda r:r.fulfill(body=legacy,content_type='text/html; charset=utf-8'))
+  u.goto(url)
+  expect(u.locator('#results')).to_contain_text('273 items')
+  u.locator('#q').fill('Adol')
+  u.locator('.star').first.click()
+  u.locator('nav button').filter(has_text='Counter').click()
+  u.get_by_role('button',name='Manual item').click()
+  u.locator('#lineBrand').fill('Carryover');u.locator('#lineUnit').fill('pack')
+  u.locator('#linePrice').fill('5.125');u.locator('#lineCheck').check()
+  u.get_by_role('button',name='Add item').click()
+  expect(u.locator('#main .counter-hero')).to_contain_text('5.125 LYD')
+  u.unroute(url)
+  u.reload()
+  expect(u.locator('#basketBar')).to_contain_text('5.125 LYD')
+  u.locator('.tools button[aria-label="Favorites"]').click()
+  expect(u.locator('.result-card')).to_have_count(1)
+  expect(u.locator('.result-card')).to_contain_text('Adol')
+  u.locator('#basketBar').click()
+  expect(u.locator('.counter-line')).to_contain_text('Carryover')
+  assert u.locator('.counter-checkout strong').evaluate('e=>getComputedStyle(e).color')=='rgb(255, 255, 255)'
+  print('PASS v6 to v7 IndexedDB draft and favorite upgrade')
+  upgrade.close()
  browser.close()
