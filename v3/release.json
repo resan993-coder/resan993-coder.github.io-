@@ -1,6 +1,1 @@
-{
-  "versionCode": 60,
-  "versionName": "6.0",
-  "publish": true,
-  "notes": "Offline counter with confirmed selling units and prices, saved drafts, exact LYD totals, receipt history and exports. Faster cached catalog search, retained admin editing and in-app update foundation. No computer POS or inventory integration."
-}
+{"versionCode":70,"versionName":"7.0","publish":false,"notes":"Phone-first catalog, one-tap estimates, automatic draft recovery, batch unit review and Arabic cash entry."}
