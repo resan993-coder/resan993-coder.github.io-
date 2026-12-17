@@ -26,7 +26,7 @@ echo "71de5d89341b5fcf5dd89da7f44e84d825d0e084cdf3ec77c9abe26b0f0ceb13  $ZXING" 
 mkdir -p out/test
 javac --release 8 -cp "$ZXING" -d out/test app/src/main/java/ly/pharmacyhub/app/PackDecoder.java tests/DecoderTest.java
 java -cp "out/test:$ZXING" ly.pharmacyhub.app.DecoderTest
-javac -cp "$ZXING" -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -d out/classes $(find app/src/main/java -name '*.java')
+javac --release 8 -cp "$JAR:$ZXING" -encoding UTF-8 -d out/classes $(find app/src/main/java -name '*.java')
 "$TOOLS/d8" --release --min-api 26 --lib "$JAR" --output out/dex "$ZXING" $(find out/classes -name '*.class')
 (cd out/dex && zip -q ../unsigned.apk classes*.dex)
 "$TOOLS/zipalign" -f 4 out/unsigned.apk out/aligned.apk
