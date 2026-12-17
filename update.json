@@ -1,5 +1,9 @@
 {
-  "versionCode": 0,
-  "versionName": "0",
-  "notes": "No production release has been published."
+  "versionCode": 60,
+  "versionName": "6.0",
+  "notes": "Offline counter with confirmed selling units and prices, saved drafts, exact LYD totals, receipt history and exports. Faster cached catalog search, retained admin editing and in-app update foundation. No computer POS or inventory integration.",
+  "tag": "phub-v6.0",
+  "sha256": "e8a4e8c9d10549e599d886210908ad068d95eea55d790f943013f2a6e0498c9d",
+  "size": 57903,
+  "signerSha256": "9881db1bc70b63bad3f12272eea2524030b1f07ad5575d7bb8969b0e0e4b3b58"
 }
