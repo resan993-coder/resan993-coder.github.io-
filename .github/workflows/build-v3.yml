@@ -41,6 +41,7 @@ jobs:
           python3 -m pip install --quiet playwright==1.51.0
           python3 -m playwright install chromium
           python3 v3/test-counter-browser.py
+          python3 v3/test-checkout.py
       - name: Compile and verify APK directly with SDK
         env:
           PHUB_KEYSTORE_B64: ${{ secrets.PHUB_KEYSTORE_B64 }}

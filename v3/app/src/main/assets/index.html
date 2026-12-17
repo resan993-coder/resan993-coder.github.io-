@@ -115,6 +115,76 @@ nav#nav button.active{background:#e0f6ef;color:#00574e}
 #packCoverage strong{color:var(--teal)}
 #modal .dialogStatus{position:sticky;bottom:0;margin:8px 0 0;padding:12px;background:#fee9e6;color:#742623;border-radius:12px}
 @media(max-width:380px){#main .counter-search input{font-size:14px}#main .counter-search button:not(.scanBtn){max-width:85px}#main .hunt input.search{padding-inline:8px}}
+:root{--mint:#e0f5ed;--leaf:#006358;--hint:#855111;--cream:#fff1d7}
+#main #saleTabs{grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;gap:4px}
+#main #saleTabs button{font-size:14px;min-width:0;font-weight:650;padding:6px 2px;min-height:40px}
+#main #saleTabs button:not(.chosen){color:var(--muted)}
+#main #saleTabs .chosen{background:#11394a;color:white}
+#main:has(#tillFoot){padding-bottom:calc(174px + env(safe-area-inset-bottom))}
+#tillSearch{position:sticky;top:0;background:#f2f6f8;z-index:2;padding:4px 0}
+#tillSearch .counter-search{margin:0}
+#tillSearch #counterQ{font-size:16px;height:46px;padding-inline:10px}
+#tillSearch #counterResults{max-height:40dvh;overflow-y:auto;overscroll-behavior:contain}
+.pairRow,.lineActions,.lineInfo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pairRow>*{min-width:0;overflow-wrap:anywhere}
+#main #saleHeading{min-height:44px;font-size:14px;color:var(--muted);margin-top:5px}
+#holdBasket{background:transparent;color:var(--teal);border:none;font-weight:700;display:flex;align-items:center;gap:5px;padding-inline:8px}
+#main #scanNotice{margin:2px 0 9px;background:var(--mint);color:var(--leaf);padding:5px 8px 5px 12px;font-size:14px}
+#main #scanNotice small,#main #scanNotice button{color:var(--leaf)}
+#main #scanNotice button{font-size:14px;border:0;font-weight:700;padding-inline:8px}
+#main article.counter-line{border-radius:16px;gap:12px;padding:14px 13px;margin:8px 0;border:1px solid var(--line)}
+.lineInfo{align-items:flex-start;gap:6px}
+.lineInfo>div{min-width:0;overflow-wrap:anywhere;flex:1}
+.lineInfo>div>strong{font-size:16px}
+.lineInfo>b{font-size:17px;max-width:43%;overflow-wrap:anywhere;color:var(--teal);font-variant-numeric:tabular-nums}
+.lineInfo small{color:var(--muted);font-size:13px}
+.needsUnit{background:var(--cream);color:var(--hint);padding:2px 5px;border-radius:5px;display:inline-block;font-size:11px;font-weight:700}
+#main .counter-qty{gap:0;border-radius:13px;overflow:hidden;background:var(--mint)}
+#main .counter-qty button{font-weight:600;font-size:20px;padding:0;min-height:44px;border:0;color:var(--leaf);background:transparent}
+#main .counter-qty button.amount{font-size:16px;min-width:34px}
+#main .lineActions{gap:0}
+#main .lineActions button{border:0;background:transparent;color:var(--teal);font-size:14px;font-weight:650;padding-inline:6px}
+#main .lineActions .removeLine{font-size:23px;min-width:42px;font-weight:500;color:var(--muted)}
+#main #tillFoot{position:fixed;bottom:calc(75px + env(safe-area-inset-bottom));margin:0 auto;inset-inline:10px;max-width:820px;box-shadow:0 3px 16px #05293322;z-index:3;gap:10px;padding:12px 14px}
+#tillFoot>div{min-width:0}
+#main #tillFoot .primary{min-width:38%;min-height:48px;border-radius:12px;font-size:16px}
+#main #tillFoot strong{font-size:22px;display:block;line-height:1.3;font-variant-numeric:tabular-nums}
+#main #tillFoot small{display:block;line-height:1.4}
+.blankBasket{display:grid;justify-items:center;text-align:center;padding:18px 14px 22px;border:1px dashed var(--line);border-radius:17px;background:var(--paper);margin:10px auto}
+.blankBasket p{color:var(--muted);font-size:14px;margin:8px auto;max-width:30ch}
+.basketMark{display:grid;place-items:center;border-radius:15px;width:48px;height:48px;background:var(--mint);color:var(--leaf);margin-bottom:10px}
+.blankBasket button{margin-top:10px;color:var(--teal);font-weight:650}
+.parked{border:1px solid var(--line);display:grid;width:100%;gap:9px;text-align:start;margin-bottom:10px;padding:14px;background:var(--paper);border-radius:16px}
+.parked .pairRow b:last-child,.parked .pairRow strong{color:var(--teal)}
+.parked .summaryNames,.hint{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+#modal:has(#finishSale){border-radius:22px;padding:14px 16px;max-height:94dvh}
+#modal:has(#finishSale)>div h2{margin:0;font-size:22px}
+#finishSale{display:grid;gap:12px;min-width:0;margin-top:10px;grid-template-columns:minmax(0,1fr)}
+.saleTotal{border-radius:15px;background:#11394a;color:#fff;padding:14px 16px;display:grid;gap:4px;font-size:14px}
+.saleTotal .pairRow,.saleTotal small{color:#c3ede0}
+.saleTotal strong{font-weight:750;font-size:30px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.approved{border-bottom:1px solid var(--line);padding-bottom:8px}
+.approved summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--teal);padding:6px 0}
+.approved .pairRow{font-size:14px;margin-block:9px}
+#finishSale #batch:empty{display:none}
+#finishSale .checkPrompt{color:var(--hint);margin:0 0 10px;font-size:14px;font-weight:700}
+#finishSale fieldset.priceCheck{margin:0 0 10px;padding:10px 12px;min-width:0;border:1px solid var(--line);border-radius:14px}
+.priceCheck legend{max-width:100%;overflow-wrap:anywhere;font-weight:700}
+.priceCheck small{display:block;overflow-wrap:anywhere;font-size:12px}
+.priceCheck .pair{margin-top:8px}
+#finishSale .method{display:flex;justify-content:space-between;flex-direction:row;align-items:center}
+#finishSale label{font-size:14px;margin:0}
+#finishSale input,#finishSale select{font-size:16px;border-radius:10px;padding:10px;min-height:46px}
+#finishSale select{width:55%}
+#cashChange:not(:empty){font-size:17px;font-weight:bold;padding-top:8px;color:var(--teal);overflow-wrap:anywhere}
+#cashChange.warn:not(:empty){color:var(--hint)}
+#saveReceipt{min-height:50px;border-radius:13px;font-size:17px;background:#007265;color:white}
+@media(max-width:350px){#main .counter-qty button{min-width:37px}#main .lineActions button{font-size:13px}#main #tillFoot strong{font-size:19px}#main #tillFoot .primary{font-size:15px;padding-inline:10px}}
+@media(prefers-color-scheme:dark){
+ :root{--mint:#173f41;--leaf:#9df4dc;--cream:#503821;--hint:#ffce8e}
+ #tillSearch{background:#102331}
+ #main #saleTabs .chosen{background:#a1efd6;color:#0f3544}
+}
 </style><body><header><div><strong id="title">Pharmacy Price Hub</strong><div class="muted" id="offline">● Offline · LYD</div></div><button id="lang" onclick="switchLang()">العربية</button></header><main id="main"><p>Opening local database…</p></main><nav id="nav"></nav><dialog id="modal"></dialog><div id="toast" hidden></div><input type="file" id="restore" accept=".json,application/json" hidden><input type="file" id="importFile" accept=".csv,.tsv,.txt,text/*" hidden><script>
 'use strict';
 const LEGACY_ROWS=[["plavix مصري", 52.7, "28 قرص"], ["358291008036", 65.7, ""], ["Acm Depiwhite Advanced 40ml", 58.5, "cream"], ["Adol Syrup 250mg/ml", 13.27, "SYRUP"], ["advances energy", 52.67, ""], ["Advancis Extra Cough Relief Kids 100ml", 22.05, "SYRUP"], ["aerius 0.5mg/ml", 36.4, "60ml"], ["aleen 3", 46.0, "قطن اطفال جامبو"], ["allzyme max", 34.2, "20tab"], ["Amoclan Bid 400mg/5ml", 23.41, "Susp"], ["amoxicillin 500mg 21cap", 1.17, "Lachifarma"], ["Anusol Oint", 45.22, "/"], ["apitusik 100ml", 27.01, ""], ["Aprofort 300/5mg", 96.9, ""], ["aqualarm 10ml eye drops", 66.64, ""], ["aqueous cream", 5.28, "xbc"], ["Arcoxia 90mg 14tab Msd الامل", 61.65, "tab"], ["Babylino Sensitive 5 44pcs", 63.0, "قطن اطفال"], ["Banocene 10g Powder", 15.05, ""], ["batocin powder", 11.5, "powder"], ["Benox 0.4% 10ml Epico", 5.53, "Eye Drops"], ["bepanthen skin moisturizer", 27.28, "30g"], ["Betaderm", 5.73, "cream egypt"], ["Betaderm Oint 15g Eipico Egypt", 5.72, "OINT"], ["betadine 120ml", 14.95, "الباكو"], ["betaseptine 500ml", 35.2, "SOLUTION"], ["BIXA 6", 40.0, ""], ["bravomil 1", 38.34, "حليب أطفال"], ["bronchokod 5%", 11.4, "125ml"], ["brufen 100mg/5ml", 13.95, "150ml"], ["Bumble 6 Gambo", 62.5, ""], ["bumble 7", 62.5, ""], ["butalin (salbutamol) 4mg", 12.56, "tab 20"], ["Calperos 500mg 60tab France", 49.5, "tab"], ["calridol 1000mg/100ml", 8.73, ""], ["canped m", 20.0, "قطن عجزه وظروف"], ["cariax gingival tooth paste", 41.44, ""], ["caviar conditioner A", 27.0, ""], ["ceftrix 1g inj", 70.61, "amp 10"], ["celebrex 200459", 29.74, "/"], ["centrum 50+advance", 82.75, "Tab 30"], ["cetamyl 1000mg", 8.55, ""], ["chicco +0", 54.0, "رضاعة زجاج"], ["Chicoo Baby Moments Shampoo", 25.0, "shampoo"], ["chocco", 45.0, "شفاط حليب"], ["Cialis 20 Mg", 54.0, ""], ["cicaplast baume +bs", 86.9, ""], ["cicasilver ointment", 47.96, "50ml"], ["ciplodex-d 5ml e/d", 13.62, ""], ["Ciplodox-d 5ml Eye/ear Drops", 15.5, "Eye Ear Drops"], ["Ciprocin 10ml Eye/ear Drop", 11.5, "Eye Ear Drops"], ["Ciprodar 500mg", 12.02, "CAP"], ["ciprofar 500", 7.65, "/"], ["clear shampoo", 37.0, "650ml"], ["clexane 2000iu", 43.2, ""], ["cobal E", 17.77, ""], ["coltramyl 4mg", 52.76, ""], ["combivent unit dose vials", 165.0, "20unit dose"], ["compound sodium lactate ringer", 4.59, ""], ["co-tareg 80/12.5mg", 34.65, "Tab 14"], ["Crest Complete Xtra Fresh", 12.0, "Tooth Paste"], ["cristalli 125ml", 44.0, "زيت كريستال"], ["Daktacort 15g", 27.45, "creme"], ["daktacort cream", 14.4, "15g"], ["dano 900", 45.08, ""], ["\\Decozal 0.1% Metered Dose 10ml", 8.59, "Nasal Spray"], ["Denti Day Teething Gel 40ml - Alliance Pharma", 14.52, "GEL"], ["deo cream مزيل", 4.0, "30ml"], ["depiwhite m", 77.88, ""], ["depiwhite mask", 49.5, "40ml"], ["depovit b12", 10.57, ""], ["Detol 210", 9.5, "Solution"], ["Dexaflox 5ml Jamjoom", 18.67, "Eye Drops"], ["Doneocin Powder", 14.18, ""], ["Dove Beauty Cream Bar", 5.5, "Soap"], ["Durafos Injection", 9.45, ""], ["electronic blood pressure monitor", 96.9, ""], ["e-mox 250mg/5ml", 7.07, ""], ["Enriched Snake Oil Hair Repair Protective 30ml", 20.0, "Oil"], ["entresto 50mg 28 tab", 351.0, ""], ["Euthyrox 125", 20.93, ""], ["eutirox 125mg", 33.5, "tab 50"], ["EXCELLENCE 4", 55.0, ""], ["Excellence 5", 55.0, "صبغة شعر"], ["Exforge Hct 10/160/25mg 14tab Original", 65.89, "14tab"], ["feldene 20mg 10tab مصري", 17.16, ""], ["femfresh", 21.15, "Cleaning"], ["Fer Sandal Hair Removal Cream 90g", 8.5, "cream"], ["ferroheam plus 60 tab", 76.5, ""], ["fervex etat grippal", 20.12, "Sachets 8"], ["fexodine 180mg", 27.45, "Tab 14"], ["fine baby 6", 46.25, "48 طرف"], ["fluconazole 150", 7.3, ""], ["fml 5ml e/d", 30.8, ""], ["Folic Acid90cap", 13.05, "Valupak"], ["france bebe 2", 30.83, ""], ["France Lait 1", 33.75, "/"], ["France Lait Ar", 45.0, ""], ["fucicort 15g -irland", 48.6, ""], ["fucidin cream", 20.32, ""], ["Fucidin Crem", 40.03, "cream"], ["garnier 2.0", 17.0, "صبغة شعر"], ["garnier 3", 17.0, "صبغة شعر"], ["gas drops", 39.22, "Drop"], ["gasec 20mg", 47.47, ""], ["Gaviscon", 30.54, "SYRUP"], ["Gestat Advanced 60cap", 62.1, "CAP"], ["giggles I", 72.5, "30 طرف كلوت"], ["giggles L", 67.5, "30 طرف"], ["gillette venus 3 colours", 35.0, ""], ["glycerin cream 125ml", 12.5, ""], ["gorin cream 300ml", 8.0, "300ml"], ["gystinat cap", 67.5, ""], ["huxol 1200", 17.55, ""], ["Hyfresh 10ml Jamjoom", 20.25, "Eye Drops"], ["irosky", 89.87, ""], ["Isolone 20mg 30eff Tab Sothema", 9.2, "EFF"], ["jointmax 30 tab", 76.84, "30tab"], ["kapron 500mg", 18.49, ""], ["keppra 100mg/ml", 96.3, "150ml تركي"], ["kin gingival complex mw", 48.74, ""], ["k-jelly avalon", 20.25, ""], ["k-y jelly 82g", 36.96, ""], ["lamisil 1% cream", 68.85, ""], ["laser 2 lady", 7.0, ""], ["Levemir Flexpen 100u/ml 5pens Turky", 265.5, "Inj"], ["levothyrox 50ug", 21.81, "Germin"], ["Lido Spray", 15.75, ""], ["limitess man max", 47.47, "30tab"], ["Lisinopril 5mg 28tab Bristol", 14.02, "tab"], ["loreal 200", 29.0, "صبغة شعر"], ["loreal fresh extreme", 20.0, ""], ["m v cap", 13.05, ""], ["magnesium glycinate", 115.2, "60caps now"], ["Meconazole 2% - Itgan", 16.65, "cream"], ["MEGAMOX 625MG 14 TAB", 22.08, "Tab 14"], ["mellitofix trio 25/5/1000mg", 52.95, "Tab 20"], ["menthol -fix 40g", 3.25, ""], ["mentos fresh", 11.79, "مسكنة ولاعة"], ["mentos roll fruit", 3.27, ""], ["Metformin 500mg 84tab Bristol", 27.04, "tab"], ["microgynon 30", 9.24, "tab 21 الاصلي"], ["mixif 100mg/5ml", 13.09, "30ml"], ["mocroval 0.030%", 21.74, "cap 28"], ["Molfix 6 Gambo", 42.83, ""], ["Molfix Jumbo 4 60pcs", 42.66, "قطن اطفال"], ["Moov Rapid Relief 100g الهندية", 15.84, "OINT"], ["mucosolvan syp", 26.31, ""], ["Mycosat Oral Susp 30ml Api Jordan", 6.97, "Suspension"], ["narmacol lavement", 19.58, ""], ["Nasonex 0.05% 120doses Msd استيراد مصر", 34.78, "Inhalation"], ["neutrogena deep gel wash", 22.5, "Cleaning"], ["nicotine transdermal patch", 31.68, "Patch"], ["nifedipin 30mg", 47.37, "Tab 28"], ["Nivea Aqua Cool", 18.0, "Spray"], ["Nivea مزيل عرق", 18.0, "Spr"], ["novafen 600mg", 14.5, ""], ["nystatin ointment", 13.59, ""], ["olive oil", 37.13, "زيتون"], ["omega 3 6 9 1000mg", 45.0, "tab 60"], ["omisav 3", 50.76, ""], ["osteo phytum massage gel", 51.3, ""], ["Osteocare Original 30tab", 36.67, "tab"], ["panadol cold&flu day", 31.5, "24tab الاصفر"], ["papaya 300ml", 7.0, "لوشن جسم"], ["papaya 600ml", 12.0, "لوشن جسم"], ["pediagrow 3", 43.0, ""], ["pediamil 2", 43.0, ""], ["PEDIASURE CHOCOLATE 400G", 51.97, ""], ["pentasa 500mg", 249.22, ""], ["Perfect Balsam Honey 250ml", 10.0, "Balsm"], ["pharmexmer spray 2.6%100ml", 22.5, ""], ["Phenicol", 6.95, "OINT"], ["pic Ice spray", 15.75, "150ml"], ["PIC Thermometer", 24.07, "Thermometer"], ["Plaquenil 200382", 43.91, "Turki"], ["polyfresh", 37.8, "Drop"], ["premosan 20 tab", 12.6, ""], ["primalac AC ultima", 67.33, ""], ["Proctoglyvenol", 1.0, "Supp"], ["profer babies", 39.38, "30ml oral"], ["prosta-tab pr 0.4", 36.45, "tabuk 30tab"], ["Protex Antibacterial Soap 90g", 3.5, "Soap"], ["rexonnaa", 16.5, "/"], ["rivaroxaban 15mg", 0.0, "Sandoz"], ["roncey sebiaskin toner", 38.46, ""], ["rose glycerin 500ml", 16.0, "كريم"], ["Roza Calm (Calamine) lotion 150ml", 8.91, "Lotion"], ["roza ichthammol", 18.06, "50ml"], ["roza mouv 40ml", 15.3, ""], ["rozalyte +zinc", 7.65, "250ml"], ["rozana gentian violet", 8.98, ""], ["rozana sun care +75spf", 32.1, ""], ["rozana urea 10% body lotion", 28.07, ""], ["Saforelle Gentle Cleansung Care 250ml", 37.35, "Cleaning"], ["sanomil 2", 31.25, "حليب اطفال"], ["Scopinal 100ml Julphar", 29.7, "SYRUP"], ["Seroquel 200mg", 135.62, "tab"], ["similac gold 1", 48.0, ""], ["sinomarin adults 2.3%", 30.38, ""], ["sinomarin plus allergy", 40.05, ""], ["Slazenger A/S activeSport", 18.0, "Deodorant"], ["Slazenger PWR", 17.0, "Deodorant"], ["slazenger الازرق", 18.0, "مزيل عرق"], ["somazina 100mg/ml", 34.2, "/"], ["Starville Acne Prone Skin Facial Cleanser", 37.58, "Cleanser"], ["stopadol extra", 9.32, "Egyptian"], ["sulfur bp 10%", 16.19, "50ml"], ["sun day vitamin d3 50.000iu", 43.6, "Tab 30"], ["super viga 84000", 14.26, ""], ["supracan 400mg", 9.9, "Indian"], ["suprax 100mg/5ml", 25.65, ""], ["sweetener", 16.0, "/"], ["tardyferon b9", 42.3, "Tab 30"], ["Tavanic 500mg", 60.75, "5tab"], ["thlotacd compound 600mg", 61.2, "Tab 30"], ["tobractive(tobramycin)", 7.92, "Drob"], ["tocca shampoo", 9.45, "/"], ["top fresh 1", 26.0, ""], ["top fresh 15pads", 8.33, "قطن نساء سوبر"], ["tresemme shampoooo", 12.5, "/"], ["Trileptal 300mg 50tab Novartis Swiss", 96.8, "tab"], ["twink stars", 20.0, "عطر"], ["ultra magnesium 60 tab", 46.0, ""], ["urea 40% +salicylic acid 2%", 27.94, ""], ["uripan 5mg", 10.35, "Tab 30"], ["vaseline lip therapy 20g", 8.5, "مرطب شفاة"], ["vasicare", 45.01, "Turki"], ["vastarel 35", 34.2, ""], ["Vatika Black Seed", 6.5, "shampoo"], ["Vatika Honey & Egg", 6.5, "shampoo"], ["vedo cp plus (termometer)", 36.9, "مقياس حرارة"], ["Vermox 20mg/ml", 23.4, "Suspension"], ["vit b12", 31.24, "Stivits"], ["vitamin d3 50000", 34.31, "IEDOSE"], ["vitis whitening m w", 59.19, "/"], ["wellman plus", 67.66, "60cap"], ["Wellwoman Original 30cap Vitabiotics", 52.88, "CAP"], ["wetell امواس حلاقة 12", 12.0, ""], ["xalatan 0.005%", 51.7, "Eye Drops"], ["xarelto 10mg", 63.36, "/"], ["zestoretic 20/12.5", 18.25, ""], ["Zovirax 10g", 10.12, "cream"], ["zyprexa 10 اصلي", 213.84, "/"], ["اولويز نهاري", 6.25, "قطن نساء"], ["امواس فينوس spa breeze", 55.0, ""], ["بيداسيل AR", 50.0, ""], ["ترمس استيل 0.5L", 42.0, ""], ["جل موجه الاسود 250مل الازرق", 9.75, ""], ["جهاز اكواشيك", 126.45, "/"], ["جيليت 3", 17.0, "/"], ["حفاضه كبيره", 16.2, ""], ["حليب بيداميل AC", 50.0, ""], ["خل تفاح عضوي غير مبستر", 36.17, ""], ["رضاعة شيكو مشجرة زجاج 240ML", 21.0, ""], ["زيت برشوت", 13.5, ""], ["شامبو استحمام دوف", 14.25, "المصري"], ["شامبو جونسون وقت النوم", 15.0, ""], ["شامبو فاتيكا صغير - ثوم", 6.5, ""], ["شراب كرت 280مل", 7.0, ""], ["شكلاطة نسائية", 13.0, ""], ["صابون KOJIC", 6.5, ""], ["صابون كبريت", 4.81, ""], ["صابون لايف بوي", 3.5, ""], ["صبغة لوريال", 70.0, ""], ["غسول كلير اند كلين منظف 40مل", 20.57, "/"], ["قطن أذن أطفال جونسون", 7.5, ""], ["كولجيت", 2.75, "فرش اسنان"], ["بهاية تشكو الوان", 10.0, ""], ["مثبت شعر hd", 55.0, ""], ["مثبت شعر نوفا", 0.0, ""], ["مزيل عرق deo glycerine", 12.0, "125ml"], ["معطر فم ديدار", 4.5, ""]];
@@ -209,7 +279,7 @@ function scanButton(target) {
 }
 let scanSerial=0,scanRequest=null,linkAfterUnlock=null
 function startScan(target){
- if(scanRequest||saving||counterBusy)return
+ if(scanRequest||saving||counterBusy||switching||queued)return
  if(target==='field'&&(!canEdit()||!$('modal').open||!$('f_barcode')))return
  const token=++scanSerial
  scanRequest={target,token,tab,mode,field:target==='field'?$('f_barcode'):null}
@@ -256,7 +326,7 @@ function packDescription(p){
  return [p.generic,p.strength,p.form,p.pack,p.manufacturer].filter(Boolean).map(esc).join(' · ')
 }
 function resolvePack(code,target){
- if(target==='field'||saving||counterBusy||!code)return
+ if(target==='field'||saving||switching||!code)return
  const editing=canEdit()
  const hits=packMatches(code,editing?mode:null)
  if(!hits.length){unknownPack(code,target);return}
@@ -359,64 +429,64 @@ function linkPicker(job){
  }
  search.oninput();search.focus()
 }
-function scanFeedback(line,before,after){
- const box=$('scanNotice')
- if(!box)return
- box.innerHTML=`<div role="status"><strong dir="auto">+1 · ${esc(line.brand)}</strong><small>${packScope(line.scope)} · ${counterMoney(line.unitM)}</small></div><button>${tr('Undo','تراجع')}</button>`
- box.hidden=false
- box.querySelector('button').onclick=async()=>{
-  if(counter!==after||counterBusy)return
-  if(await counterChange(d=>{Object.assign(d,before)}))renderCounter()
- }
+// Trust only a current, exact private selling price, never a reference or a remembered override.
+function sellingSnapshot(p,q){
+ return JSON.stringify([p.id,p.brand,p.generic||'',p.strength||'',p.form||'',p.manufacturer||'',p.pack||'',p.barcode||'',q.id,q.date,q.created_at,q.unit,q.value,q.verified,q.source_id])
 }
-
-function pendingLines(){return counter.lines.filter(l=>!l.checked)}
+function priceReady(p,q,scope){
+ if(!p||p.archived||scope!=='private'||!q?.verified||q.source_id!=='own'||q.type!=='sale'||q.product_id!==p.id)return false
+ const unit=(q.unit||'').trim(),pack=(p.pack||'').trim()
+ if(!unit||unit.length>80||(pack&&digitsOf(unit).toLowerCase()!==digitsOf(pack).toLowerCase()))return false
+ const days=(Date.parse(today())-Date.parse(q.date))/86400000
+ return validDate(q.date)&&days>=0&&days<=30&&validPrice(q.value)&&millimes(q.value)>0
+}
+function needsCheck(l){
+ if(!l.checked)return true
+ if(!l.autoBasis)return false // Explicitly confirmed for this basket in the line editor.
+ const p=getCounterProduct(l.productId,l.scope),q=p&&counterPrice(p,l.scope)
+ return !priceReady(p,q,l.scope)||l.autoBasis!==sellingSnapshot(p,q)||l.unit!==q.unit.trim()||l.unitM!==millimes(q.value)
+}
+function pendingLines(d=counter){return d.lines.filter(needsCheck)}
+function priceHint(l){
+ if(l.autoBasis&&needsCheck(l)){
+  const p=getCounterProduct(l.productId,l.scope),q=p&&counterPrice(p,l.scope)
+  if(!p)return tr('No longer listed. Check this pack.','لم يعد مدرجاً. راجع العبوة.')
+  if(q&&q.id&&sellingSnapshot(p,q)!==l.autoBasis){
+   return tr('Record changed. Now ','تغيّر السجل. الآن ')+money(q.value)+' · '+(q.unit||tr('Check unit','راجع الوحدة'))
+  }
+ }
+ return [packScope(l.scope),l.priceDate].filter(Boolean).join(' · ')
+}
+function itemCount(d){return d.lines.reduce((n,l)=>n+l.qty,0)}
 function basketBar(){
  const bar=$('basketBar')
  if(!bar)return
  bar.hidden=!counter.lines.length
- bar.innerHTML='<span>'+tr('Basket','السلة')+' · '+counter.lines.reduce((n,l)=>n+l.qty,0)+'</span><span>'+(pendingLines().length?tr('Est. ','تقريباً '):'')+counterMoney(counterTotal(counter))+'  '+tr('›','‹')+'</span>'
+ bar.innerHTML='<span>'+tr('Basket','السلة')+' · '+itemCount(counter)+'</span><span>'+(pendingLines().length?tr('Est. ','تقريباً '):'')+counterMoney(counterTotal(counter))+'  '+tr('›','‹')+'</span>'
 }
-let addQueue=Promise.resolve()
 function quickAdd(id,scope,scanned=false){
  const p=getCounterProduct(id,scope), q=p&&counterPrice(p,scope)
- if(!counterReady||!p||p.archived)return toast(tr('Item unavailable','الصنف غير متاح'))
+ if(!counterReady||!p||p.archived||switching)return toast(tr('Item unavailable','الصنف غير متاح'))
  const v=q&&validPrice(q.value)?millimes(q.value):null
  if(!v)return counterAdd(id,scope)
- const line={id:uid(),productId:id,scope,brand:p.brand,detail:[p.generic,p.strength,p.form].filter(Boolean).join(' · '),barcode:p.barcode||'',unit:q.unit||p.pack||'',qty:1,unitM:v,referenceM:v,source:q.source_id,priceDate:q.date,verified:scope==='private'&&q.source_id==='own'&&q.verified===true,checked:false}
- addQueue=addQueue.then(async()=>{
-  const before=counter
-  if(await counterChange(d=>{
-   const same=d.lines.find(x=>!x.checked&&x.productId===id&&x.scope===scope&&x.unitM===v&&x.unit===line.unit&&x.priceDate===line.priceDate&&x.brand===line.brand&&x.detail===line.detail)
+ const trusted=priceReady(p,q,scope)
+ const line={id:uid(),productId:id,scope,brand:p.brand,detail:[p.generic,p.strength,p.form].filter(Boolean).join(' · '),barcode:p.barcode||'',unit:(q.unit||p.pack||'').trim(),qty:1,unitM:v,referenceM:v,source:q.source_id||'',priceDate:q.date||'',verified:scope==='private'&&q.source_id==='own'&&q.verified===true,checked:trusted,autoBasis:trusted?sellingSnapshot(p,q):null}
+ return counterChange(d=>{
+   const same=d.lines.find(x=>(!x.checked||x.autoBasis)&&x.checked===line.checked&&(x.autoBasis||null)===line.autoBasis&&x.productId===id&&x.scope===scope&&x.unitM===v&&x.unit===line.unit&&x.priceDate===line.priceDate&&x.brand===line.brand&&x.detail===line.detail&&x.barcode===line.barcode)
    if(same&&same.qty<999)same.qty++
    else if(d.lines.length<200)d.lines.push(line)
    else throw Error(tr('Basket full','السلة ممتلئة'))
-  })){
-   if(tab==='sales'){counterQuery='';renderCounter();if(scanned){window.scrollTo(0,0);scanFeedback(line,before,counter)}else $('counterQ')?.focus()}
-   else if(tab==='search'){basketBar();if(query)clearSearch();if(scanned)$('q')?.blur()}
-  }
+ },scanned?{label:'+1 · '+p.brand,sub:packScope(scope)+' · '+counterMoney(v)}:{label:tr('Added ','تمت إضافة ')+p.brand}).then(ok=>{
+   if(!ok)return false
+   if(tab==='sales'&&counterView==='draft'){
+    counterQuery='';renderCounter()
+    if(scanned)window.scrollTo(0,0)
+    else $('counterQ')?.focus()
+   }else if(tab==='search'){basketBar();if(query)clearSearch();if(scanned)$('q')?.blur()}
+   return true
  })
- return addQueue
 }
-function reviewBasket(){
- const lines=pendingLines()
- if(!lines.length)return counterSaveConfirm()
- show(head(tr('Check prices & units','راجع الأسعار والوحدات'))+`<form id="batch">
- <p>${tr('Reference prices may be outdated. Check each unit and price before saving.','قد تكون الأسعار قديمة. راجع كل وحدة وسعر قبل الحفظ.')}</p>
- ${lines.map((l,i)=>`<fieldset><legend dir="auto">${esc(l.brand)} × ${l.qty}</legend><small>${esc(l.detail)} · ${esc(l.priceDate)}</small>
- <div class="pair"><label>${tr('Selling unit','وحدة البيع')}<input required maxlength="80" id="u${i}" placeholder="${tr('Box, strip…','علبة، شريط…')}" value="${esc(l.unit)}"></label>
- <label>${tr('Price · LYD','السعر · د.ل')}<input required inputmode="decimal" id="v${i}" value="${decimal(l.unitM)}"></label></div></fieldset>`).join('')}
- <button class="primary" style="width:100%">${tr('Confirm prices & continue','تأكيد الأسعار والمتابعة')}</button></form>`)
- $('batch').onsubmit=async e=>{
-  e.preventDefault()
-  const edits=lines.map((l,i)=>({...l,unit:$('u'+i).value.trim(),unitM:millimes($('v'+i).value),checked:true}))
-  const bad=edits.findIndex(l=>!saleLineValid(l))
-  if(bad>=0){$( (edits[bad].unit?'v':'u')+bad).focus();return toast(tr('Check the highlighted unit or price','راجع الوحدة أو السعر'))}
-  if(await counterChange(d=>{for(const l of edits)d.lines[d.lines.findIndex(x=>x.id===l.id)]=l})){
-   closeModal();renderCounter();counterSaveConfirm()
-  }
- }
-}
+
 function navIcon(id){
  const paths={search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',catalog:'M5 4h14v16H5zM8 9h8M8 14h5',sales:'M3 9h18l-2 11H5zM7 9l3-6M17 9l-3-6M10 13v3M14 13v3',edit:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',settings:'M4 6h16M4 12h16M4 18h16'}
  return `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`
@@ -430,7 +500,7 @@ function unlockScreen(){
 }
 function checkForAppUpdates(){if(globalThis.AndroidHub?.checkForUpdates)AndroidHub.checkForUpdates();else toast(tr('Updates are available in the installed Android application.','التحديثات متاحة في تطبيق أندرويد المثبت.'))}
 function browsingSettings(){
- $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><p>'+esc(editStatus())+'</p><button onclick="checkForAppUpdates()">'+tr('Check for app updates','التحقق من تحديث التطبيق')+'</button><button onclick="pullShared(false)">'+tr('Refresh shared prices','تحديث الأسعار المشتركة')+'</button><button onclick="changeMode()">'+tr(mode==='shared'?'Open My pharmacy':'Open shared reference',mode==='shared'?'فتح صيدليتي':'فتح المرجع المشترك')+'</button><button onclick="setTab(\'sources\')">'+tr('Suppliers & costs','الموردون والتكاليف')+'</button><button onclick="setTab(\'edit\')">'+tr('Editing & database tools','التعديل وأدوات البيانات')+'</button></div><p class="muted">'+tr('v7.1 · Reference catalog and offline counter. Editing lock prevents accidental changes.','الإصدار 7.1 · مرجع أسعار ونقطة بيع محلية. القفل يمنع التغييرات بالخطأ.')+'</p>';
+ $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><p>'+esc(editStatus())+'</p><button onclick="checkForAppUpdates()">'+tr('Check for app updates','التحقق من تحديث التطبيق')+'</button><button onclick="pullShared(false)">'+tr('Refresh shared prices','تحديث الأسعار المشتركة')+'</button><button onclick="changeMode()">'+tr(mode==='shared'?'Open My pharmacy':'Open shared reference',mode==='shared'?'فتح صيدليتي':'فتح المرجع المشترك')+'</button><button onclick="setTab(\'sources\')">'+tr('Suppliers & costs','الموردون والتكاليف')+'</button><button onclick="setTab(\'edit\')">'+tr('Editing & database tools','التعديل وأدوات البيانات')+'</button></div><p class="muted">'+tr('v7.2 · Verified private prices with matching units skip review for 30 days. Receipts and baskets stay on this phone.','الإصدار 7.2 · تُستخدم الأسعار الخاصة المؤكدة ذات الوحدة المطابقة دون مراجعة لمدة 30 يوماً. تبقى الإيصالات والسلال على هذا الهاتف.')+'</p>';
 }
 function render(){
  state.settings.lang=language;document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';$('title').textContent=mode==='shared'?'Pharmacy Price Hub':state.settings.name;$('offline').textContent=editStatus();$('lang').textContent=tr('العربية','English');
@@ -626,7 +696,7 @@ async function request(path,opts={}){
 function remember(id){const k=itemKey(id);recent=[k,...recent.filter(x=>x!==k)].slice(0,60);persist().catch(()=>{})}
 function changeMode(){if(saving||pulling)return;lockEditing();closeModal();mode=mode==='shared'?'private':'shared';state=mode==='shared'?shared:local;state.settings.lang=language;tab='search';query='';filter='all';cat='';alphaLetter='';limit=80;persist().catch(()=>{});render();if(mode==='shared')pullShared(true)}
 function privateSources(){ $('main').innerHTML='<h1>'+tr('Suppliers & costs','الموردون والتكاليف')+'</h1><div class="panel"><p>'+tr('Supplier quotations, purchase costs and profit calculations belong in your private pharmacy workspace. They are not published to the shared catalog.','عروض الموردين وتكاليف الشراء والأرباح تبقى في مساحة صيدليتك الخاصة ولا تُنشر.')+'</p><button class="primary" onclick="changeMode();setTab(\'sources\')">'+tr('Open My pharmacy','فتح صيدليتي')+'</button></div>'}
-function sharedSettings(){ $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><h3>'+tr('Shared reference','المرجع المشترك')+'</h3><p>'+tr('No account required. Shared edits are visible to everyone. Prices are community references, not verified selling prices.','لا حساب مطلوب. التعديلات مشتركة للجميع. الأسعار مرجعية وغير مؤكدة.')+'</p><small>'+esc(editStatus())+' · '+tr('Revision','إصدار')+' '+sharedRevision+'</small><button class="primary" onclick="pullShared(false)">'+tr('Refresh online catalog','تحديث القائمة')+'</button><button onclick="changeMode()">'+tr('Open My pharmacy (private)','فتح صيدليتي الخاصة')+'</button></div><div class="panel stack"><h3>'+tr('Bulk tools','أدوات جماعية')+'</h3><button onclick="bulk()">'+tr('Import new products CSV / TSV','استيراد أصناف جديدة')+'</button><button onclick="exportEditSheet()">'+tr('Export editable spreadsheet','تصدير جدول قابل للتعديل')+'</button><button onclick="bulkEdit()">'+tr('Apply edited spreadsheet','تطبيق الجدول المعدل')+'</button><button onclick="exportTSV()">'+tr('Export price history TSV','تصدير تاريخ الأسعار')+'</button><button onclick="exportMaster()">'+tr('Export catalog backup','تصدير نسخة احتياطية')+'</button></div><p class="muted">'+tr('v7.1 · No dispensing, inventory or computer POS integration.','الإصدار 5 · مرجع أسعار فقط. لا صرف أو مخزون أو منظومة مبيعات.')+'</p>'}
+function sharedSettings(){ $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><h3>'+tr('Shared reference','المرجع المشترك')+'</h3><p>'+tr('No account required. Shared edits are visible to everyone. Prices are community references, not verified selling prices.','لا حساب مطلوب. التعديلات مشتركة للجميع. الأسعار مرجعية وغير مؤكدة.')+'</p><small>'+esc(editStatus())+' · '+tr('Revision','إصدار')+' '+sharedRevision+'</small><button class="primary" onclick="pullShared(false)">'+tr('Refresh online catalog','تحديث القائمة')+'</button><button onclick="changeMode()">'+tr('Open My pharmacy (private)','فتح صيدليتي الخاصة')+'</button></div><div class="panel stack"><h3>'+tr('Bulk tools','أدوات جماعية')+'</h3><button onclick="bulk()">'+tr('Import new products CSV / TSV','استيراد أصناف جديدة')+'</button><button onclick="exportEditSheet()">'+tr('Export editable spreadsheet','تصدير جدول قابل للتعديل')+'</button><button onclick="bulkEdit()">'+tr('Apply edited spreadsheet','تطبيق الجدول المعدل')+'</button><button onclick="exportTSV()">'+tr('Export price history TSV','تصدير تاريخ الأسعار')+'</button><button onclick="exportMaster()">'+tr('Export catalog backup','تصدير نسخة احتياطية')+'</button></div><p class="muted">'+tr('v7.2 · No dispensing, inventory or computer POS integration.','الإصدار 7.2 · لا صرف أو مخزون أو منظومة مبيعات.')+'</p>'}
 function sharedDetail(p){
  const q=current(p),hist=latest(p),valid=q&&validPrice(q.value);
  show(head(p.brand)+'<div class="row">'+(p.image?thumb(p,'heroimage'):'')+'<p dir="auto">'+esc([p.generic,p.strength,p.form,p.pack,p.manufacturer,p.barcode].filter(Boolean).join(' · '))+'</p></div><div class="quotehero"><small>'+tr('Reference price · LYD','السعر المرجعي · د.ل')+'</small><br><strong>'+(valid?money(q.value):'—')+'</strong><p>'+esc(q?.unit||p.pack||tr('Recorded unit unspecified','الوحدة غير محددة'))+'</p><small>'+esc(q?.date||'—')+' · '+tr('Unverified community reference','مرجع مشترك غير مؤكد')+'</small></div><div class="actions">'+(canEdit()?'<button class="primary" onclick="quickPrice(\''+p.id+'\')">'+tr('Update price','تحديث السعر')+'</button><button onclick="productForm(\''+p.id+'\')">'+tr('Edit details','تعديل التفاصيل')+'</button>':'')+'<button onclick="toggleFavorite(\''+p.id+'\')">'+(favorites.includes(itemKey(p.id))?'★':'☆')+'</button></div>'+(valid?'<details class="panel"><summary>'+tr('Quantity / unit calculator','حاسبة الكمية والوحدة')+'</summary><p>'+tr('Use only when the recorded price and pack size are known.','استخدم فقط إذا كان السعر وحجم العبوة معروفين.')+'</p><div class="calc"><label>'+tr('Number of packs','عدد العبوات')+'<input id="calcQty" type="number" min="1" step="1" value="1"></label><label>'+tr('Units per pack','الوحدات في العبوة')+'<input id="calcUnits" type="number" min="1" step="1" placeholder="e.g. 20"></label></div><p id="calcResult"></p></details>':'')+'<details class="panel"><summary>'+tr('Price history','سجل الأسعار')+' ('+hist.length+')</summary>'+hist.map(priceRow).join('')+'</details>'+(canEdit()?'<button class="danger" onclick="archive(\''+p.id+'\')">'+(p.archived?tr('Restore product','استعادة الصنف'):tr('Archive product','أرشفة الصنف'))+'</button>':''));
@@ -674,9 +744,135 @@ const counterTotal=d=>d.lines.reduce((sum,l)=>sum+lineTotal(l),0);
 function saleLineValid(l){return safeId(l.id)&&typeof l.brand==='string'&&!!l.brand.trim()&&typeof l.unit==='string'&&!!l.unit.trim()&&Number.isSafeInteger(l.unitM)&&l.unitM>0&&l.unitM<=9999999999&&Number.isInteger(l.qty)&&l.qty>=1&&l.qty<=999&&l.checked===true}
 function counterValid(d){return d.lines.length>0&&d.lines.length<=200&&d.lines.every(saleLineValid)&&Number.isSafeInteger(counterTotal(d))&&['cash','card','other','unspecified'].includes(d.payment)}
 function counterTx(stores,mode,fn){return new Promise((res,rej)=>{if(!db){rej(Error('Local storage unavailable'));return}let tx;try{tx=db.transaction(stores,mode)}catch(e){rej(e);return}let result;tx.oncomplete=()=>res(result);tx.onabort=tx.onerror=()=>rej(tx.error||Error('Local storage failed'));try{fn(tx,x=>result=x)}catch(e){tx.abort();rej(e)}})}
-async function loadCounter(){const d=await counterTx(['counterDraft'],'readonly',(t,out)=>{let r=t.objectStore('counterDraft').get('current');r.onsuccess=()=>out(r.result)});counter=d||emptyCounter();counterReady=true;console.log('HUB_COUNTER_STORAGE_READY')}
-async function counterChange(fn){if(!counterReady||counterBusy){toast(tr('Counter is not ready','نقطة البيع غير جاهزة'));return false}counterBusy=true;try{let next=structuredClone(counter);fn(next);await counterTx(['counterDraft'],'readwrite',t=>t.objectStore('counterDraft').put(next));counter=next;updateCounterNav();return true}catch(e){toast(tr('Draft not saved: ','لم تُحفظ المسودة: ')+e.message);return false}finally{counterBusy=false}}
-function updateCounterNav(){basketBar();const b=$('counterNav');if(b)b.textContent=counter.lines.length?String(counter.lines.length):''}
+// One active basket plus held baskets in the existing on-device store. No schema reset.
+let held=[],lastEdit=null,switching=false,writeTail=Promise.resolve(),queued=0,checkoutCache=null
+const heldKey=id=>typeof id==='string'&&/^hold-[a-zA-Z0-9_-]{1,100}$/.test(id)
+function availableNumber(except){
+ const used=new Set(held.filter(d=>d!==except).map(d=>d.number))
+ let n=1;while(used.has(n))n++
+ return n
+}
+function basketTitle(d){
+ return tr('Basket ','سلة ')+String(d.number||availableNumber()).padStart(2,'0')
+}
+async function loadCounter(){
+ const records=await counterTx(['counterDraft'],'readonly',(t,out)=>{
+  const request=t.objectStore('counterDraft').getAll()
+  request.onsuccess=()=>out(request.result)
+ })
+ const draft=records.find(d=>d.id==='current')||emptyCounter()
+ const parked=records.filter(d=>heldKey(d.id))
+ if([draft,...parked].some(d=>!Array.isArray(d.lines)||d.lines.some(l=>!safeId(l.id)||!Number.isSafeInteger(l.unitM)||l.unitM<1||!Number.isInteger(l.qty)||l.qty<1)))throw Error('Invalid stored draft')
+ held=parked.sort((a,b)=>b.heldAt.localeCompare(a.heldAt))
+ counter=draft
+ counter.number=counter.number||availableNumber()
+ checkoutCache=records.find(r=>r.id==='checkout'&&r.rev===counter.rev)||null
+ counterReady=true;lastEdit=null
+ console.log('HUB_COUNTER_STORAGE_READY')
+}
+// Compare the revision inside the same transaction that updates it. A stale view
+// can never overwrite a newer basket or finalize a receipt twice.
+async function writeDraft(next,extras={}){
+ next.rev=uid()
+ next.number=next.number||counter.number||availableNumber()
+ const oldRev=counter.rev
+ let conflict=false
+ try{
+  await counterTx(extras.receipt?['counterDraft','counterReceipts']:['counterDraft'],'readwrite',tx=>{
+   const s=tx.objectStore('counterDraft'),r=s.get('current')
+   r.onsuccess=()=>{
+    if(r.result?.rev!==oldRev){conflict=true;tx.abort();return}
+    if(extras.park)s.add(extras.park)
+    if(extras.restore)s.delete(extras.restore)
+    if(extras.receipt)tx.objectStore('counterReceipts').add(extras.receipt)
+    s.delete('checkout')
+    s.put(next)
+   }
+  })
+ }catch(e){
+  if(!conflict)throw e
+  counterReady=false;closeModal()
+  await loadCounter()
+  render()
+  throw Error(tr('Basket changed elsewhere. Check the reloaded items.','تغيّرت السلة في نافذة أخرى. راجع الأصناف بعد إعادة التحميل.'))
+ }
+ checkoutCache=null;counter=next
+}
+function counterChange(fn,note){
+ if(!counterReady||switching){
+  toast(tr('Wait for this basket to finish saving','انتظر حتى يكتمل حفظ السلة'))
+  return Promise.resolve(false)
+ }
+ const action=async()=>{
+  counterBusy=true
+  try{
+   const before=counter,next=structuredClone(before)
+   fn(next)
+   await writeDraft(next)
+   lastEdit=note?{before,rev:next.rev,...note}:null
+   updateCounterNav()
+   return true
+  }catch(e){toast(tr('Draft not saved. ','لم تُحفظ المسودة. ')+e.message);return false}
+  finally{queued--;counterBusy=false}
+ }
+ queued++
+ writeTail=writeTail.then(action,action)
+ return writeTail
+}
+function updateCounterNav(){
+ basketBar()
+ const b=$('counterNav')
+ if(b)b.textContent=counter.lines.length?String(itemCount(counter)):held.length?'Ⅱ':''
+}
+async function undoEdit(){
+ const edit=lastEdit
+ if(!edit||edit.rev!==counter.rev||queued||switching)return
+ if(await counterChange(d=>{Object.assign(d,edit.before)}))renderCounter()
+}
+function editNotice(){
+ const e=lastEdit
+ if(!e||e.rev!==counter.rev)return ''
+ return `<div id="scanNotice"><div role="status"><strong dir="auto">${esc(e.label)}</strong>${e.sub?`<small>${esc(e.sub)}</small>`:''}</div><button onclick="undoEdit()">${tr('Undo','تراجع')}</button></div>`
+}
+function draftView(){
+ counterView='draft';counterQuery='';renderCounter();window.scrollTo(0,0)
+}
+async function switchBasket(heldId){
+ if(switching||!counterReady)return
+ switching=true
+ try{
+  await writeTail
+  const target=heldId?held.find(d=>d.id===heldId):null
+  if((heldId&&!target)||(!target&&!counter.lines.length))return
+  const park=counter.lines.length?{...counter,id:'hold-'+uid(),heldAt:now()}:null
+  const remain=held.filter(d=>d!==target)
+  if(park)remain.unshift(park)
+  const next=target?{...target,id:'current'}:emptyCounter()
+  delete next.heldAt
+  if(!target){
+   const used=new Set(remain.map(d=>d.number))
+   next.number=1;while(used.has(next.number))next.number++
+  }
+  await writeDraft(next,{park,restore:target?.id})
+  held=remain;lastEdit=null
+  updateCounterNav();draftView()
+  if(park)toast(basketTitle(park)+tr(' on hold',' معلّقة'))
+ }catch(e){toast(tr('Could not switch baskets. ','تعذّر تبديل السلال. ')+e.message)}
+ finally{switching=false}
+}
+function showHeld(){
+ counterView='held';renderCounter();window.scrollTo(0,0)
+}
+function heldHTML(){
+ if(!held.length)return `<section class="blankBasket"><b>${tr('No baskets on hold','لا توجد سلال معلّقة')}</b><p>${tr('Use Hold in a sale to start another basket without losing the first.','اضغط تعليق لبدء سلة جديدة مع الاحتفاظ بالأولى.')}</p><button onclick="draftView()">${tr('Back to sale','العودة للبيع')}</button></section>`
+ return `<p class="muted hint">${counter.lines.length?tr('Resuming a basket puts the current one on hold.','عند استئناف سلة، ستُعلّق السلة الحالية تلقائياً.'):tr('Select a basket to continue.','اختر سلة للمتابعة.')}</p>`+
+  held.map(d=>`<button class="parked" onclick="switchBasket('${d.id}')">
+   <span class="pairRow"><b>${basketTitle(d)}</b><b dir="ltr">${pendingLines(d).length?'≈ ':''}${counterMoney(counterTotal(d))}</b></span>
+   <span class="summaryNames" dir="auto">${esc(d.lines.slice(0,3).map(l=>l.qty+' × '+l.brand).join(' · '))}${d.lines.length>3?'…':''}</span>
+   <span class="pairRow"><small>${esc(new Date(d.heldAt).toLocaleString(language==='ar'?'ar-LY':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small><strong>${tr('Resume ›','استئناف ‹')}</strong></span>
+  </button>`).join('')
+}
+
 function openCounter(){counterView='draft';setTab('sales')}
 function getCounterProduct(id,scope){let doc=scope==='private'?local:shared;return doc?.products.find(p=>p.id===id&&!p.archived)}
 function counterPrice(p,scope){return getPrices(scope==='private'?local:shared).get(p.id)||null}
@@ -684,26 +880,191 @@ function counterCandidates(q){if(/^\d{6,}$/.test(digitsOf(q)))return packMatches
 function counterSearchResults(){let box=$('counterResults');if(!box)return;let q=counterQuery.trim();if(!q){box.innerHTML='';return}let rows=counterCandidates(q);box.innerHTML=rows.length?rows.map(({p,scope,price})=>`<button class="counter-result" onclick="quickAdd('${p.id}','${scope}')"><span class="grow" dir="auto"><strong>${esc(p.brand)}</strong><small>${esc([p.strength,p.pack||p.form].filter(Boolean).join(' · '))} · ${scope==='private'?tr('My pharmacy','صيدليتي'):tr('Reference','مرجع')}</small></span><span class="counter-result-price">${price&&validPrice(price.value)?money(price.value):'—'}<b>+</b></span></button>`).join(''):`<p class="muted">${tr('No matching product. Add a manual line instead.','لا يوجد صنف مطابق. أضف بنداً يدوياً.')}</p>`}
 function counterAdd(id,scope){let p=getCounterProduct(id,scope);if(!p)return;let q=counterPrice(p,scope),v=q&&validPrice(q.value)?millimes(q.value):null;counterLineForm({id:uid(),productId:p.id,scope,brand:p.brand,detail:[p.generic,p.strength,p.form].filter(Boolean).join(' · '),barcode:p.barcode||'',unit:q?.unit||p.pack||'',qty:1,unitM:v,referenceM:v,source:q?.source_id||'',priceDate:q?.date||'',verified:scope==='private'&&q?.source_id==='own'&&q?.verified===true,checked:false},false)}
 function counterManual(code=""){counterLineForm({id:uid(),productId:null,scope:'manual',brand:'',detail:'',barcode:code,unit:'',qty:1,unitM:null,referenceM:null,source:'',priceDate:'',verified:false,checked:false},false)}
-function counterEdit(id){let l=counter.lines.find(x=>x.id===id);if(l)counterLineForm(structuredClone(l),true)}
-function counterLineForm(l,editing){if(!counterReady||counterBusy)return;const manual=l.scope==='manual';show(head(editing?tr('Edit receipt line','تعديل بند الإيصال'):tr('Add to sale','أضف للبيع'))+`<form id="counterLineForm" class="stack">${manual?`<label>${tr('Item name','اسم الصنف')}<input id="lineBrand" maxlength="150" required value="${esc(l.brand)}" dir="auto"></label>`:`<strong dir="auto">${esc(l.brand)}</strong><small>${esc(l.detail)}</small>`}
+function counterEdit(id){if(switching||queued)return;let l=counter.lines.find(x=>x.id===id);if(l)counterLineForm(structuredClone(l),true)}
+function counterLineForm(l,editing){if(!counterReady||counterBusy||switching)return;const manual=l.scope==='manual';show(head(editing?tr('Edit receipt line','تعديل بند الإيصال'):tr('Add to sale','أضف للبيع'))+`<form id="counterLineForm" class="stack">${manual?`<label>${tr('Item name','اسم الصنف')}<input id="lineBrand" maxlength="150" required value="${esc(l.brand)}" dir="auto"></label>`:`<strong dir="auto">${esc(l.brand)}</strong><small>${esc(l.detail)}</small>`}
 ${!manual?`<div class="notice">${l.referenceM!==null?counterMoney(l.referenceM):tr('No recorded price','لا سعر مسجل')} · ${esc(l.priceDate||'—')} · ${l.verified?tr('Confirmed private price','سعر خاص مؤكد'):tr('Reference only; check actual price','سعر مرجعي فقط؛ تحقق من السعر الفعلي')}</div>`:''}
-<label>${tr('Selling unit (e.g. box, bottle, strip)','وحدة البيع (علبة، زجاجة، شريط)')}<input id="lineUnit" required maxlength="80" value="${esc(l.unit)}" dir="auto"></label><div class="formgrid"><label>${tr('Quantity','الكمية')}<input id="lineQty" type="number" min="1" max="999" step="1" required value="${l.qty}"></label><label>${tr('Actual unit price · LYD','سعر الوحدة الفعلي · د.ل')}<input id="linePrice" type="text" inputmode="decimal" required value="${l.unitM===null?'':decimal(l.unitM)}"></label></div><div class="counter-line-total"><small>${tr('Line total','إجمالي البند')}</small><strong id="linePreview">—</strong></div><label class="counter-check"><input id="lineCheck" type="checkbox" required ${editing&&l.checked?'checked':''}> ${tr('I checked the selling unit and actual price.','تحققت من وحدة البيع والسعر الفعلي.')}</label><button class="primary" type="submit">${editing?tr('Save line','حفظ البند'):tr('Add item','إضافة الصنف')}</button>${editing?`<button type="button" class="danger" onclick="counterRemove('${l.id}')">${tr('Remove this draft line','إزالة هذا البند من المسودة')}</button>`:''}</form>`);
+<label>${tr('Selling unit (e.g. box, bottle, strip)','وحدة البيع (علبة، زجاجة، شريط)')}<input id="lineUnit" required maxlength="80" value="${esc(l.unit)}" dir="auto"></label><div class="formgrid"><label>${tr('Quantity','الكمية')}<input id="lineQty" type="number" min="1" max="999" step="1" required value="${l.qty}"></label><label>${tr('Actual unit price · LYD','سعر الوحدة الفعلي · د.ل')}<input id="linePrice" type="text" inputmode="decimal" required value="${l.unitM===null?'':decimal(l.unitM)}"></label></div><div class="counter-line-total"><small>${tr('Line total','إجمالي البند')}</small><strong id="linePreview">—</strong></div>
+<button class="primary" type="submit">${editing?tr('Save line','حفظ البند'):tr('Add item','إضافة الصنف')}</button>${editing?`<button type="button" class="danger" onclick="counterRemove('${l.id}')">${tr('Remove this draft line','إزالة هذا البند من المسودة')}</button>`:''}</form>`);
  const priceInput=()=>millimes($('linePrice').value.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace('٫','.'));
  const preview=()=>{let v=priceInput(),q=Number($('lineQty').value);$('linePreview').textContent=v!==null&&Number.isInteger(q)&&q>=1&&q<=999?counterMoney(v*q):'—'};
  $('linePrice').oninput=$('lineQty').oninput=preview;preview();
- $('counterLineForm').onsubmit=async e=>{e.preventDefault();let next={...l,brand:manual?$('lineBrand').value.trim():l.brand,unit:$('lineUnit').value.trim(),qty:Number($('lineQty').value),unitM:priceInput(),checked:$('lineCheck').checked};if(!saleLineValid(next)){toast(tr('Check item, unit, quantity and price (up to 3 decimals)','تحقق من الصنف والوحدة والكمية والسعر'));return}if(await counterChange(d=>{if(editing){let i=d.lines.findIndex(x=>x.id===l.id);if(i<0)throw Error('Line missing');d.lines[i]=next}else{if(d.lines.length>=200)throw Error('200 line limit');d.lines.push(next)}})){closeModal();counterQuery='';if(tab==='sales')renderCounter();else toast(tr('Added to sale','تمت الإضافة للبيع'))}}
+ $('counterLineForm').onsubmit=async e=>{e.preventDefault();if(switching||queued||counterBusy)return;let next={...l,brand:manual?$('lineBrand').value.trim():l.brand,unit:$('lineUnit').value.trim(),qty:Number($('lineQty').value),unitM:priceInput(),checked:true,autoBasis:null};if(next.unit!==l.unit||next.unitM!==l.unitM||needsCheck(l))next.verified=false;if(!saleLineValid(next)){toast(tr('Check item, unit, quantity and price (up to 3 decimals)','تحقق من الصنف والوحدة والكمية والسعر'));return}if(await counterChange(d=>{if(editing){let i=d.lines.findIndex(x=>x.id===l.id);if(i<0)throw Error('Line missing');d.lines[i]=next}else{if(d.lines.length>=200)throw Error('200 line limit');d.lines.push(next)}},{label:editing?tr('Line updated','تم تعديل البند'):tr('Item added','تمت الإضافة')})){closeModal();counterQuery='';if(tab==='sales')renderCounter();else toast(tr('Added to sale','تمت الإضافة للبيع'))}}
 }
-async function counterRemove(id){if(await counterChange(d=>d.lines=d.lines.filter(x=>x.id!==id))){closeModal();renderCounter()}}
-async function counterQty(id,delta){if(await counterChange(d=>{let l=d.lines.find(x=>x.id===id);if(!l||l.qty+delta<1||l.qty+delta>999)throw Error('Quantity out of range');l.qty+=delta}))renderCounter()}
-async function counterDiscard(){if(!counter.lines.length||!confirm(tr('Discard this unfinished sale? Saved receipts are kept.','حذف البيع غير المكتمل؟ الإيصالات المحفوظة تبقى.')))return;if(await counterChange(d=>Object.assign(d,emptyCounter()))){counterQuery='';renderCounter()}}
-async function counterPayment(p){if(['cash','card','other','unspecified'].includes(p)&&await counterChange(d=>d.payment=p))renderCounter()}
-function counterSaveConfirm(){if(!counterValid(counter)||counterBusy)return;show(head(tr('Confirm offline sale','تأكيد البيع دون اتصال'))+`<p>${tr('Save a local receipt for later entry into your computer system. This does not deduct stock or submit a payment.','احفظ إيصالاً محلياً لإدخاله لاحقاً في منظومة الكمبيوتر. لا يخصم المخزون ولا ينفذ الدفع.')}</p><div class="counter-line-total"><small>${counter.lines.length} ${tr('lines','بنود')}</small><strong>${counterMoney(counterTotal(counter))}</strong></div>${counter.payment==='cash'?`<label>${tr('Cash received (optional) · LYD','النقد المستلم (اختياري) · د.ل')}<input id="cashGiven" inputmode="decimal" placeholder="0.000"></label><p id="cashChange" class="muted"></p>`:''}<button class="primary" style="width:100%" onclick="finalizeCounter()">${tr('Save receipt','حفظ الإيصال')}</button>`);if($('cashGiven'))$('cashGiven').oninput=()=>{let v=millimes($('cashGiven').value);$('cashChange').textContent=v===null?'':v<counterTotal(counter)?tr('Cash is below total','النقد أقل من الإجمالي'):tr('Change: ','الباقي: ')+counterMoney(v-counterTotal(counter))}}
-async function finalizeCounter(){if(counterBusy||!counterReady||!counterValid(counter))return;let raw=$('cashGiven')?.value.trim()||'',tender=raw?millimes(raw):null;if(raw&&(tender===null||tender<counterTotal(counter))){toast(tr('Enter valid cash received or leave blank','أدخل النقد المستلم أو اتركه فارغاً'));return}counterBusy=true;let receipt={id:uid(),schema:1,createdAt:now(),localDate:today(),currency:'LYD',lines:structuredClone(counter.lines),payment:counter.payment,totalM:counterTotal(counter),cashM:tender,changeM:tender===null?null:tender-counterTotal(counter),reconciliation:'local-only'};try{await counterTx(['counterDraft','counterReceipts'],'readwrite',t=>{t.objectStore('counterReceipts').add(receipt);t.objectStore('counterDraft').put(emptyCounter())});counter=emptyCounter();counterQuery='';updateCounterNav();closeModal();renderCounter();receiptDetail(receipt);console.log('HUB_COUNTER_RECEIPT_SAVED')}catch(e){toast(tr('Receipt not saved. Draft retained. ','لم يُحفظ الإيصال. بقيت المسودة. ')+e.message)}finally{counterBusy=false}}
+async function counterRemove(id){if(await counterChange(d=>d.lines=d.lines.filter(x=>x.id!==id),{label:tr('Item removed','تمت الإزالة')})){closeModal();renderCounter()}}
+async function counterQty(id,delta){if(await counterChange(d=>{let l=d.lines.find(x=>x.id===id);if(!l||l.qty+delta<1||l.qty+delta>999)throw Error('Quantity out of range');l.qty+=delta},{label:tr('Quantity changed','تم تغيير الكمية')}))renderCounter()}
+async function counterDiscard(){if(!counter.lines.length||!confirm(tr('Discard this unfinished sale? Saved receipts are kept.','حذف البيع غير المكتمل؟ الإيصالات المحفوظة تبقى.')))return;if(await counterChange(d=>Object.assign(d,emptyCounter()),{label:tr('Draft cleared','حُذفت المسودة')})){counterQuery='';renderCounter()}}
+
+// Only unresolved lines have fields. Always calculate in integer millimes.
+function renderPending(l,i){
+ return `<fieldset class="priceCheck">
+  <legend><bdi>${esc(l.brand)}</bdi> × ${l.qty}</legend>
+  ${l.detail?`<small dir="auto">${esc(l.detail)}</small>`:''}
+  <small class="hint">${esc(priceHint(l))}</small>
+  <div class="pair">
+   <label>${tr('Selling unit','وحدة البيع')}<input required maxlength="80" dir="auto" id="u${i}" placeholder="${tr('Box, strip…','علبة، شريط…')}" value="${esc(l.unit)}"></label>
+   <label>${tr('Price · LYD','السعر · د.ل')}<input required inputmode="decimal" maxlength="16" dir="ltr" id="v${i}" value="${decimal(l.unitM)}"></label>
+  </div>
+ </fieldset>`
+}
+function paymentOptions(value){
+ return ['cash','card','other','unspecified'].map(p=>`<option value="${p}" ${value===p?'selected':''}>${paymentName(p)}</option>`).join('')
+}
+function saveCheckoutProgress(form,draft){
+ if(!db||switching||!form.isConnected||counter!==draft)return
+ const entry={id:'checkout',rev:draft.rev,payment:$('counterPay').value,cash:$('cashGiven').value,
+  fields:Array.from($('batch').querySelectorAll('input'),x=>x.value),ids:form.dataset.ids}
+ checkoutCache=entry
+ counterTx(['counterDraft'],'readwrite',t=>{
+  const s=t.objectStore('counterDraft'),get=s.get('current')
+  get.onsuccess=()=>{if(get.result?.rev===draft.rev)s.put(entry)}
+ }).catch(()=>{if(form.isConnected)$('cacheWarning').hidden=false})
+}
+async function reviewBasket(){
+ if(!counterReady||switching)return
+ if(queued)await writeTail
+ if(!counter.lines.length||switching||tab!=='sales'||counterView!=='draft')return
+ const draft=counter,checks=pendingLines(draft)
+ const checked=draft.lines.filter(l=>!checks.includes(l))
+ const ids=checks.map(l=>l.id).join(',')
+ const cached=checkoutCache?.rev===draft.rev&&checkoutCache?.ids===ids?checkoutCache:null
+ show(head(tr('Checkout','إتمام البيع'))+`<form id="finishSale">
+  <div class="saleTotal">
+   <div class="pairRow"><span>${basketTitle(draft)} · ${itemCount(draft)} ${tr('units','وحدة')}</span><small>${tr('Local receipt','إيصال محلي')}</small></div>
+   <strong dir="ltr" id="saleTotal">${counterMoney(counterTotal(draft))}</strong>
+  </div>
+  ${checked.length?`<details class="approved"><summary>${tr('Ready','جاهز')} · ${checked.length}</summary>
+   ${checked.map(l=>`<div class="pairRow"><span><bdi>${esc(l.brand)}</bdi> · ${l.qty} × ${esc(l.unit)}</span><strong dir="ltr">${counterMoney(lineTotal(l))}</strong></div>`).join('')}
+  </details>`:''}
+  <div id="batch">${checks.length?`<p class="checkPrompt">${tr('Check unit and price','راجع الوحدة والسعر')} · ${checks.length}</p>${checks.map(renderPending).join('')}`:''}</div>
+  <label class="pairRow method">${tr('Payment','الدفع')}<select id="counterPay">${paymentOptions(cached?.payment||draft.payment)}</select></label>
+  <div id="cashArea"><label>${tr('Cash received · optional','النقد المستلم · اختياري')}
+   <input inputmode="decimal" dir="ltr" id="cashGiven" autocomplete="off" maxlength="16" placeholder="0.000" value="${esc(cached?.cash||'')}"></label>
+   <div id="cashChange" role="status"></div>
+  </div>
+  <small class="muted">${tr('Saved on this phone only. No payment or stock changes.','يُحفظ على الهاتف فقط. لا يُنفّذ الدفع ولا يُخصم المخزون.')}</small>
+  <small id="cacheWarning" class="warn" hidden>${tr('Checkout inputs could not be backed up.','تعذّر حفظ بيانات الدفع مؤقتاً.')}</small>
+  <button type="submit" class="primary" id="saveReceipt">${tr('Save receipt','حفظ الإيصال')}</button>
+ </form>`)
+ const form=$('finishSale');form.dataset.ids=ids
+ if(cached)Array.from($('batch').querySelectorAll('input')).forEach((x,i)=>x.value=cached.fields[i]??x.value)
+ const compute=()=>{
+  const next=structuredClone(draft),pay=$('counterPay').value
+  next.payment=pay
+  let bad=null,priceError=false
+  checks.forEach((l,i)=>{
+   const u=$('u'+i),v=$('v'+i),amount=millimes(v.value),unit=u.value.trim()
+   const line=next.lines.find(x=>x.id===l.id)
+   if(!unit&&!bad)bad=u
+   if(!amount){priceError=true;if(!bad)bad=v}
+   if(unit!==line.unit||amount!==line.unitM||needsCheck(l))line.verified=false
+   Object.assign(line,{unit,unitM:amount,checked:true,autoBasis:null})
+  })
+  const total=counterTotal(next)
+  $('saleTotal').textContent=priceError?'—':counterMoney(total)
+  $('cashArea').hidden=pay!=='cash'
+  const raw=pay==='cash'?$('cashGiven').value.trim():''
+  const cash=raw?millimes(raw):null
+  let msg=''
+  if(raw&&cash===null)msg=tr('Check cash amount','راجع المبلغ')
+  else if(raw&&!priceError)msg=cash<total?tr('Short by ','المتبقي ')+counterMoney(total-cash):tr('Change · ','الباقي · ')+counterMoney(cash-total)
+  $('cashChange').textContent=msg
+  $('cashChange').className=raw&&(cash===null||cash<total)?'warn':''
+  return {next,raw,bad}
+ }
+ const changed=()=>{compute();saveCheckoutProgress(form,draft)}
+ $('batch').oninput=changed
+ $('cashGiven').oninput=changed
+ $('counterPay').onchange=()=>{$('cashGiven').value='';changed()}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(switching||counterBusy||queued)return
+  if(draft!==counter||pendingLines().map(l=>l.id).join(',')!==ids){
+   await reviewBasket()
+   return toast(tr('Basket changed. Check the updated total.','تغيّرت السلة. راجع الإجمالي الجديد.'))
+  }
+  const {next,raw,bad}=compute()
+  if(bad){bad.focus();toast(tr('Check the unit and price. Use up to three decimals.','تحقق من الوحدة والسعر حتى ثلاث خانات عشرية.'));return}
+  await finalizeCounter(next,raw)
+ }
+ compute()
+}
+async function finalizeCounter(sale=counter,raw=$('cashGiven')?.value.trim()||''){
+ if(switching||counterBusy||queued||!counterReady||!counterValid(sale)||pendingLines(sale).length)return
+ const tender=raw?millimes(raw):null,total=counterTotal(sale)
+ if(raw&&(tender===null||tender<total)){
+  $('cashGiven')?.focus()
+  return toast(tr('Enter enough cash or leave the field blank.','أدخل مبلغاً كافياً أو اترك الخانة فارغة.'))
+ }
+ switching=true;counterBusy=true
+ const button=$('saveReceipt')
+ if(button)button.disabled=true
+ const lines=sale.lines.map(({autoBasis,...line})=>line)
+ const receipt={id:uid(),schema:1,createdAt:now(),localDate:today(),currency:'LYD',lines,payment:sale.payment,totalM:total,cashM:tender,changeM:tender===null?null:tender-total,reconciliation:'local-only'}
+ try{
+  await writeDraft(emptyCounter(),{receipt})
+ }catch(e){
+  if(button)button.disabled=false
+  toast(tr('Not saved. Check the draft. ','لم يُحفظ. راجع المسودة. ')+e.message);return
+ }finally{counterBusy=false;switching=false}
+ lastEdit=null;counterQuery=''
+ updateCounterNav();closeModal();renderCounter();receiptDetail(receipt)
+ console.log('HUB_COUNTER_RECEIPT_SAVED')
+}
+
 function paymentName(p){return ({cash:tr('Cash','نقداً'),card:tr('Card','بطاقة'),other:tr('Other','أخرى'),unspecified:tr('Not specified','غير محدد')})[p]||p}
-function renderCounter(){if(tab!=='sales')return;let top=`<div class="counter-top"><div><h1>${tr('Counter','نقطة البيع')}</h1></div><span class="counter-local">● ${tr('Local only','محلي فقط')}</span></div><div class="counter-tabs"><button class="${counterView==='draft'?'chosen':''}" onclick="counterView='draft';renderCounter()">${tr('Current sale','البيع الحالي')}</button><button class="${counterView==='history'?'chosen':''}" onclick="showCounterHistory()">${tr('Receipts','الإيصالات')}</button></div>`;if(!counterReady){$('main').innerHTML=top+'<p class="notice">'+tr('Local receipt storage unavailable. Sales are disabled to prevent data loss.','تخزين الإيصالات غير متاح. البيع معطل لمنع فقدان البيانات.')+'</p>';return}if(counterView==='history'){renderReceiptHistory(top);return}
- $('main').innerHTML=top+`<div class="counter-search"><input id="counterQ" class="search" type="search" dir="auto" autocomplete="off" placeholder="${tr('Find item','بحث')}" value="${esc(counterQuery)}">${scanButton('counter')}<button onclick="counterManual()">+ ${tr('Manual item','صنف يدوي')}</button></div><div id="scanNotice" hidden></div><div id="counterResults"></div><div class="row between counter-heading"><h3>${tr('Receipt items','بنود الإيصال')}</h3>${counter.lines.length?`<button class="counter-text" onclick="counterDiscard()">${tr('Discard draft','حذف المسودة')}</button>`:''}</div>${counter.lines.length?counter.lines.map(l=>`<div class="counter-line"><div class="row between"><div class="grow" dir="auto"><strong>${esc(l.brand)}</strong><small>${!l.checked?tr('Estimate · ','تقديري · '):''}${esc(l.unit)||tr('Check unit','راجع الوحدة')} · ${counterMoney(l.unitM)} / ${tr('unit','وحدة')}</small></div><strong>${counterMoney(lineTotal(l))}</strong></div><div class="row between"><div class="counter-qty"><button onclick="counterQty('${l.id}',-1)" ${l.qty<=1?'disabled':''}>−</button><b>${l.qty}</b><button onclick="counterQty('${l.id}',1)" ${l.qty>=999?'disabled':''}>+</button></div><button aria-label="${tr('Remove','إزالة')} ${esc(l.brand)}" onclick="counterRemove('${l.id}')">×</button><button onclick="counterEdit('${l.id}')">${tr('Edit line','تعديل البند')}</button></div></div>`).join(''):`<div class="panel"><p class="muted">${tr('Search for a medicine above or enter an item manually.','ابحث عن دواء أعلاه أو أدخل صنفاً يدوياً.')}</p></div>`}<label>${tr('Payment method (record only)','طريقة الدفع (تسجيل فقط)')}<select id="counterPay">${['cash','card','other','unspecified'].map(p=>`<option value="${p}" ${counter.payment===p?'selected':''}>${paymentName(p)}</option>`).join('')}</select></label><div class="counter-checkout counter-hero"><div><small>${pendingLines().length?tr('Estimate','تقديري'):tr('Total','الإجمالي')}</small><strong>${counterMoney(counterTotal(counter))}</strong></div><button class="primary" ${counter.lines.length?'':'disabled'} onclick="reviewBasket()">${tr('Review & save','مراجعة وحفظ')}</button></div>`;
- $('counterQ').onkeydown=e=>packKeyboard(e,'counter');$('counterQ').oninput=e=>{counterQuery=e.target.value;counterSearchResults()};$('counterPay').onchange=e=>counterPayment(e.target.value);counterSearchResults()
+function counterRow(l){
+ const pending=needsCheck(l)
+ return `<article class="counter-line">
+  <div class="lineInfo"><div><strong dir="auto">${esc(l.brand)}</strong>
+   <small>${pending?`<span class="needsUnit">${tr('Check','مراجعة')}</span> `:''}<bdi>${esc(l.unit)||tr('Unit missing','الوحدة ناقصة')}</bdi> · <bdi>${counterMoney(l.unitM)}</bdi></small>
+  </div><b dir="ltr">${counterMoney(lineTotal(l))}</b></div>
+  <div class="pairRow">
+   <div class="counter-qty">
+    <button aria-label="${tr('Decrease','إنقاص')} ${esc(l.brand)}" onclick="counterQty('${l.id}',-1)" ${l.qty===1?'disabled':''}>−</button>
+    <button class="amount" aria-label="${tr('Quantity','الكمية')} ${l.qty}" onclick="counterEdit('${l.id}');$('lineQty').focus();$('lineQty').select()">${l.qty}</button>
+    <button aria-label="${tr('Increase','زيادة')} ${esc(l.brand)}" onclick="counterQty('${l.id}',1)" ${l.qty>=999?'disabled':''}>+</button>
+   </div>
+   <div class="lineActions">
+    <button onclick="counterEdit('${l.id}')">${tr('Edit line','تعديل البند')}</button>
+    <button class="removeLine" aria-label="${tr('Remove','إزالة')} ${esc(l.brand)}" onclick="counterRemove('${l.id}')">×</button>
+   </div>
+  </div></article>`
 }
+function renderCounter(){
+ if(tab!=='sales')return
+ const top=`<div class="counter-top"><h1>${tr('Counter','نقطة البيع')}</h1><span class="counter-local">● ${tr('On device','على الهاتف')}</span></div>
+ <div class="counter-tabs" id="saleTabs">
+  <button class="${counterView==='draft'?'chosen':''}" onclick="draftView()">${tr('Sale','البيع')}</button>
+  <button id="heldTab" class="${counterView==='held'?'chosen':''}" onclick="showHeld()">${tr('Held','معلّق')}${held.length?' · '+held.length:''}</button>
+  <button class="${counterView==='history'?'chosen':''}" onclick="showCounterHistory()">${tr('Receipts','الإيصالات')}</button>
+ </div>`
+ if(!counterReady){$('main').innerHTML=top+'<p class="notice">'+tr('Cannot read local drafts. Sales are disabled to protect your data.','تعذّرت قراءة المسودات. تم إيقاف البيع لحماية بياناتك.')+'</p>';return}
+ if(counterView==='history'){renderReceiptHistory(top);return}
+ if(counterView==='held'){$('main').innerHTML=top+heldHTML();return}
+ const n=itemCount(counter),checks=pendingLines().length
+ $('main').innerHTML=top+`<div id="tillSearch"><div class="counter-search">
+  <input id="counterQ" class="search" type="search" dir="auto" autocomplete="off" placeholder="${tr('Find item','بحث')}" value="${esc(counterQuery)}">
+  ${scanButton('counter')}<button onclick="counterManual()">+ ${tr('Manual item','صنف يدوي')}</button>
+ </div><div id="counterResults"></div></div>
+ <div id="saleHeading" class="pairRow"><b>${basketTitle(counter)}${n?' · '+n+' '+tr('units','وحدة'):''}</b>
+ ${n?`<button id="holdBasket" onclick="switchBasket()"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="12" rx="1"/><rect x="10" y="2" width="3" height="12" rx="1"/></svg>${tr('Hold','تعليق')}</button>`:''}</div>
+ ${editNotice()}
+ ${n?counter.lines.map(counterRow).join('')+`<button class="counter-text" onclick="counterDiscard()">${tr('Discard draft','حذف المسودة')}</button>`:
+ `<section class="blankBasket">
+  <div class="basketMark">${navIcon('sales')}</div>
+  <b>${tr('Ready for the next sale','جاهز للبيع')}</b>
+  <p>${tr('Scan a pack, search by name or enter a price manually.','امسح الباركود، ابحث بالاسم أو أدخل السعر يدوياً.')}</p>
+  ${held.length?`<button onclick="showHeld()">${tr('View held baskets','عرض السلال المعلّقة')} · ${held.length}</button>`:''}
+ </section>`}
+ <div class="counter-checkout counter-hero" id="tillFoot"><div>
+  <small>${checks?tr('Estimate · ','تقديري · ')+checks+tr(' to check',' للمراجعة'):tr('Total','الإجمالي')}</small>
+  <strong dir="ltr">${counterMoney(counterTotal(counter))}</strong>
+ </div><button class="primary" id="checkout" ${n?'':'disabled'} onclick="reviewBasket()">${tr('Checkout','إتمام البيع')}</button></div>`
+ $('counterQ').onkeydown=e=>packKeyboard(e,'counter')
+ $('counterQ').oninput=e=>{counterQuery=e.target.value;counterSearchResults()}
+ counterSearchResults()
+}
+
 async function showCounterHistory(){if(!counterReady)return;try{receiptRows=await counterTx(['counterReceipts'],'readonly',(t,out)=>{let r=t.objectStore('counterReceipts').getAll();r.onsuccess=()=>out(r.result)});receiptRows.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));counterView='history';renderCounter()}catch(e){toast(tr('Cannot read receipts','تعذر قراءة الإيصالات'))}}
 function renderReceiptHistory(top){let todayRows=receiptRows.filter(r=>r.localDate===today()),total=todayRows.reduce((s,r)=>s+r.totalM,0);$('main').innerHTML=top+`<div class="counter-hero"><small>${tr('Today’s saved receipts','إيصالات اليوم')}</small><strong>${counterMoney(total)}</strong><span>${todayRows.length} ${tr('receipts · local only','إيصالات · محلية فقط')}</span></div><div class="actions"><button onclick="exportReceipts('csv')">${tr('Export CSV','تصدير CSV')}</button><button onclick="exportReceipts('json')">${tr('Export JSON','تصدير JSON')}</button></div><h3 class="counter-heading">${tr('Receipt history','سجل الإيصالات')} · ${receiptRows.length}</h3>${receiptRows.length?receiptRows.slice(0,200).map(r=>`<button class="counter-result" onclick="receiptById('${r.id}')"><span class="grow"><strong>#${esc(r.id.slice(-8).toUpperCase())}</strong><small>${esc(new Date(r.createdAt).toLocaleString())} · ${paymentName(r.payment)}</small></span><strong>${counterMoney(r.totalM)}</strong></button>`).join(''):`<p class="muted">${tr('No saved receipts yet.','لا توجد إيصالات محفوظة بعد.')}</p>`}${receiptRows.length>200?`<p class="muted">${tr('Latest 200 shown. Exports include all receipts.','أحدث ٢٠٠ إيصال معروض. التصدير يشمل الجميع.')}</p>`:''}`}
 function receiptById(id){let r=receiptRows.find(x=>x.id===id);if(r)receiptDetail(r)}
@@ -712,7 +1073,7 @@ let lastReceipt=null;
 function downloadReceipt(id){let r=lastReceipt?.id===id?lastReceipt:receiptRows.find(x=>x.id===id);if(!r)return;let s=['Pharmacy Price Hub — LOCAL RECEIPT',r.id,r.createdAt,...r.lines.map(l=>l.brand+' | '+l.qty+' × '+l.unit+' | '+decimal(l.unitM)+' LYD | '+decimal(lineTotal(l))+' LYD'),'TOTAL: '+decimal(r.totalM)+' LYD','Payment: '+r.payment,'Local only — not synced to POS.'].join('\n');download('Receipt-'+r.id+'.txt',s,'text/plain')}
 function exportReceipts(type){let rows=receiptRows;if(type==='json'){download('PharmacyHub-receipts-'+today()+'.json',JSON.stringify({schema:1,currency:'LYD',exportedAt:now(),receipts:rows},null,2),'application/json');return}let csv=v=>{let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};let cols=['receipt_id','created_at','payment','receipt_total_lyd','line_id','product_id','scope','item','barcode','unit','quantity','unit_price_lyd','line_total_lyd','reference_price_lyd','reference_date','reconciliation'];let data=rows.flatMap(r=>r.lines.map(l=>[r.id,r.createdAt,r.payment,decimal(r.totalM),l.id,l.productId,l.scope,l.brand,l.barcode,l.unit,l.qty,decimal(l.unitM),decimal(lineTotal(l)),l.referenceM===null?'':decimal(l.referenceM),l.priceDate,r.reconciliation]));download('PharmacyHub-receipts-'+today()+'.csv','\ufeff'+[cols,...data].map(a=>a.map(csv).join(',')).join('\r\n'),'text/csv')}
 
-function appendCounterAction(p){if(p.archived||canEdit()||!counterReady)return;$('modal').insertAdjacentHTML('beforeend',`<div class="actions" style="margin-top:12px"><button class="primary" onclick="counterAdd('${p.id}','${mode}')">${tr('+ Add to current sale','+ إضافة للبيع الحالي')}</button><button onclick="closeModal();openCounter()">${tr('Open counter','فتح نقطة البيع')}</button></div>`)}
+function appendCounterAction(p){if(p.archived||canEdit()||!counterReady)return;$('modal').insertAdjacentHTML('beforeend',`<div class="actions" style="margin-top:12px"><button class="primary" onclick="closeModal();quickAdd('${p.id}','${mode}')">${tr('+ Add to current sale','+ إضافة للبيع الحالي')}</button><button onclick="closeModal();openCounter()">${tr('Open counter','فتح نقطة البيع')}</button></div>`)}
 init();
 </script></body></html>
 

@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const html=fs.readFileSync('v3/app/src/main/assets/index.html','utf8');
 const js=html.split('<script>')[1].split('</script>')[0].replace(/\ninit\(\);\s*$/,'');
 const elements=new Map();function el(id){if(!elements.has(id))elements.set(id,{value:'',textContent:'',innerHTML:'',open:false,close(){this.open=false},showModal(){this.open=true},focus(){},insertAdjacentHTML(pos,html){this.innerHTML+=html},style:{}});return elements.get(id)}
-const ctx=vm.createContext({console,window:{scrollTo(){}},document:{getElementById:el,documentElement:{},createElement:()=>({})},structuredClone,confirm:()=>true,setTimeout:()=>0,clearTimeout:()=>{},setInterval:()=>0,Date,fetch:async()=>{throw Error('offline')},AbortSignal,crypto:require('node:crypto').webcrypto});
+const ctx=vm.createContext({console,window:{scrollTo(){}},document:{getElementById:el,documentElement:{},createElement:()=>({})},structuredClone,queueMicrotask,confirm:()=>true,setTimeout:()=>0,clearTimeout:()=>{},setInterval:()=>0,Date,fetch:async()=>{throw Error('offline')},AbortSignal,crypto:require('node:crypto').webcrypto});
 vm.runInContext(js,ctx);
 (async()=>{await vm.runInContext(`(async()=>{
  const check=(t,m)=>{if(!t)throw Error(m)};
@@ -18,9 +18,12 @@ vm.runInContext(js,ctx);
  let persisted,receipts=[],fail=false;
  counterTx=async(stores,kind,fn)=>{
   if(fail)throw Error('simulated storage failure');
-  const draft=structuredClone(persisted),saved=structuredClone(receipts);
-  let result;
-  fn({objectStore:n=>({put:x=>persisted=structuredClone(x),add:x=>receipts.push(structuredClone(x)),get:()=>{let r={result:persisted};queueMicrotask(()=>r.onsuccess());return r}})},x=>result=x);
+  let draft=structuredClone(persisted),saved=structuredClone(receipts),result,aborted=false;
+  const store={put:x=>draft=structuredClone(x),delete:()=>{},add:x=>saved.push(structuredClone(x)),get:()=>{let r={result:persisted};queueMicrotask(()=>r.onsuccess());return r}};
+  fn({objectStore:n=>store,abort:()=>aborted=true},x=>result=x);
+  await Promise.resolve();
+  if(aborted)throw Error('Write conflict');
+  persisted=draft;receipts=saved;
   return result;
  };
  counter=emptyCounter();check(await counterChange(d=>d.lines.push(p,b)),'draft save');check(persisted.lines.length===2&&counterTotal(counter)===32565,'durable draft payload');
