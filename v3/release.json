@@ -1,6 +1,6 @@
 {
-  "versionCode": 73,
-  "versionName": "7.3",
+  "versionCode": 74,
+  "versionName": "7.4",
   "publish": false,
-  "notes": "Price boxes, strips and tablets together. Calculate a single receipt or save a verified private box size in Edit. Counts and exact line totals stay on local receipts. The bundled catalog is unchanged."
+  "notes": "Private catalog matching for Excel, CSV, TSV and JSON. Preview changes, export skipped rows and undo the last import."
 }
