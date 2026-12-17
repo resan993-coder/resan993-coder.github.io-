@@ -1,6 +1,6 @@
 {
-  "versionCode": 72,
-  "versionName": "7.2",
+  "versionCode": 73,
+  "versionName": "7.3",
   "publish": false,
-  "notes": "One-screen checkout, review only uncertain lines, hold and resume multiple baskets, undo the last basket edit, recover interrupted checkout, and prevent duplicate receipts. No changes to the bundled catalog."
+  "notes": "Price boxes, strips and tablets together. Calculate a single receipt or save a verified private box size in Edit. Counts and exact line totals stay on local receipts. The bundled catalog is unchanged."
 }
