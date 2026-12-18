@@ -1,6 +1,6 @@
 {
-  "versionCode": 74,
-  "versionName": "7.4",
+  "versionCode": 75,
+  "versionName": "7.5",
   "publish": false,
-  "notes": "Private catalog matching for Excel, CSV, TSV and JSON. Preview changes, export skipped rows and undo the last import."
+  "notes": "Adds private lot expiry reminders and comparable price changes with history. Includes guided catalog matching."
 }

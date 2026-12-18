@@ -304,6 +304,27 @@ nav#nav button.active{background:#e0f6ef;color:#00574e}
 #dataHub #confirmCatalog{position:static}
 #dataHub #sheetPlan .flowList{max-height:26dvh}
 
+
+.watchBar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
+.watchBar button{background:var(--mint);color:var(--leaf);font-size:14px;font-weight:650;padding-inline:6px}
+#nav #alertCount:not(:empty){position:absolute;top:0;inset-inline-end:3px;border-radius:12px;background:#b6432d;color:#fff;min-width:18px;padding:2px 4px;font-size:11px;font-weight:700}
+#watch .caps{color:var(--teal)}
+.watchItem{display:grid;gap:6px;padding:14px 12px;margin:0 0 9px;border:1px solid var(--line);border-radius:15px;background:var(--paper);font-size:14px}
+.watchItem>bdi{font-weight:750;font-size:16px}
+.watchItem small:empty{display:none}
+.lotState{background:var(--mint);color:var(--leaf);font-size:12px;padding:4px 8px;display:inline-flex;font-weight:700;border-radius:10px;max-width:100%;font-variant-numeric:tabular-nums}
+.lotState.past{background:#ffe1db;color:#922822}
+.lotState.soon{background:var(--cream);color:var(--hint)}
+.lotState.watch{background:#e3edf6;color:#234965}
+.lotCall{font-size:13px;border-radius:10px;padding:9px 10px;background:var(--cream);color:var(--hint);line-height:1.7;overflow-wrap:anywhere}
+.lotCall .lotState{padding:0 6px}
+.lotPanel{margin:12px 0}.lotPanel summary{line-height:1.6}
+#modal #lotList button,#modal .lotPanel button,#modal .linkLike{border:none;background:var(--mint);color:var(--leaf);padding:7px 10px;font-weight:650;font-size:13px}
+#modal #lotList .pairRow{flex-wrap:wrap}
+#watchRows{max-height:49dvh;overflow:auto;overscroll-behavior:contain}
+#watchRows button{font-size:13px}
+
+
 </style><body><header><div><strong id="title">Pharmacy Price Hub</strong><div class="muted" id="offline">● Offline · LYD</div></div><button id="lang" onclick="switchLang()">العربية</button></header><main id="main"><p>Opening local database…</p></main><nav id="nav"></nav><dialog id="modal"></dialog><div id="toast" hidden></div><input type="file" id="restore" accept=".json,application/json" hidden><input type="file" id="importFile" accept=".csv,.tsv,.txt,text/*" hidden><script>
 'use strict';
 const LEGACY_ROWS=[["plavix مصري", 52.7, "28 قرص"], ["358291008036", 65.7, ""], ["Acm Depiwhite Advanced 40ml", 58.5, "cream"], ["Adol Syrup 250mg/ml", 13.27, "SYRUP"], ["advances energy", 52.67, ""], ["Advancis Extra Cough Relief Kids 100ml", 22.05, "SYRUP"], ["aerius 0.5mg/ml", 36.4, "60ml"], ["aleen 3", 46.0, "قطن اطفال جامبو"], ["allzyme max", 34.2, "20tab"], ["Amoclan Bid 400mg/5ml", 23.41, "Susp"], ["amoxicillin 500mg 21cap", 1.17, "Lachifarma"], ["Anusol Oint", 45.22, "/"], ["apitusik 100ml", 27.01, ""], ["Aprofort 300/5mg", 96.9, ""], ["aqualarm 10ml eye drops", 66.64, ""], ["aqueous cream", 5.28, "xbc"], ["Arcoxia 90mg 14tab Msd الامل", 61.65, "tab"], ["Babylino Sensitive 5 44pcs", 63.0, "قطن اطفال"], ["Banocene 10g Powder", 15.05, ""], ["batocin powder", 11.5, "powder"], ["Benox 0.4% 10ml Epico", 5.53, "Eye Drops"], ["bepanthen skin moisturizer", 27.28, "30g"], ["Betaderm", 5.73, "cream egypt"], ["Betaderm Oint 15g Eipico Egypt", 5.72, "OINT"], ["betadine 120ml", 14.95, "الباكو"], ["betaseptine 500ml", 35.2, "SOLUTION"], ["BIXA 6", 40.0, ""], ["bravomil 1", 38.34, "حليب أطفال"], ["bronchokod 5%", 11.4, "125ml"], ["brufen 100mg/5ml", 13.95, "150ml"], ["Bumble 6 Gambo", 62.5, ""], ["bumble 7", 62.5, ""], ["butalin (salbutamol) 4mg", 12.56, "tab 20"], ["Calperos 500mg 60tab France", 49.5, "tab"], ["calridol 1000mg/100ml", 8.73, ""], ["canped m", 20.0, "قطن عجزه وظروف"], ["cariax gingival tooth paste", 41.44, ""], ["caviar conditioner A", 27.0, ""], ["ceftrix 1g inj", 70.61, "amp 10"], ["celebrex 200459", 29.74, "/"], ["centrum 50+advance", 82.75, "Tab 30"], ["cetamyl 1000mg", 8.55, ""], ["chicco +0", 54.0, "رضاعة زجاج"], ["Chicoo Baby Moments Shampoo", 25.0, "shampoo"], ["chocco", 45.0, "شفاط حليب"], ["Cialis 20 Mg", 54.0, ""], ["cicaplast baume +bs", 86.9, ""], ["cicasilver ointment", 47.96, "50ml"], ["ciplodex-d 5ml e/d", 13.62, ""], ["Ciplodox-d 5ml Eye/ear Drops", 15.5, "Eye Ear Drops"], ["Ciprocin 10ml Eye/ear Drop", 11.5, "Eye Ear Drops"], ["Ciprodar 500mg", 12.02, "CAP"], ["ciprofar 500", 7.65, "/"], ["clear shampoo", 37.0, "650ml"], ["clexane 2000iu", 43.2, ""], ["cobal E", 17.77, ""], ["coltramyl 4mg", 52.76, ""], ["combivent unit dose vials", 165.0, "20unit dose"], ["compound sodium lactate ringer", 4.59, ""], ["co-tareg 80/12.5mg", 34.65, "Tab 14"], ["Crest Complete Xtra Fresh", 12.0, "Tooth Paste"], ["cristalli 125ml", 44.0, "زيت كريستال"], ["Daktacort 15g", 27.45, "creme"], ["daktacort cream", 14.4, "15g"], ["dano 900", 45.08, ""], ["\\Decozal 0.1% Metered Dose 10ml", 8.59, "Nasal Spray"], ["Denti Day Teething Gel 40ml - Alliance Pharma", 14.52, "GEL"], ["deo cream مزيل", 4.0, "30ml"], ["depiwhite m", 77.88, ""], ["depiwhite mask", 49.5, "40ml"], ["depovit b12", 10.57, ""], ["Detol 210", 9.5, "Solution"], ["Dexaflox 5ml Jamjoom", 18.67, "Eye Drops"], ["Doneocin Powder", 14.18, ""], ["Dove Beauty Cream Bar", 5.5, "Soap"], ["Durafos Injection", 9.45, ""], ["electronic blood pressure monitor", 96.9, ""], ["e-mox 250mg/5ml", 7.07, ""], ["Enriched Snake Oil Hair Repair Protective 30ml", 20.0, "Oil"], ["entresto 50mg 28 tab", 351.0, ""], ["Euthyrox 125", 20.93, ""], ["eutirox 125mg", 33.5, "tab 50"], ["EXCELLENCE 4", 55.0, ""], ["Excellence 5", 55.0, "صبغة شعر"], ["Exforge Hct 10/160/25mg 14tab Original", 65.89, "14tab"], ["feldene 20mg 10tab مصري", 17.16, ""], ["femfresh", 21.15, "Cleaning"], ["Fer Sandal Hair Removal Cream 90g", 8.5, "cream"], ["ferroheam plus 60 tab", 76.5, ""], ["fervex etat grippal", 20.12, "Sachets 8"], ["fexodine 180mg", 27.45, "Tab 14"], ["fine baby 6", 46.25, "48 طرف"], ["fluconazole 150", 7.3, ""], ["fml 5ml e/d", 30.8, ""], ["Folic Acid90cap", 13.05, "Valupak"], ["france bebe 2", 30.83, ""], ["France Lait 1", 33.75, "/"], ["France Lait Ar", 45.0, ""], ["fucicort 15g -irland", 48.6, ""], ["fucidin cream", 20.32, ""], ["Fucidin Crem", 40.03, "cream"], ["garnier 2.0", 17.0, "صبغة شعر"], ["garnier 3", 17.0, "صبغة شعر"], ["gas drops", 39.22, "Drop"], ["gasec 20mg", 47.47, ""], ["Gaviscon", 30.54, "SYRUP"], ["Gestat Advanced 60cap", 62.1, "CAP"], ["giggles I", 72.5, "30 طرف كلوت"], ["giggles L", 67.5, "30 طرف"], ["gillette venus 3 colours", 35.0, ""], ["glycerin cream 125ml", 12.5, ""], ["gorin cream 300ml", 8.0, "300ml"], ["gystinat cap", 67.5, ""], ["huxol 1200", 17.55, ""], ["Hyfresh 10ml Jamjoom", 20.25, "Eye Drops"], ["irosky", 89.87, ""], ["Isolone 20mg 30eff Tab Sothema", 9.2, "EFF"], ["jointmax 30 tab", 76.84, "30tab"], ["kapron 500mg", 18.49, ""], ["keppra 100mg/ml", 96.3, "150ml تركي"], ["kin gingival complex mw", 48.74, ""], ["k-jelly avalon", 20.25, ""], ["k-y jelly 82g", 36.96, ""], ["lamisil 1% cream", 68.85, ""], ["laser 2 lady", 7.0, ""], ["Levemir Flexpen 100u/ml 5pens Turky", 265.5, "Inj"], ["levothyrox 50ug", 21.81, "Germin"], ["Lido Spray", 15.75, ""], ["limitess man max", 47.47, "30tab"], ["Lisinopril 5mg 28tab Bristol", 14.02, "tab"], ["loreal 200", 29.0, "صبغة شعر"], ["loreal fresh extreme", 20.0, ""], ["m v cap", 13.05, ""], ["magnesium glycinate", 115.2, "60caps now"], ["Meconazole 2% - Itgan", 16.65, "cream"], ["MEGAMOX 625MG 14 TAB", 22.08, "Tab 14"], ["mellitofix trio 25/5/1000mg", 52.95, "Tab 20"], ["menthol -fix 40g", 3.25, ""], ["mentos fresh", 11.79, "مسكنة ولاعة"], ["mentos roll fruit", 3.27, ""], ["Metformin 500mg 84tab Bristol", 27.04, "tab"], ["microgynon 30", 9.24, "tab 21 الاصلي"], ["mixif 100mg/5ml", 13.09, "30ml"], ["mocroval 0.030%", 21.74, "cap 28"], ["Molfix 6 Gambo", 42.83, ""], ["Molfix Jumbo 4 60pcs", 42.66, "قطن اطفال"], ["Moov Rapid Relief 100g الهندية", 15.84, "OINT"], ["mucosolvan syp", 26.31, ""], ["Mycosat Oral Susp 30ml Api Jordan", 6.97, "Suspension"], ["narmacol lavement", 19.58, ""], ["Nasonex 0.05% 120doses Msd استيراد مصر", 34.78, "Inhalation"], ["neutrogena deep gel wash", 22.5, "Cleaning"], ["nicotine transdermal patch", 31.68, "Patch"], ["nifedipin 30mg", 47.37, "Tab 28"], ["Nivea Aqua Cool", 18.0, "Spray"], ["Nivea مزيل عرق", 18.0, "Spr"], ["novafen 600mg", 14.5, ""], ["nystatin ointment", 13.59, ""], ["olive oil", 37.13, "زيتون"], ["omega 3 6 9 1000mg", 45.0, "tab 60"], ["omisav 3", 50.76, ""], ["osteo phytum massage gel", 51.3, ""], ["Osteocare Original 30tab", 36.67, "tab"], ["panadol cold&flu day", 31.5, "24tab الاصفر"], ["papaya 300ml", 7.0, "لوشن جسم"], ["papaya 600ml", 12.0, "لوشن جسم"], ["pediagrow 3", 43.0, ""], ["pediamil 2", 43.0, ""], ["PEDIASURE CHOCOLATE 400G", 51.97, ""], ["pentasa 500mg", 249.22, ""], ["Perfect Balsam Honey 250ml", 10.0, "Balsm"], ["pharmexmer spray 2.6%100ml", 22.5, ""], ["Phenicol", 6.95, "OINT"], ["pic Ice spray", 15.75, "150ml"], ["PIC Thermometer", 24.07, "Thermometer"], ["Plaquenil 200382", 43.91, "Turki"], ["polyfresh", 37.8, "Drop"], ["premosan 20 tab", 12.6, ""], ["primalac AC ultima", 67.33, ""], ["Proctoglyvenol", 1.0, "Supp"], ["profer babies", 39.38, "30ml oral"], ["prosta-tab pr 0.4", 36.45, "tabuk 30tab"], ["Protex Antibacterial Soap 90g", 3.5, "Soap"], ["rexonnaa", 16.5, "/"], ["rivaroxaban 15mg", 0.0, "Sandoz"], ["roncey sebiaskin toner", 38.46, ""], ["rose glycerin 500ml", 16.0, "كريم"], ["Roza Calm (Calamine) lotion 150ml", 8.91, "Lotion"], ["roza ichthammol", 18.06, "50ml"], ["roza mouv 40ml", 15.3, ""], ["rozalyte +zinc", 7.65, "250ml"], ["rozana gentian violet", 8.98, ""], ["rozana sun care +75spf", 32.1, ""], ["rozana urea 10% body lotion", 28.07, ""], ["Saforelle Gentle Cleansung Care 250ml", 37.35, "Cleaning"], ["sanomil 2", 31.25, "حليب اطفال"], ["Scopinal 100ml Julphar", 29.7, "SYRUP"], ["Seroquel 200mg", 135.62, "tab"], ["similac gold 1", 48.0, ""], ["sinomarin adults 2.3%", 30.38, ""], ["sinomarin plus allergy", 40.05, ""], ["Slazenger A/S activeSport", 18.0, "Deodorant"], ["Slazenger PWR", 17.0, "Deodorant"], ["slazenger الازرق", 18.0, "مزيل عرق"], ["somazina 100mg/ml", 34.2, "/"], ["Starville Acne Prone Skin Facial Cleanser", 37.58, "Cleanser"], ["stopadol extra", 9.32, "Egyptian"], ["sulfur bp 10%", 16.19, "50ml"], ["sun day vitamin d3 50.000iu", 43.6, "Tab 30"], ["super viga 84000", 14.26, ""], ["supracan 400mg", 9.9, "Indian"], ["suprax 100mg/5ml", 25.65, ""], ["sweetener", 16.0, "/"], ["tardyferon b9", 42.3, "Tab 30"], ["Tavanic 500mg", 60.75, "5tab"], ["thlotacd compound 600mg", 61.2, "Tab 30"], ["tobractive(tobramycin)", 7.92, "Drob"], ["tocca shampoo", 9.45, "/"], ["top fresh 1", 26.0, ""], ["top fresh 15pads", 8.33, "قطن نساء سوبر"], ["tresemme shampoooo", 12.5, "/"], ["Trileptal 300mg 50tab Novartis Swiss", 96.8, "tab"], ["twink stars", 20.0, "عطر"], ["ultra magnesium 60 tab", 46.0, ""], ["urea 40% +salicylic acid 2%", 27.94, ""], ["uripan 5mg", 10.35, "Tab 30"], ["vaseline lip therapy 20g", 8.5, "مرطب شفاة"], ["vasicare", 45.01, "Turki"], ["vastarel 35", 34.2, ""], ["Vatika Black Seed", 6.5, "shampoo"], ["Vatika Honey & Egg", 6.5, "shampoo"], ["vedo cp plus (termometer)", 36.9, "مقياس حرارة"], ["Vermox 20mg/ml", 23.4, "Suspension"], ["vit b12", 31.24, "Stivits"], ["vitamin d3 50000", 34.31, "IEDOSE"], ["vitis whitening m w", 59.19, "/"], ["wellman plus", 67.66, "60cap"], ["Wellwoman Original 30cap Vitabiotics", 52.88, "CAP"], ["wetell امواس حلاقة 12", 12.0, ""], ["xalatan 0.005%", 51.7, "Eye Drops"], ["xarelto 10mg", 63.36, "/"], ["zestoretic 20/12.5", 18.25, ""], ["Zovirax 10g", 10.12, "cream"], ["zyprexa 10 اصلي", 213.84, "/"], ["اولويز نهاري", 6.25, "قطن نساء"], ["امواس فينوس spa breeze", 55.0, ""], ["بيداسيل AR", 50.0, ""], ["ترمس استيل 0.5L", 42.0, ""], ["جل موجه الاسود 250مل الازرق", 9.75, ""], ["جهاز اكواشيك", 126.45, "/"], ["جيليت 3", 17.0, "/"], ["حفاضه كبيره", 16.2, ""], ["حليب بيداميل AC", 50.0, ""], ["خل تفاح عضوي غير مبستر", 36.17, ""], ["رضاعة شيكو مشجرة زجاج 240ML", 21.0, ""], ["زيت برشوت", 13.5, ""], ["شامبو استحمام دوف", 14.25, "المصري"], ["شامبو جونسون وقت النوم", 15.0, ""], ["شامبو فاتيكا صغير - ثوم", 6.5, ""], ["شراب كرت 280مل", 7.0, ""], ["شكلاطة نسائية", 13.0, ""], ["صابون KOJIC", 6.5, ""], ["صابون كبريت", 4.81, ""], ["صابون لايف بوي", 3.5, ""], ["صبغة لوريال", 70.0, ""], ["غسول كلير اند كلين منظف 40مل", 20.57, "/"], ["قطن أذن أطفال جونسون", 7.5, ""], ["كولجيت", 2.75, "فرش اسنان"], ["بهاية تشكو الوان", 10.0, ""], ["مثبت شعر hd", 55.0, ""], ["مثبت شعر نوفا", 0.0, ""], ["مزيل عرق deo glycerine", 12.0, "125ml"], ["معطر فم ديدار", 4.5, ""]];
@@ -358,7 +379,7 @@ function thumb(p,cls='thumb'){return p.image?`<img class="${cls}" alt="" src="${
 function safeId(id){return typeof id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(id)}
 let unlocked=false,editView='products',alphaLetter='',alphaScript='latin';
 function canEdit(){return tab==='edit'&&unlocked}
-function lockEditing(){intake=null;linkAfterUnlock=null;unlocked=false;editPlan=null;importRows=[];draftImage='';if($('modal').open)$('modal').close()}
+function lockEditing(){pendingLot=null;intake=null;linkAfterUnlock=null;unlocked=false;editPlan=null;importRows=[];draftImage='';if($('modal').open)$('modal').close()}
 // Exact product identifiers are separate from typo-tolerant name search.
 function digitsOf(s) {
  return String(s??'').trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776))
@@ -850,7 +871,9 @@ const columns=[
  ['generic','Generic','الاسم العلمي','generic name|ingredient|active ingredient|المادة الفعالة'],
  ['manufacturer','Manufacturer','الشركة المصنعة','company|maker|الشركة|المصنع'],
  ['category','Category','الفئة','group|classification|المجموعة|القسم|التصنيف'],
- ['date','Price date','تاريخ السعر','price date|updated at|التاريخ|تاريخ التعديل']
+ ['date','Price date','تاريخ السعر','price date|updated at|التاريخ|تاريخ التعديل'],
+ ['batch','Lot number','رقم التشغيلة','batch number|batch no|batch code|lot|lot no|lot code|رقم الدفعة|التشغيلة|الباتش|رقم الباتش'],
+ ['expiry','Expiry date','تاريخ الصلاحية','expires|exp|expiration date|exp date|expiration|تاريخ الانتهاء|تاريخ انتهاء الصلاحية|الصلاحية']
 ]
 function guessColumns(headers){
  const map={}
@@ -879,14 +902,240 @@ function catalogIndex(doc){
  return entries
 }
 function importedFields(o,p){
+ if(Array.isArray(p.batches))o.batches=cleanBatches(p.batches)
  if(safeItemCode(p.externalId))o.externalId=p.externalId
  if(typeof p.importedAt==='string')o.importedAt=str(p.importedAt,40)
  return o
 }
 const safeItemCode=v=>typeof v==='string'&&/^[\p{L}\p{N}][\p{L}\p{N} ._:/+-]{0,79}$/u.test(v)
-function mergeExtra(x,row,book){}
-function prepareIncoming(entries){return entries}
-function planExtra(x,p,patch){}
+
+function lotName(s){
+ return typeof s==='string'&&s.length<=80&&s.trim()!==''&&!/[\x00-\x1f]/.test(s)
+}
+function cleanBatches(a){
+ if(!Array.isArray(a)||a.length>2000)fileProblem('Check the batch list.','راجع قائمة التشغيلات.')
+ const codes=new Set()
+ return a.map(b=>{
+  if(!b||!lotName(b.code)||!validDate(b.expires)||codes.has(exactText(b.code)))fileProblem('Check batch codes and expiry dates.','راجع أرقام التشغيلات وتواريخ الانتهاء.')
+  codes.add(exactText(b.code))
+  return {code:b.code.trim(),expires:b.expires,closed:b.closed===true,recorded:str(b.recorded,50)}
+ })
+}
+function mergeExtra(x,row,book){
+ if(!row.batch&&!row.expiry)return
+ const expires=fileDate(row.expiry,book,true)
+ if(!expires||!lotName(row.batch)){x.reason=tr('Supply both lot and valid expiry','أدخل رقم التشغيلة وتاريخ انتهاء صالحاً');return}
+ x.lots=[{code:row.batch,expires,closed:false,recorded:now()}]
+}
+// Multiple lots for the same exact item may arrive on separate rows. Fold
+// those rows only when every non-lot value agrees.
+function prepareIncoming(entries){
+ const groups=new Map(),output=[]
+ for(const x of entries){
+  if(!x.lots||x.reason){output.push(x);continue}
+  const {batch,expiry,...core}=x.o,key=JSON.stringify(core)
+  if(groups.has(key)){
+   const g=groups.get(key)
+   g.lots.push(x.lots[0]);g.extraRows.push(x.row)
+  }else{groups.set(key,x);x.extraRows=[];output.push(x)}
+ }
+ return output
+}
+function planExtra(x,p,patch){
+ if(!x.lots)return
+ const batches=(p?.batches||[]).slice()
+ const byCode=new Map(batches.map(b=>[exactText(b.code),b]))
+ for(const b of x.lots){
+  const k=exactText(b.code),prior=byCode.get(k)
+  if(prior&&prior.expires!==b.expires){x.reason=tr('Conflicting expiry for the same lot','تاريخان مختلفان لنفس التشغيلة');return}
+  if(!prior){batches.push(b);byCode.set(k,b)}
+ }
+ if(batches.length>2000){x.reason=tr('Too many lots for one product','عدد التشغيلات كبير');return}
+ if(batches.length!==(p?.batches?.length||0))patch.batches=batches
+}
+function dayGap(expires,day=today()){return Math.round((Date.parse(expires)-Date.parse(day))/86400000)}
+function expiryGroup(d){return d<0?'past':d<=30?'soon':d<=90?'watch':'later'}
+function gapText(n){
+ if(n<0)return tr('Expired','منتهي')
+ if(n===0)return tr('Expires today','ينتهي اليوم')
+ if(n===1)return tr('Tomorrow','غداً')
+ return n+tr(' days left',' يوم متبقٍ')
+}
+function liveBatches(p){return (p?.batches||[]).filter(b=>!b.closed).sort((a,b)=>a.expires.localeCompare(b.expires))}
+function pillForBatch(b){
+ const n=dayGap(b.expires)
+ return `<span class="lotState ${expiryGroup(n)}">${gapText(n)}</span>`
+}
+function rowsForBatches(doc=local){
+ const a=[]
+ for(const p of doc?.products||[])if(!p.archived&&p.batches)for(const b of liveBatches(p))a.push({p,b,d:dayGap(b.expires)})
+ return a.sort((x,y)=>x.d-y.d||x.p.brand.localeCompare(y.p.brand))
+}
+function countAlerts(){
+ const day=today()
+ let n=0
+ for(const p of local?.products||[])if(!p.archived&&p.batches)for(const b of p.batches)if(!b.closed&&dayGap(b.expires,day)<=30)n++
+ return n
+}
+function lotNotice(l){
+ if(l.scope!=='private')return ''
+ const p=getCounterProduct(l.productId,'private')
+ if(!p?.batches)return ''
+ const dates=liveBatches(p).filter(b=>dayGap(b.expires)<=30)
+ if(!dates.length)return ''
+ return `<div class="lotCall">${tr('Check the actual lot','راجع رقم التشغيلة الفعلي')} · ${dates.slice(0,3).map(b=>`<bdi>${esc(b.code)}</bdi> ${pillForBatch(b)}`).join(' · ')}${dates.length>3?' +'+(dates.length-3):''}</div>`
+}
+function lotSummary(p){
+ if(mode!=='private')return ''
+ const batches=liveBatches(p)
+ if(!batches.length&&!canEdit())return ''
+ return `<div class="flowPanel lotPanel"><div class="pairRow"><b>${tr('Batches','التشغيلات')} · ${batches.length}</b>${canEdit()?`<button id="editLots" onclick="manageLots('${p.id}')">${tr('Manage','إدارة')}</button>`:''}</div>
+  ${batches.length?`<details><summary>${esc(batches[0].code)} · ${batches[0].expires} ${pillForBatch(batches[0])}</summary>${batches.slice(1).map(b=>`<p><bdi>${esc(b.code)}</bdi> · ${b.expires} ${pillForBatch(b)}</p>`).join('')}</details>`:''}
+ </div>`
+}
+function manageLots(id,i=-1){
+ if(!canEdit()||mode!=='private'||saving)return
+ const p=local.products.find(p=>p.id===id)
+ if(!p)return
+ const batches=p.batches||[],b=batches[i]
+ const existing=!!b
+ show(head(tr('Batch expiry','انتهاء التشغيلات'))+`<div class="flowStack">
+  <bdi>${esc(p.brand)}</bdi>
+  <form id="batchForm" class="flowPanel flowStack">
+   <label>${tr('Lot / batch number','رقم التشغيلة')}<input id="lotCode" required maxlength="80" dir="auto" autocomplete="off" value="${esc(b?.code||'')}"></label>
+   <label>${tr('Expiry on pack','انتهاء الصلاحية على العبوة')}<input id="lotDate" required autocomplete="off" dir="ltr" placeholder="MM/YYYY · YYYY-MM-DD" maxlength="12" value="${esc(b?.expires||'')}"></label>
+   <small>${tr('Month only uses the last day of that month.','عند إدخال شهر وسنة فقط يُستخدم آخر يوم في الشهر.')}</small>
+   <div id="dayHint" role="status"></div>
+   <button class="primary" type="submit">${existing?tr('Save changes','حفظ التعديلات'):tr('Add batch','إضافة تشغيلة')}</button>
+   ${existing?`<button type="button" onclick="manageLots('${id}')">${tr('Cancel','إلغاء')}</button>`:''}
+  </form>
+  <button onclick="detail('${id}')">${tr('Back to product','العودة للصنف')}</button>
+  <div id="lotList">${batches.map((b,j)=>({b,j})).sort((a,b)=>Number(a.b.closed)-Number(b.b.closed)||a.b.expires.localeCompare(b.b.expires)).map(({b,j})=>`<div class="flowItem">
+    <div class="pairRow"><strong dir="auto">${esc(b.code)}</strong>${b.closed?`<small>${tr('Archived','مؤرشف')}</small>`:pillForBatch(b)}</div>
+    <div class="pairRow"><bdi>${b.expires}</bdi><button data-lot="${j}">${tr('Edit','تعديل')}</button><button data-archive="${j}">${b.closed?tr('Restore','استعادة'):tr('Archive','أرشفة')}</button></div>
+   </div>`).join('')}</div>
+ </div>`)
+ const date=()=>fileDate($('lotDate').value,null,true)
+ $('lotDate').oninput=()=>{const v=date();$('dayHint').innerHTML=v?v+' '+pillForBatch({expires:v}):''}
+ $('lotDate').oninput()
+ async function writeLots(next){
+  if(!canEdit()||mode!=='private'||!local.products.includes(p))return
+  if(await commit(doc=>{doc.products.find(p=>p.id===id).batches=cleanBatches(next)},'private')){
+   render();manageLots(id)
+  }
+ }
+ $('batchForm').onsubmit=e=>{
+  e.preventDefault()
+  const code=$('lotCode').value.trim(),expires=date()
+  if(!lotName(code)||!expires)return toast(tr('Check lot number and date.','راجع رقم التشغيلة والتاريخ.'))
+  if(batches.some((b,j)=>j!==i&&exactText(b.code)===exactText(code)))return toast(tr('Lot already recorded. Edit that entry.','التشغيلة مسجلة. عدّلها من القائمة.'))
+  const next=batches.slice()
+  next[existing?i:batches.length]={code,expires,closed:b?.closed||false,recorded:now()}
+  return writeLots(next)
+ }
+ $('lotList').querySelectorAll('[data-lot]').forEach(btn=>btn.onclick=()=>manageLots(id,Number(btn.dataset.lot)))
+ $('lotList').querySelectorAll('[data-archive]').forEach(btn=>btn.onclick=()=>{
+  const j=Number(btn.dataset.archive)
+  return writeLots(batches.map((v,k)=>j===k?{...v,closed:!v.closed}:v))
+ })
+}
+
+
+// Compare consecutive private sale prices only when the recorded units agree.
+function changedPrices(doc){
+ const byId=new Map(doc.products.filter(p=>!p.archived).map(p=>[p.id,p]))
+ const history=new Map(),out=[]
+ for(const q of doc.prices){
+  if(!byId.has(q.product_id)||q.type!=='sale'||q.source_id!=='own')continue
+  if(!history.has(q.product_id))history.set(q.product_id,[])
+  history.get(q.product_id).push(q)
+ }
+ const basis=q=>JSON.stringify([exactText(q.unit),q.boxPack?.strips,q.boxPack?.tablets,q.boxPack?.key])
+ for(const [id,rows] of history){
+  rows.sort((a,b)=>b.date.localeCompare(a.date)||b.created_at.localeCompare(a.created_at))
+  for(let i=0;i<rows.length-1;i++){
+   const to=rows[i],from=rows[i+1],a=millimes(from.value),b=millimes(to.value)
+   if(!a||!b||a===b||!to.unit?.trim()||basis(to)!==basis(from))continue
+   out.push({p:byId.get(id),a,b,from,to})
+  }
+ }
+ return out.sort((a,b)=>b.to.date.localeCompare(a.to.date)||b.to.created_at.localeCompare(a.to.created_at))
+}
+function reviewEntry(){
+ if(tab!=='catalog')return
+ const n=countAlerts()
+ $('main').insertAdjacentHTML('afterbegin',`<div class="watchBar"><button id="expiryWatch" onclick="openWatch('dates')">${tr('Expiry','الصلاحية')}${n?' · '+n:''}</button><button id="priceWatch" onclick="openWatch('prices')">${tr('Price changes','تغيّر الأسعار')}</button></div>`)
+}
+function refreshAlerts(){
+ const node=$('alertCount')
+ if(!node)return
+ const n=countAlerts()
+ node.textContent=n>99?'99+':n||''
+}
+let pendingLot=null
+function editPrivateLot(id){
+ if(saving||!local)return
+ closeModal();mode='private';state=local;setTab('edit');pendingLot=id
+}
+function openWatch(type){
+ if(tab!=='catalog')return
+ const dates=type==='dates'
+ const rows=dates?rowsForBatches():changedPrices(local)
+ const controls=dates?[
+  ['all',tr('All','الكل')],['past',tr('Expired','منتهي')],['soon',tr('0–30 d','٠–٣٠ يوم')],['watch',tr('31–90 d','٣١–٩٠ يوم')]
+ ]:[['all',tr('All','الكل')],['up',tr('Increases','ارتفاع')],['down',tr('Decreases','انخفاض')]]
+ let group='all',limit=30
+ const inGroup=(r,key)=>key==='all'||(dates?expiryGroup(r.d)===key:key==='up'?r.b>r.a:r.b<r.a)
+ const listTitle=dates?tr('Batch expiry','انتهاء التشغيلات'):tr('Price changes','تغيّر الأسعار')
+ show(head(listTitle)+`<section class="flowStack" id="watch">
+  <div class="caps">${tr('My pharmacy · On this phone','صيدليتي · على هذا الهاتف')}</div>
+  <div class="flowCounts">${controls.map(([k,t])=>`<button data-slice="${k}"><b>${rows.filter(r=>inGroup(r,k)).length}</b>${t}</button>`).join('')}</div>
+  <input type="search" dir="auto" id="watchQuery" placeholder="${dates?tr('Search product or lot…','ابحث عن صنف أو تشغيلة…'):tr('Search product…','ابحث عن صنف…')}">
+  <small>${dates?tr('Earliest dates first. Only recorded, active lots are listed.','الأقرب انتهاءً أولاً. تظهر التشغيلات النشطة المسجلة فقط.'):tr('Consecutive selling prices for the same recorded unit.','أسعار البيع المتتالية للوحدة المسجلة نفسها.')}</small>
+  <div id="watchRows"></div>
+  <button id="exportReview">${tr('Save filtered CSV','حفظ النتائج بصيغة CSV')}</button>
+ </section>`)
+ function draw(){
+  const q=$('watchQuery').value.trim()
+  const selected=rows.filter(r=>inGroup(r,group)&&(!q||match(r.p,q)||dates&&exactText(r.b.code).includes(exactText(q))))
+  $('watch').querySelectorAll('[data-slice]').forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.slice)))
+  $('watchRows').innerHTML=selected.slice(0,limit).map(r=>{
+   const identity=`<bdi>${esc(r.p.brand)}</bdi><small dir="auto">${esc([r.p.strength,r.p.form,r.p.pack,r.p.externalId].filter(Boolean).join(' · '))}</small>`
+   if(dates)return `<article class="watchItem">${identity}
+    <div class="pairRow"><bdi>${esc(r.b.code)}</bdi>${pillForBatch(r.b)}</div>
+    <div class="pairRow"><bdi>${r.b.expires}</bdi><button class="linkLike" onclick="editPrivateLot('${r.p.id}')">${tr('Manage lots','إدارة التشغيلات')}</button></div>
+   </article>`
+   const diff=r.b-r.a,sign=diff>0?'+':'−'
+   return `<article class="watchItem">${identity}
+    <div class="pairRow"><strong dir="ltr">${counterMoney(r.a)} → ${counterMoney(r.b)}</strong><span dir="ltr" class="lotState ${diff>0?'soon':'later'}">${sign}${(Math.abs(diff)*100/r.a).toFixed(1)}%</span></div>
+    <div class="pairRow"><small dir="ltr">${r.from.date} → ${r.to.date}</small><bdi>${sign}${counterMoney(Math.abs(diff))}</bdi></div>
+    <small>${esc(r.to.unit)} · ${r.from.verified&&r.to.verified?tr('Verified','مؤكد'):tr('Includes unverified price','يشمل سعراً غير مؤكد')}</small>
+   </article>`
+  }).join('')+(!selected.length?`<div class="flowPanel"><b>${tr('No matching records','لا توجد سجلات مطابقة')}</b>
+   <p>${dates?tr('Add lot numbers and expiry dates in Edit or import them from your file.','أضف التشغيلات وتواريخ الانتهاء من التعديل أو من ملفك.'):tr('Changes appear after two different selling prices are recorded for the same unit.','تظهر التغييرات بعد تسجيل سعرين مختلفين للوحدة نفسها.')}</p></div>`:'')+
+   (selected.length>limit?`<button id="moreWatch">${tr('Show more','عرض المزيد')}</button>`:'')
+  if($('moreWatch'))$('moreWatch').onclick=()=>{limit+=30;draw()}
+  $('exportReview').hidden=!selected.length
+  $('exportReview').onclick=()=>dates?
+    saveRows('Batches',[['item_code','name','strength','pack','batch','expiry','days_left'],...selected.map(r=>[r.p.externalId,r.p.brand,r.p.strength,r.p.pack,r.b.code,r.b.expires,r.d])]):
+    saveRows('Price-changes',[['item_code','name','strength','unit','old_date','new_date','old_lyd','new_lyd','difference_lyd','verified_pair'],...selected.map(r=>[r.p.externalId,r.p.brand,r.p.strength,r.to.unit,r.from.date,r.to.date,decimal(r.a),decimal(r.b),decimal(r.b-r.a),r.from.verified&&r.to.verified])])
+ }
+ $('watch').querySelectorAll('[data-slice]').forEach(b=>b.onclick=()=>{group=b.dataset.slice;limit=30;draw()})
+ $('watchQuery').oninput=()=>{limit=30;draw()};draw()
+}
+function installWatch(){
+ let day=today()
+ const check=()=>{
+  if(today()===day)return
+  day=today();refreshAlerts()
+  if(!$('modal').open&&tab==='sales'&&counterView==='draft'&&!queued)renderCounter()
+  else if($('expiryWatch'))$('expiryWatch').textContent=tr('Expiry','الصلاحية')+' · '+countAlerts()
+ }
+ document.addEventListener('visibilitychange',check)
+ setInterval(check,60000)
+}
+
+
 function readIncoming(data,map,book){
  const entries=[]
  for(let i=1;i<data.length;i++){
@@ -1006,7 +1255,7 @@ function openIntake(){
   </section>
   <div id="intakeOutput" class="flowStack"></div>
   <details class="flowPanel"><summary>${tr('File guide & template','دليل الملف والنموذج')}</summary>
-   <p>${tr('Use the first row for headings. Keep codes as text. Match by barcode, computer item code or exact name, strength, form and pack. Prices are in LYD. Dates use YYYY-MM-DD or DD/MM/YYYY.','استخدم الصف الأول للعناوين واحفظ الرموز كنصوص. تتم المطابقة بالباركود أو كود الصنف أو الاسم والتركيز والشكل والعبوة معاً. الأسعار بالدينار. التواريخ YYYY-MM-DD أو DD/MM/YYYY.')}</p>
+   <p>${tr('Use the first row for headings. Keep codes as text. Match by barcode, computer item code or exact name, strength, form and pack. Prices are in LYD. Dates use YYYY-MM-DD or DD/MM/YYYY. An expiry month uses the last day of that month.','استخدم الصف الأول للعناوين واحفظ الرموز كنصوص. تتم المطابقة بالباركود أو كود الصنف أو الاسم والتركيز والشكل والعبوة معاً. الأسعار بالدينار. التواريخ YYYY-MM-DD أو DD/MM/YYYY. عند إدخال شهر انتهاء فقط يُستخدم آخر يوم منه.')}</p>
    <small>${tr('Up to 30,000 products in total. Use .xlsx values or flat JSON rows.','حتى 30,000 صنف إجمالاً. استخدم قيماً مباشرة في xlsx أو صفوف JSON مسطحة.')}</small>
    <button onclick="intakeTemplate()">${tr('Save CSV template','حفظ نموذج CSV')}</button>
   </details>
@@ -1061,7 +1310,7 @@ function previewFile(task){
    const rows=plan.entries.filter(x=>x.kind===k)
    $('previewFile').querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===k)))
    $('sample').innerHTML=rows.slice(n,n+15).map(x=>`<div><bdi>${x.row} · ${esc(x.o.brand||x.o.externalId||x.o.barcode)}</bdi>
-   <small>${esc(x.reason||[x.o.strength,x.o.form,x.o.pack,x.o.externalId,x.o.barcode].filter(Boolean).join(' · '))}</small>
+   <small>${esc(x.reason||[x.o.strength,x.o.form,x.o.pack,x.o.externalId,x.o.barcode,x.lots?.length?x.lots.length+tr(' lots',' تشغيلات'):''].filter(Boolean).join(' · '))}</small>
    ${!x.reason&&x.priceM?`<bdi dir="ltr">${x.beforeM&&x.addPrice?counterMoney(x.beforeM)+' → ':''}${counterMoney(x.priceM)}</bdi>`:''}</div>`).join('')+
     (rows.length>15?`<div class="pairRow"><button id="backRows" ${n?'':'disabled'}>${tr('Previous','السابق')}</button><small>${n+1} / ${rows.length}</small><button id="moreRows" ${n+15<rows.length?'':'disabled'}>${tr('Next','التالي')}</button></div>`:'')
    $('sample').scrollTop=0
@@ -1069,7 +1318,7 @@ function previewFile(task){
   }
   $('previewFile').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>sample(b.dataset.kind))
   sample(counts[3]?'skip':kinds[counts.findIndex(Boolean)])
-  if($('saveSkipped'))$('saveSkipped').onclick=()=>saveRows('Skipped-rows',[['row','reason',...task.data[0]],...plan.entries.filter(x=>x.kind==='skip').map(x=>[x.row,x.reason,...task.data[x.row-1]])])
+  if($('saveSkipped'))$('saveSkipped').onclick=()=>saveRows('Skipped-rows',[['row','reason',...task.data[0]],...plan.entries.filter(x=>x.kind==='skip').flatMap(x=>[x.row,...(x.extraRows||[])].map(n=>[n,x.reason,...task.data[n-1]]))])
   $('confirmCatalog').onclick=()=>runIntake(task,plan)
   $('chooseCatalog').textContent=tr('Choose another file','اختيار ملف آخر')
  }catch(e){$('previewFile').textContent=e.message;$('fieldPicker').open=true}
@@ -1201,16 +1450,16 @@ function setTab(t){if(t==='sales'&&tab!=='sales'){counterView='draft';counterQue
 function setEditView(v){if(!canEdit()||saving)return;closeModal();editView=v;filter='all';cat='';query='';alphaLetter='';limit=80;render()}
 function unlockScreen(){
  $('main').innerHTML='<h1>'+tr('Edit catalog','تعديل القائمة')+'</h1><div class="panel stack"><p>'+tr('Editing is locked to prevent accidental changes. Browsing remains free.','التعديل مقفل لمنع التغييرات بالخطأ. التصفح مجاني.')+'</p><form id="editUnlock" class="stack"><label>'+tr('Editing password','كلمة مرور التعديل')+'<input id="editPass" type="password" autocomplete="off" required></label><button class="primary">'+tr('Unlock editing','فتح التعديل')+'</button><p id="unlockError" role="alert"></p></form></div>';
- $('editUnlock').onsubmit=e=>{e.preventDefault();const pass=$('editPass').value.trim().toLowerCase();$('editPass').value='';if(pass!=='12345asd'){$('unlockError').textContent=tr('Incorrect password','كلمة المرور غير صحيحة');return}unlocked=true;editView='products';render();if(linkAfterUnlock){const job=linkAfterUnlock;linkAfterUnlock=null;linkPicker(job)}console.log('HUB_EDIT_UNLOCKED')};
+ $('editUnlock').onsubmit=e=>{e.preventDefault();const pass=$('editPass').value.trim().toLowerCase();$('editPass').value='';if(pass!=='12345asd'){$('unlockError').textContent=tr('Incorrect password','كلمة المرور غير صحيحة');return}unlocked=true;editView='products';render();if(pendingLot){const id=pendingLot;pendingLot=null;manageLots(id);return}if(linkAfterUnlock){const job=linkAfterUnlock;linkAfterUnlock=null;linkPicker(job)}console.log('HUB_EDIT_UNLOCKED')};
 }
 function checkForAppUpdates(){if(globalThis.AndroidHub?.checkForUpdates)AndroidHub.checkForUpdates();else toast(tr('Updates are available in the installed Android application.','التحديثات متاحة في تطبيق أندرويد المثبت.'))}
 function browsingSettings(){
- $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><p>'+esc(editStatus())+'</p><button onclick="checkForAppUpdates()">'+tr('Check for app updates','التحقق من تحديث التطبيق')+'</button><button onclick="pullShared(false)">'+tr('Refresh shared prices','تحديث الأسعار المشتركة')+'</button><button onclick="changeMode()">'+tr(mode==='shared'?'Open My pharmacy':'Open shared reference',mode==='shared'?'فتح صيدليتي':'فتح المرجع المشترك')+'</button><button onclick="setTab(\'sources\')">'+tr('Suppliers & costs','الموردون والتكاليف')+'</button><button onclick="setTab(\'edit\')">'+tr('Editing & database tools','التعديل وأدوات البيانات')+'</button></div><p class="muted">'+tr('v7.4 · Verified private prices with matching units skip review for 30 days. Receipts and baskets stay on this phone.','الإصدار 7.4 · تُستخدم الأسعار الخاصة المؤكدة ذات الوحدة المطابقة دون مراجعة لمدة 30 يوماً. تبقى الإيصالات والسلال على هذا الهاتف.')+'</p>';
+ $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><p>'+esc(editStatus())+'</p><button onclick="checkForAppUpdates()">'+tr('Check for app updates','التحقق من تحديث التطبيق')+'</button><button onclick="pullShared(false)">'+tr('Refresh shared prices','تحديث الأسعار المشتركة')+'</button><button onclick="changeMode()">'+tr(mode==='shared'?'Open My pharmacy':'Open shared reference',mode==='shared'?'فتح صيدليتي':'فتح المرجع المشترك')+'</button><button onclick="setTab(\'sources\')">'+tr('Suppliers & costs','الموردون والتكاليف')+'</button><button onclick="setTab(\'edit\')">'+tr('Editing & database tools','التعديل وأدوات البيانات')+'</button></div><p class="muted">'+tr('v7.5 · Verified private prices with matching units skip review for 30 days. Receipts and baskets stay on this phone.','الإصدار 7.5 · تُستخدم الأسعار الخاصة المؤكدة ذات الوحدة المطابقة دون مراجعة لمدة 30 يوماً. تبقى الإيصالات والسلال على هذا الهاتف.')+'</p>';
 }
 function render(){
  state.settings.lang=language;document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';$('title').textContent=mode==='shared'?'Pharmacy Price Hub':state.settings.name;$('offline').textContent=editStatus();$('lang').textContent=tr('العربية','English');
- $('nav').innerHTML=[['search','⌕',tr('Search','بحث')],['catalog','▤',tr('Review','مراجعة')],['sales','▣',tr('Counter','بيع')],['edit','✎',tr('Edit','تعديل')],['settings','⚙',tr('More','المزيد')]].map(([id,i,t])=>'<button class="'+(tab===id?'active':'')+'" onclick="setTab(\''+id+'\')">'+navIcon(id)+''+t+(id==='sales'?'<span id="counterNav"></span>':'')+'</button>').join('');
- updateCounterNav();console.log('HUB_SCREEN tab='+tab+' unlocked='+canEdit());
+ $('nav').innerHTML=[['search','⌕',tr('Search','بحث')],['catalog','▤',tr('Review','مراجعة')],['sales','▣',tr('Counter','بيع')],['edit','✎',tr('Edit','تعديل')],['settings','⚙',tr('More','المزيد')]].map(([id,i,t])=>'<button class="'+(tab===id?'active':'')+'" onclick="setTab(\''+id+'\')">'+navIcon(id)+''+t+(id==='sales'?'<span id="counterNav"></span>':id==='catalog'?'<span id="alertCount"></span>':'')+'</button>').join('');
+ updateCounterNav();refreshAlerts();console.log('HUB_SCREEN tab='+tab+' unlocked='+canEdit());
  if(tab==='sales'){renderCounter();return}
  if(tab==='edit'){
   if(!canEdit()){unlockScreen();return}
@@ -1276,7 +1525,7 @@ function catalog(){
   $('filter').append(new Option(tr('No barcode','بدون باركود'),'unlinked'))
  }
  $('q').onkeydown=e=>packKeyboard(e,'lookup')
- $('filter').value=filter;$('cat').value=cat;$('sort').value=sortMode;
+ reviewEntry();$('filter').value=filter;$('cat').value=cat;$('sort').value=sortMode;
  $('q').oninput=e=>{query=e.target.value;if(alphaLetter)$('resetFilters')?.remove?.();alphaLetter='';if(tab==='search'){document.querySelector('.picker .alpha-wrap').hidden=true;document.querySelector('.picker .filters').hidden=true;window.scrollTo(0,0)}limit=80;updateAlpha();results()};$('filter').onchange=e=>{filter=e.target.value;limit=80;catalog()};$('cat').onchange=e=>{cat=e.target.value;limit=80;catalog()};$('sort').onchange=e=>{sortMode=e.target.value;limit=80;catalog()};results();
 }
 function chooseFilter(f){filter=f;alphaLetter='';limit=80;catalog()}
@@ -1303,7 +1552,7 @@ function results(){
 function show(html){$('toast').hidden=true;$('modal').innerHTML=html;$('modal').scrollTop=0;if(!$('modal').open)$('modal').showModal()}
 function closeModal(){intake=null;$('modal').close();active=null}
 function head(t){return `<div class="row between"><h2>${esc(t)}</h2><button onclick="closeModal()" aria-label="Close">×</button></div>`}
-function detail(id){let p=state.products.find(x=>x.id===id);if(!p)return;remember(id);if(mode==='shared'){sharedDetail(p);appendCounterAction(p);return;}active=id;let c=current(p),hist=latest(p),quotes=state.sources.filter(s=>s.kind==='supplier'||s.kind==='pharmacy').flatMap(s=>{let q=latest(p,'purchase',s.id)[0],sale=latest(p,'sale',s.id)[0];return [q,sale].filter(Boolean)}).sort((a,b)=>a.value-b.value),costs=quotes.filter(q=>q.type==='purchase'&&q.verified&&validPrice(q.value)&&p.pack&&norm(q.unit)===norm(p.pack)),ownCost=latest(p,'purchase','own')[0],best=costs[0],margin=c?.verified&&ownCost?.verified&&validPrice(c.value)&&validPrice(ownCost.value)&&p.pack&&norm(c.unit)===norm(p.pack)&&norm(ownCost.unit)===norm(p.pack)?((c.value-ownCost.value)/c.value*100).toFixed(1)+'%':'—';show(head(p.brand)+`<div class="row">${p.image?thumb(p,'heroimage'):''}<div class="grow"><p dir="auto">${esc([p.generic,p.strength,p.form,p.pack,p.manufacturer].filter(Boolean).join(' · '))}</p><small>${esc([p.category,p.subcategory,p.barcode,p.externalId].filter(Boolean).join(' · '))}</small></div></div>${packInfo(p,c)}${p.notes?`<p class="muted" dir="auto">${esc(p.notes)}</p>`:''}<div class="metrics"><div><small>${tr('My selling price','سعر بيع صيدليتي')}</small><strong>${c&&c.source_id==='own'&&c.verified?money(c.value):'—'}${c?.unit?`<small style="display:block">${esc(c.unit)}</small>`:''}</strong></div><div><small>${tr('Lowest confirmed supplier quote','أقل عرض مورد مؤكد')}</small><strong>${best?money(best.value):'—'}</strong></div><div><small>${tr('My purchase cost','تكلفة الشراء')}</small><strong>${ownCost?.verified?money(ownCost.value):'—'}${ownCost?.unit?`<small style="display:block">${esc(ownCost.unit)}</small>`:''}</strong></div><div><small>${tr('Gross margin (own cost)','هامش الربح الإجمالي')}</small><strong>${margin}</strong></div></div>${c&&!c.verified?`<p class="notice">${tr('Unverified reference only:','سعر غير مؤكد فقط:')} ${validPrice(c.value)?money(c.value):tr('Invalid zero price','سعر صفري غير صالح')} · ${esc(c.date)}. ${tr('Verify before use.','تحقق قبل الاستخدام.')}</p>`:''}${canEdit()?`<div class="row"><button class="primary" onclick="priceForm('${id}')">+ ${tr('Record price','تسجيل سعر')}</button><button id="boxSetup" onclick="priceForm('${id}',true)">${tr('Box pricing','تسعير العلبة')}</button><button onclick="productForm('${id}')">${tr('Edit product','تعديل الصنف')}</button></div>`:''}<hr><h3>${tr('Latest external quotes','أحدث عروض الموردين')}</h3>${quotes.length?quotes.map(q=>priceRow(q)).join(''):`<p class="muted">${tr('No external quotes.','لا توجد عروض خارجية.')}</p>`}<hr><h3>${tr('Price history','سجل الأسعار')} (${hist.length})</h3>${hist.map(q=>priceRow(q)).join('')||'—'}${canEdit()?`<hr><button class="danger" onclick="archive('${id}')">${p.archived?tr('Restore product','استعادة الصنف'):tr('Archive product','أرشفة الصنف')}</button>`:''}`);appendCounterAction(p)}
+function detail(id){let p=state.products.find(x=>x.id===id);if(!p)return;remember(id);if(mode==='shared'){sharedDetail(p);appendCounterAction(p);return;}active=id;let c=current(p),hist=latest(p),quotes=state.sources.filter(s=>s.kind==='supplier'||s.kind==='pharmacy').flatMap(s=>{let q=latest(p,'purchase',s.id)[0],sale=latest(p,'sale',s.id)[0];return [q,sale].filter(Boolean)}).sort((a,b)=>a.value-b.value),costs=quotes.filter(q=>q.type==='purchase'&&q.verified&&validPrice(q.value)&&p.pack&&norm(q.unit)===norm(p.pack)),ownCost=latest(p,'purchase','own')[0],best=costs[0],margin=c?.verified&&ownCost?.verified&&validPrice(c.value)&&validPrice(ownCost.value)&&p.pack&&norm(c.unit)===norm(p.pack)&&norm(ownCost.unit)===norm(p.pack)?((c.value-ownCost.value)/c.value*100).toFixed(1)+'%':'—';show(head(p.brand)+`<div class="row">${p.image?thumb(p,'heroimage'):''}<div class="grow"><p dir="auto">${esc([p.generic,p.strength,p.form,p.pack,p.manufacturer].filter(Boolean).join(' · '))}</p><small>${esc([p.category,p.subcategory,p.barcode,p.externalId].filter(Boolean).join(' · '))}</small></div></div>${lotSummary(p)}${packInfo(p,c)}${p.notes?`<p class="muted" dir="auto">${esc(p.notes)}</p>`:''}<div class="metrics"><div><small>${tr('My selling price','سعر بيع صيدليتي')}</small><strong>${c&&c.source_id==='own'&&c.verified?money(c.value):'—'}${c?.unit?`<small style="display:block">${esc(c.unit)}</small>`:''}</strong></div><div><small>${tr('Lowest confirmed supplier quote','أقل عرض مورد مؤكد')}</small><strong>${best?money(best.value):'—'}</strong></div><div><small>${tr('My purchase cost','تكلفة الشراء')}</small><strong>${ownCost?.verified?money(ownCost.value):'—'}${ownCost?.unit?`<small style="display:block">${esc(ownCost.unit)}</small>`:''}</strong></div><div><small>${tr('Gross margin (own cost)','هامش الربح الإجمالي')}</small><strong>${margin}</strong></div></div>${c&&!c.verified?`<p class="notice">${tr('Unverified reference only:','سعر غير مؤكد فقط:')} ${validPrice(c.value)?money(c.value):tr('Invalid zero price','سعر صفري غير صالح')} · ${esc(c.date)}. ${tr('Verify before use.','تحقق قبل الاستخدام.')}</p>`:''}${canEdit()?`<div class="row"><button class="primary" onclick="priceForm('${id}')">+ ${tr('Record price','تسجيل سعر')}</button><button id="boxSetup" onclick="priceForm('${id}',true)">${tr('Box pricing','تسعير العلبة')}</button><button onclick="productForm('${id}')">${tr('Edit product','تعديل الصنف')}</button></div>`:''}<hr><h3>${tr('Latest external quotes','أحدث عروض الموردين')}</h3>${quotes.length?quotes.map(q=>priceRow(q)).join(''):`<p class="muted">${tr('No external quotes.','لا توجد عروض خارجية.')}</p>`}<hr><h3>${tr('Price history','سجل الأسعار')} (${hist.length})</h3>${hist.map(q=>priceRow(q)).join('')||'—'}${canEdit()?`<hr><button class="danger" onclick="archive('${id}')">${p.archived?tr('Restore product','استعادة الصنف'):tr('Archive product','أرشفة الصنف')}</button>`:''}`);appendCounterAction(p)}
 function priceRow(q){return `<div class="history row between"><div><strong dir="auto">${esc(sourceName(q.source_id))}</strong><div class="muted">${q.type==='sale'?tr('Sale','بيع'):tr('Purchase','شراء')} · ${esc(q.date)} · ${q.verified?tr('Confirmed','مؤكد'):tr('Unverified','غير مؤكد')}</div>${q.unit?`<small dir="auto">${esc(q.unit)}${q.boxPack?' · '+describeSize(q.boxPack):''}</small> `:''}${q.notes?`<small dir="auto">${esc(q.notes)}</small>`:''}</div><strong>${validPrice(q.value)?money(q.value):'—'}</strong></div>`}
 const fields=[['brand','Brand / trade name','الاسم التجاري'],['generic','Generic name','الاسم العلمي'],['strength','Strength','التركيز'],['form','Dosage form','الشكل الدوائي'],['pack','Pack / pricing unit','العبوة / وحدة التسعير'],['manufacturer','Manufacturer','الشركة المصنعة'],['barcode','Barcode','الباركود'],['category','Category','التصنيف'],['subcategory','Subcategory','التصنيف الفرعي']];
 function productForm(id){if(!canEdit()){toast(tr('Unlock editing first','افتح التعديل أولاً'));return}let p=state.products.find(x=>x.id===id)||{};draftImage=p.image||'';show(head(id?tr('Edit product','تعديل الصنف'):tr('New product','صنف جديد'))+`<form id="pf" class="stack"><div class="formgrid">${fields.map(([k,en,ar])=>`<label class="${k==='brand'?'wide':''}">${tr(en,ar)}${k==='brand'?' *':''}<input id="f_${k}" ${k==='brand'?'required':''} maxlength="160" dir="auto" value="${esc(p[k]||'')}"></label>`).join('')}<label class="wide" ${mode==='shared'?'hidden':''}>${tr('Private notes','ملاحظات خاصة')}<textarea id="f_notes" maxlength="2000" dir="auto">${esc(p.notes||'')}</textarea></label></div><div class="panel"><h3>${tr('Product photo','صورة الصنف')}</h3><div id="imagePreview">${draftImage?`<img class="heroimage" src="${esc(draftImage)}">`:''}</div><label>${tr('Choose a photo from your phone','اختر صورة من هاتفك')}<input type="file" id="photo" accept="image/*"></label><button type="button" onclick="draftImage='';$('imagePreview').innerHTML=''">${tr('Remove photo','حذف الصورة')}</button></div><button class="primary" type="submit">${tr('Save product','حفظ الصنف')}</button></form>`);
@@ -1460,7 +1709,7 @@ function publicDocument(s){
  const clean=cleanBackup(s);
  clean.settings={name:'Pharmacy Price Hub',lang:'en',lastBackup:''};
  clean.sources=[{id:'own',name:'Shared reference',kind:'own'},{id:'legacy',name:'Historical screenshot · 16 Sep 2026',kind:'historical'}];
- delete clean.importToken;clean.products=clean.products.map(({externalId,importedAt,...p})=>({...p,notes:''}));
+ delete clean.importToken;clean.products=clean.products.map(({externalId,importedAt,batches,...p})=>({...p,notes:''}));
  clean.prices=clean.prices.filter(q=>q.type==='sale'&&['own','legacy'].includes(q.source_id)).map(({boxPack,...q})=>({...q,notes:'',verified:false}));
  return clean;
 }
@@ -1472,7 +1721,7 @@ async function request(path,opts={}){
 function remember(id){const k=itemKey(id);recent=[k,...recent.filter(x=>x!==k)].slice(0,60);persist().catch(()=>{})}
 function changeMode(){if(saving||pulling)return;lockEditing();closeModal();mode=mode==='shared'?'private':'shared';state=mode==='shared'?shared:local;state.settings.lang=language;tab='search';query='';filter='all';cat='';alphaLetter='';limit=80;persist().catch(()=>{});render();if(mode==='shared')pullShared(true)}
 function privateSources(){ $('main').innerHTML='<h1>'+tr('Suppliers & costs','الموردون والتكاليف')+'</h1><div class="panel"><p>'+tr('Supplier quotations, purchase costs and profit calculations belong in your private pharmacy workspace. They are not published to the shared catalog.','عروض الموردين وتكاليف الشراء والأرباح تبقى في مساحة صيدليتك الخاصة ولا تُنشر.')+'</p><button class="primary" onclick="changeMode();setTab(\'sources\')">'+tr('Open My pharmacy','فتح صيدليتي')+'</button></div>'}
-function sharedSettings(){ $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><h3>'+tr('Shared reference','المرجع المشترك')+'</h3><p>'+tr('No account required. Shared edits are visible to everyone. Prices are community references, not verified selling prices.','لا حساب مطلوب. التعديلات مشتركة للجميع. الأسعار مرجعية وغير مؤكدة.')+'</p><small>'+esc(editStatus())+' · '+tr('Revision','إصدار')+' '+sharedRevision+'</small><button class="primary" onclick="pullShared(false)">'+tr('Refresh online catalog','تحديث القائمة')+'</button><button onclick="changeMode()">'+tr('Open My pharmacy (private)','فتح صيدليتي الخاصة')+'</button></div><div class="panel stack"><h3>'+tr('Bulk tools','أدوات جماعية')+'</h3><button onclick="bulk()">'+tr('Import new products CSV / TSV','استيراد أصناف جديدة')+'</button><button onclick="exportEditSheet()">'+tr('Export editable spreadsheet','تصدير جدول قابل للتعديل')+'</button><button onclick="bulkEdit()">'+tr('Apply edited spreadsheet','تطبيق الجدول المعدل')+'</button><button onclick="exportTSV()">'+tr('Export price history TSV','تصدير تاريخ الأسعار')+'</button><button onclick="exportMaster()">'+tr('Export catalog backup','تصدير نسخة احتياطية')+'</button></div><p class="muted">'+tr('v7.4 · No dispensing, inventory or computer POS integration.','الإصدار 7.4 · لا صرف أو مخزون أو منظومة مبيعات.')+'</p>'}
+function sharedSettings(){ $('main').innerHTML='<h1>'+tr('Tools & data','الأدوات والبيانات')+'</h1><div class="panel stack"><h3>'+tr('Shared reference','المرجع المشترك')+'</h3><p>'+tr('No account required. Shared edits are visible to everyone. Prices are community references, not verified selling prices.','لا حساب مطلوب. التعديلات مشتركة للجميع. الأسعار مرجعية وغير مؤكدة.')+'</p><small>'+esc(editStatus())+' · '+tr('Revision','إصدار')+' '+sharedRevision+'</small><button class="primary" onclick="pullShared(false)">'+tr('Refresh online catalog','تحديث القائمة')+'</button><button onclick="changeMode()">'+tr('Open My pharmacy (private)','فتح صيدليتي الخاصة')+'</button></div><div class="panel stack"><h3>'+tr('Bulk tools','أدوات جماعية')+'</h3><button onclick="bulk()">'+tr('Import new products CSV / TSV','استيراد أصناف جديدة')+'</button><button onclick="exportEditSheet()">'+tr('Export editable spreadsheet','تصدير جدول قابل للتعديل')+'</button><button onclick="bulkEdit()">'+tr('Apply edited spreadsheet','تطبيق الجدول المعدل')+'</button><button onclick="exportTSV()">'+tr('Export price history TSV','تصدير تاريخ الأسعار')+'</button><button onclick="exportMaster()">'+tr('Export catalog backup','تصدير نسخة احتياطية')+'</button></div><p class="muted">'+tr('v7.5 · No dispensing, inventory or computer POS integration.','الإصدار 7.5 · لا صرف أو مخزون أو منظومة مبيعات.')+'</p>'}
 function sharedDetail(p){
  const q=current(p),hist=latest(p),valid=q&&validPrice(q.value);
  show(head(p.brand)+'<div class="row">'+(p.image?thumb(p,'heroimage'):'')+'<p dir="auto">'+esc([p.generic,p.strength,p.form,p.pack,p.manufacturer,p.barcode].filter(Boolean).join(' · '))+'</p></div><div class="quotehero"><small>'+tr('Reference price · LYD','السعر المرجعي · د.ل')+'</small><br><strong>'+(valid?money(q.value):'—')+'</strong><p>'+esc(q?.unit||p.pack||tr('Recorded unit unspecified','الوحدة غير محددة'))+'</p><small>'+esc(q?.date||'—')+' · '+tr('Unverified community reference','مرجع مشترك غير مؤكد')+'</small></div><div class="actions">'+(canEdit()?'<button class="primary" onclick="quickPrice(\''+p.id+'\')">'+tr('Update price','تحديث السعر')+'</button><button onclick="productForm(\''+p.id+'\')">'+tr('Edit details','تعديل التفاصيل')+'</button>':'')+'<button onclick="toggleFavorite(\''+p.id+'\')">'+(favorites.includes(itemKey(p.id))?'★':'☆')+'</button></div>'+(valid?'<details class="panel"><summary>'+tr('Quantity / unit calculator','حاسبة الكمية والوحدة')+'</summary><p>'+tr('Use only when the recorded price and pack size are known.','استخدم فقط إذا كان السعر وحجم العبوة معروفين.')+'</p><div class="calc"><label>'+tr('Number of packs','عدد العبوات')+'<input id="calcQty" type="number" min="1" step="1" value="1"></label><label>'+tr('Units per pack','الوحدات في العبوة')+'<input id="calcUnits" type="number" min="1" step="1" placeholder="e.g. 20"></label></div><p id="calcResult"></p></details>':'')+'<details class="panel"><summary>'+tr('Price history','سجل الأسعار')+' ('+hist.length+')</summary>'+hist.map(priceRow).join('')+'</details>'+(canEdit()?'<button class="danger" onclick="archive(\''+p.id+'\')">'+(p.archived?tr('Restore product','استعادة الصنف'):tr('Archive product','أرشفة الصنف'))+'</button>':''));
@@ -1506,7 +1755,7 @@ async function init(){
  shared=seed();local=seed();state=shared;
  try{db=await openDB();const x=await load();if(x?.v===5){shared=cleanBackup(x.shared);local=cleanBackup(x.local);sharedRevision=Number(x.sharedRevision)||0;lastSync=x.lastSync||null;language=x.language==='ar'?'ar':'en';favorites=Array.isArray(x.favorites)?x.favorites:[];recent=Array.isArray(x.recent)?x.recent:[];mode=x.mode==='private'?'private':'shared'}else local=seed();state=mode==='shared'?shared:local;state.settings.lang=language;await persist()}catch(e){console.warn('Local storage unavailable',e.message)}
  try{if(db)await loadCounter()}catch(e){console.warn('Counter storage unavailable',e.message)}
- render();console.log('HUB_V52_READY products='+state.products.length);pullShared(true);
+ installWatch();render();console.log('HUB_V52_READY products='+state.products.length);pullShared(true);
  setInterval(()=>{if(mode==='shared'&&tab!=='edit'&&!$('modal').open&&document.activeElement!==$('q'))pullShared(true)},60000)
 }
 // Offline counter: its own IndexedDB stores, never included in the shared catalog.
@@ -1887,6 +2136,7 @@ async function reviewBasket(){
   ${checked.length?`<details class="approved"><summary>${tr('Ready','جاهز')} · ${checked.length}</summary>
    ${checked.map(l=>`<div class="pairRow"><span><bdi>${esc(l.brand)}</bdi> · ${esc(itemDescription(l))}</span><strong dir="ltr">${counterMoney(lineTotal(l))}</strong></div>`).join('')}
   </details>`:''}
+  ${draft.lines.map(l=>{const note=lotNotice(l);return note?`<div><bdi>${esc(l.brand)}</bdi>${note}</div>`:''}).join('')}
   <div id="batch">${checks.length?`<p class="checkPrompt">${tr('Check unit and price','راجع الوحدة والسعر')} · ${checks.length}</p>${checks.map(renderPending).join('')}`:''}</div>
   <label class="pairRow method">${tr('Payment','الدفع')}<select id="counterPay">${paymentOptions(cached?.payment||draft.payment)}</select></label>
   <div id="cashArea"><label>${tr('Cash received · optional','النقد المستلم · اختياري')}
@@ -1972,7 +2222,7 @@ function counterRow(l){
   <div class="lineInfo"><div><strong dir="auto">${esc(l.brand)}</strong>
    <small>${pending?`<span class="needsUnit">${tr('Check','مراجعة')}</span> `:''}${description}</small>
   </div><b dir="ltr">${counterMoney(lineTotal(l))}</b></div>
-  ${portionPill(l)}
+  ${lotNotice(l)}${portionPill(l)}
   <div class="pairRow">
    ${mixed?`<small class="mixSummary">${unitName(0)} · ${describeSize(s)}</small>`:`<div class="counter-qty">
     <button aria-label="${tr('Decrease','إنقاص')} ${esc(l.brand)}" onclick="counterQty('${l.id}',-1)" ${l.qty===1?'disabled':''}>−</button>
