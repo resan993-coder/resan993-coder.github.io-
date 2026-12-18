@@ -18,7 +18,7 @@ with sync_playwright() as pw:
  p=ctx.new_page();p.set_default_timeout(5200)
  p.route('**/*',lambda r:r.fulfill(body=APP,content_type='text/html; charset=utf-8') if r.request.url==URL else r.abort())
  p.on('pageerror',lambda e:errors.append(str(e)))
- p.goto(URL);p.locator('#q').wait_for();p.wait_for_function('!pulling')
+ p.goto(URL);p.locator('#q').wait_for();p.evaluate('async()=>{while(pulling)await new Promise(r=>setTimeout(r,20))}')
  assert p.evaluate("""()=>{
  const exp=(n)=>new Date(Date.parse(today())+86400000*n).toISOString().slice(0,10)
  return fileDate('02/2028',null,true)==='2028-02-29'&&fileDate('31/02/2026')===null&&fileDate('١٢/٢٠٢٨',null,true)==='2028-12-31'&&[-1,0,30,31,90,91].map(n=>expiryGroup(dayGap(exp(n)))).join()==='past,soon,soon,watch,watch,later'

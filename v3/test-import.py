@@ -69,7 +69,7 @@ E-1;;New name;;;;12.005"""
  send('changed.json',json.dumps([dict(sku='A-1',name='Demo A',price=13.125)]))
  assert p.evaluate('!intake.plan.edits.length')
  p.evaluate("local.prices.at(-2).verified=false;priceCache.delete(local)")
- click('#undoIntake');p.wait_for_function('local.products.length===273&&tab==="search"')
+ click('#undoIntake');expect(p.locator('#results')).to_contain_text('273 items');assert p.evaluate('local.products.length===273&&tab==="search"')
  p.reload();p.locator('#q').wait_for()
  click('#lang');p.set_viewport_size({'width':320,'height':700})
  unlock();send('صيدلية.xlsx',make_excel())
