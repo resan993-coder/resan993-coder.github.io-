@@ -45,6 +45,7 @@ jobs:
           python3 v3/test-box-pricing.py
           python3 v3/test-import.py
           python3 v3/test-review.py
+          python3 v3/test-transfer.py
       - name: Compile and verify APK directly with SDK
         env:
           PHUB_KEYSTORE_B64: ${{ secrets.PHUB_KEYSTORE_B64 }}

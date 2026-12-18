@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Pharmacy Price Hub · Desk</title>
+<style>
+:root{--ink:#102f40;--teal:#006e63;--mint:#dff6ed;--line:#d9e5e9;--paper:#fff;--muted:#516b78;--sun:#8c510f;--gold:#fff2d9;--tint:#f1f6f7;--shadow:0 2px 8px #0e294106}
+*{box-sizing:border-box}
+body{font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--tint);margin:0}
+body.drag{outline:4px dashed #008474;outline-offset:-7px}
+button,select,input{font:inherit;padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:43px;min-width:0}
+button{cursor:pointer;font-weight:640;font-size:14px}
+button:hover{border-color:var(--teal);filter:brightness(.96)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #24aa8f;outline-offset:2px}
+.solid{background:#007266;color:#fff;border-color:#007266}
+.wrap{width:min(1100px,94%);margin-inline:auto}
+header{background:#0d2c3e;color:#fff}
+.row,header .wrap,.brand,.group,.align{display:flex;align-items:center;gap:12px}
+.row,header .wrap,.align{justify-content:space-between}
+.row,.group,.align{flex-wrap:wrap}
+header .wrap{padding:15px 0}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.35px}
+.brand svg{width:37px;height:37px;flex-shrink:0}
+#lang{color:#e3fffa;background:#1d4557;border:0}
+header small{color:#a8eadd;display:block;font-size:12px;font-weight:500;letter-spacing:0}
+main.wrap{padding-block:32px 50px}
+h1,h2,h3,p{margin:0}
+h1{letter-spacing:-1px;font-size:clamp(25px,4vw,35px);line-height:1.25}
+h2{font-size:20px;letter-spacing:-.35px}
+h3{font-size:16px}
+small,.sub{color:var(--muted);font-size:13px}
+.sub{margin-top:4px;font-size:14px}
+.panel,.metrics{margin-top:20px;padding:20px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:0}
+.metrics>div{padding-inline:24px;overflow-wrap:anywhere}
+.metrics>div+div{border-inline-start:1px solid var(--line)}
+.metrics strong{display:block;font-size:clamp(20px,3vw,29px);font-weight:690;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.metrics div:first-child strong{color:var(--teal)}
+#empty{border:2px dashed #94b4b9;text-align:center;padding:44px 20px;background:var(--paper)}
+#empty svg{width:52px;height:52px;padding:11px;border-radius:18px;background:var(--mint);color:var(--teal);margin-bottom:12px}
+#empty p{margin:8px auto 18px;max-width:46ch;color:var(--muted)}
+#notice:not(:empty){margin-top:15px;padding:13px 18px;border-radius:12px;color:#066052;background:#d9f2e8;font-weight:550}
+#notice.error:not(:empty){background:#ffe3dc;color:#862c1b}
+#last:not(:empty){padding:15px 18px;border:1px solid var(--line);border-radius:15px;background:var(--paper);margin-top:18px}
+#last button{color:var(--teal);font-weight:700}
+[hidden]{display:none!important}
+#tools{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0;align-items:center}
+#tools input{flex:1;min-width:160px}
+#list{display:grid;gap:3px}
+.receipt{width:100%;display:grid;grid-template-columns:1.2fr 2fr 1fr 1fr;align-items:center;text-align:start;gap:18px;padding:14px 12px;border-radius:9px;border:1px solid transparent;border-bottom-color:var(--line);font-weight:540;overflow-wrap:anywhere}
+.receipt small,.brand small,#last small,dialog small{display:block;font-size:12px;font-weight:450;margin-top:3px}
+.receipt .amount{text-align:end;font-weight:710;font-size:16px;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;border-radius:8px;color:var(--sun);background:var(--gold);padding:5px 9px;justify-self:start;font-weight:670}
+.done{color:var(--teal);background:var(--mint)}
+summary{cursor:pointer;font-weight:650}
+details.panel{font-size:14px;padding:16px 20px}
+details p{margin-top:9px;color:var(--muted)}
+dialog{padding:23px;border:0;border-radius:22px;background:var(--paper);color:var(--ink);width:min(550px,96%);max-height:91dvh;box-shadow:0 12px 120px #071c3040;overflow-wrap:anywhere}
+dialog::backdrop{background:#081c2eb0}
+dialog input{width:100%;margin-top:6px}
+.stack{display:grid;gap:15px;margin-top:12px}
+.price{font-size:26px;font-weight:700;color:var(--teal)}
+.check{padding:12px 0;border-bottom:1px solid var(--line)}
+.check .row{gap:6px}
+.note{padding:12px;background:var(--tint);border-radius:10px;font-size:13px;color:var(--muted)}
+#preview{max-height:32dvh;overflow-y:auto}
+#preview .row{flex-wrap:nowrap}
+label{color:var(--muted);font-size:14px}
+@media(max-width:680px){.receipt{grid-template-columns:1fr 1fr;gap:8px}.metrics>div{padding-inline:10px}.metrics small{font-size:12px}.panel{padding:14px}.metrics{padding-block:14px}main.wrap{padding-top:18px}.group{gap:7px}.brand{font-size:15px}header .wrap{gap:5px}}
+@media(prefers-color-scheme:dark){:root{--ink:#e1eef5;--paper:#17313f;--muted:#adc5d2;--line:#365564;--teal:#85f4d5;--mint:#123f3e;--gold:#4b3927;--sun:#ffda9e;--tint:#0a202e}}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#93efd1" rx="12"/><path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#10374a"/></svg><div>Pharmacy Price Hub<small id="subtitle"></small></div></div>
+ <button id="lang">العربية</button>
+</div></header>
+<main class="wrap">
+ <div class="row"><div><h1 id="headline"></h1><p class="sub" id="description"></p></div>
+ <div class="group"><button id="backup"></button><button id="pick" class="solid"></button></div></div>
+ <input type="file" hidden id="file" accept=".json,application/json">
+ <div id="notice" role="status"></div>
+ <div id="last"></div>
+ <div class="metrics" id="metrics"></div>
+ <section class="panel" id="empty"></section>
+ <section class="panel" id="ledger">
+  <div class="row"><h2 id="title"></h2><button id="csv"></button></div>
+  <div id="tools"><input type="search" id="query" dir="auto"><input type="date" id="day"><select id="filter"></select><button id="reset"></button></div>
+  <div class="align"><small id="found"></small><small id="sum"></small></div>
+  <div id="list"></div><button hidden id="more"></button>
+ </section>
+ <details class="panel" id="guide"></details>
+</main><dialog id="modal"></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+let ar=false
+try{ar=localStorage.getItem('desk-lang')==='ar'}catch{}
+const tr=(en,a)=>ar?a:en
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const money=m=>Number(m/1000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3})+' LYD'
+const when=()=>new Date().toISOString()
+const shortId=id=>'#'+id.slice(-8).toUpperCase()
+const paidBy=v=>({cash:tr('Cash','نقداً'),card:tr('Card','بطاقة'),other:tr('Other','أخرى'),unspecified:tr('Unspecified','غير محدد')})[v]
+function save(name,body,mime='application/json'){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type:mime}))
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function notify(msg,err=false){
+ $('notice').textContent=msg;$('notice').classList.toggle('error',err)
+ if(msg)window.scrollTo(0,0)
+}
+function error(e){notify(e?.message||tr('Could not complete the action.','تعذّرت العملية.'),true)}
+function dialog(title,body){
+ $('modal').innerHTML=`<div class="row"><h2>${title}</h2><button onclick="$('modal').close()" aria-label="${tr('Close','إغلاق')}">×</button></div><div class="stack">${body}</div>`
+ if(!$('modal').open)$('modal').showModal()
+ $('modal').scrollTop=0
+}
+
+// Exchange format v1. The digest detects damage and mismatched return files.
+// It is not a credential and cannot authenticate the person sending a file.
+const handoffKind='pharmacyhub.receipts.1',replyKind='pharmacyhub.received.1'
+function transferCheck(ok){
+ if(!ok)throw Error(tr('File failed validation. Check the version, contents and totals.','الملف غير صالح. راجع الإصدار والمحتويات والإجماليات.'))
+}
+async function fingerprint(data){
+ const b=new TextEncoder().encode(JSON.stringify(data))
+ const digest=await crypto.subtle.digest('SHA-256',b)
+ return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')
+}
+const exchangeKey=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(s)
+const tick=(n,min,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max
+const stampOK=v=>typeof v==='string'&&v.length===24&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v
+function checkExchangeReceipt(r){
+ transferCheck(r&&exchangeKey(r.id)&&stampOK(r.createdAt)&&typeof r.localDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.localDate)&&Number.isFinite(Date.parse(r.localDate))&&new Date(r.localDate).toISOString().startsWith(r.localDate))
+ transferCheck(r.currency==='LYD'&&['cash','card','other','unspecified'].includes(r.payment)&&tick(r.totalM,1)&&Array.isArray(r.lines)&&r.lines.length&&r.lines.length<=200)
+ const ids=new Set()
+ let total=0
+ for(const l of r.lines){
+  transferCheck(l&&exchangeKey(l.id)&&!ids.has(l.id)&&['private','manual','shared'].includes(l.scope))
+  ids.add(l.id)
+  transferCheck([l.brand,l.barcode,l.detail,l.unit,l.externalId].every(v=>typeof v==='string'&&v.length<=600)&&l.unit.trim()&&l.brand.trim()&&tick(l.qty,1,999)&&tick(l.unitM,1)&&tick(l.lineTotalM,1))
+  if(l.split){
+   const s=l.split
+   transferCheck(tick(s.strips,0,999)&&tick(s.tablets,0,999)&&(s.strips||s.tablets)&&Array.isArray(s.counts)&&s.counts.length===3&&s.counts.every(n=>tick(n,0,999)))
+   const [b,t,u]=s.counts
+   const scale=(s.strips||1)*(s.tablets||1)
+   transferCheck((!t||s.strips)&&(!u||s.tablets)&&tick(s.boxM,scale,9999999999))
+   const price=n=>Number((BigInt(s.boxM)*BigInt(n)+BigInt(Math.floor(scale/2)))/BigInt(scale))
+   const charge=price(b*scale+t*(s.tablets||1)+u)
+   const single=s.counts.filter(Boolean).length===1
+   transferCheck(l.lineTotalM===charge&&l.qty===(single?b+t+u:1)&&l.unitM===(single?price(b?scale:t?(s.tablets||1):1):charge))
+  }else transferCheck(l.unitM<=9999999999&&l.unitM*l.qty===l.lineTotalM)
+  total+=l.lineTotalM
+ }
+ transferCheck(total===r.totalM)
+ transferCheck(r.cashM===null?r.changeM===null:r.payment==='cash'&&tick(r.cashM,total)&&r.changeM===r.cashM-total)
+}
+async function readEnvelope(f,kind,limit=16000000){
+ transferCheck(f&&f.size>0&&f.size<=limit)
+ let data
+ try{data=JSON.parse(await f.text())}catch{transferCheck(false)}
+ transferCheck(data?.kind===kind&&exchangeKey(data.batch)&&stampOK(data.createdAt)&&typeof data.digest==='string')
+ const {digest,...core}=data
+ transferCheck(await fingerprint(core)===digest)
+ return data
+}
+async function wrapEnvelope(core){return {...core,digest:await fingerprint(core)}}
+
+
+
+let db,ledger=[],last=null,subset=[],limit=60,busy=false
+const dbName='pharmacy-hub-desk-v1'
+function openLedger(){
+ return new Promise((ok,no)=>{
+  const op=indexedDB.open(dbName,1)
+  op.onupgradeneeded=()=>{
+   op.result.createObjectStore('rows',{keyPath:'id'})
+   op.result.createObjectStore('replies')
+  }
+  op.onerror=()=>no(op.error)
+  op.onsuccess=()=>ok(op.result)
+ })
+}
+function transaction(write,run){
+ return new Promise((ok,no)=>{
+  if(!db)return no(Error(tr('Local storage unavailable. Open in a regular browser window.','التخزين المحلي غير متاح. افتح الملف في نافذة متصفح عادية.')))
+  const tx=db.transaction(['rows','replies'],write?'readwrite':'readonly')
+  let issue
+  tx.oncomplete=()=>ok()
+  tx.onabort=()=>no(issue||tx.error||Error(tr('Storage error. Changes cancelled.','خطأ في التخزين. أُلغيت التغييرات.')))
+  run(tx.objectStore('rows'),tx.objectStore('replies'),message=>{issue=Error(message);tx.abort()})
+ })
+}
+async function refresh(){
+ let items,reply
+ await transaction(false,(store,letters)=>{
+  store.getAll().onsuccess=e=>items=e.target.result
+  letters.get('last').onsuccess=e=>reply=e.target.result
+ })
+ ledger=items.sort((a,b)=>b.receipt.createdAt.localeCompare(a.receipt.createdAt));last=reply
+ render()
+}
+const valueOf=rows=>rows.reduce((sum,x)=>sum+x.receipt.totalM,0)
+const conflict=()=>tr('A receipt ID has different totals or items. Nothing was imported.','رقم إيصال مكرر بمحتوى مختلف. لم يتم الاستيراد.')
+const saveReply=()=>{if(last)save('Received-'+last.batch.slice(-8)+'.json',JSON.stringify(last))}
+function labelStatus(x){return x.recordedAt?tr('Recorded','تم الترحيل'):tr('To enter','بانتظار الإدخال')}
+const backupKind='pharmacyhub.desk-backup.1'
+async function backup(){
+ await refresh()
+ if(!ledger.length)return
+ const data=await wrapEnvelope({kind:backupKind,batch:crypto.randomUUID(),createdAt:when(),rows:ledger})
+ save('Desk-backup-'+when().slice(0,10)+'.json',JSON.stringify(data))
+}
+async function readFile(f){
+ if(!f||busy)return
+ busy=true;notify('')
+ try{
+  if(!db)throw Error(tr('Local storage unavailable.','التخزين المحلي غير متاح.'))
+  transferCheck(f.size>0&&f.size<=85000000)
+  const isBackup=(await f.slice(0,140).text()).includes(backupKind)
+  const file=await readEnvelope(f,isBackup?backupKind:handoffKind,isBackup?85000000:16000000)
+  const entries=isBackup?file.rows:file.receipts
+  transferCheck(Array.isArray(entries)&&entries.length>0&&entries.length<=(isBackup?100000:500))
+  const incoming=[],seen=new Set()
+  for(const item of entries){
+   const r=isBackup?item.receipt:item
+   checkExchangeReceipt(r)
+   transferCheck(!seen.has(r.id));seen.add(r.id)
+   const hash=await fingerprint(r)
+   if(isBackup)transferCheck(item.id===r.id&&item.hash===hash&&(!item.recordedAt||stampOK(item.recordedAt))&&typeof item.reference==='string'&&item.reference.length<=120)
+   incoming.push({id:r.id,hash,receipt:r,recordedAt:isBackup?item.recordedAt:null,reference:isBackup?item.reference:''})
+  }
+  await refresh()
+  const existing=new Map(ledger.map(x=>[x.id,x]))
+  if(incoming.some(x=>existing.has(x.id)&&existing.get(x.id).hash!==x.hash))throw Error(conflict())
+  const fresh=incoming.filter(x=>!existing.has(x.id))
+  const reply=isBackup?null:await wrapEnvelope({kind:replyKind,batch:file.batch,createdAt:when(),source:file.digest,count:incoming.length})
+  dialog(isBackup?tr('Restore missing receipts','استعادة الإيصالات الناقصة'):tr('Review transfer','مراجعة النقل'),`
+   <div><small>${tr('New receipts','إيصالات جديدة')} · ${fresh.length}</small><strong class="price" dir="ltr">${money(valueOf(fresh))}</strong></div>
+   <div class="note">${incoming.length-fresh.length} ${tr('already saved. Existing records will stay unchanged.','مسجلة مسبقاً. ستبقى السجلات الحالية كما هي.')}</div>
+   <div id="preview">${fresh.slice(0,50).map(x=>`<div class="check"><div class="row"><bdi>${shortId(x.id)}</bdi><strong dir="ltr">${money(x.receipt.totalM)}</strong></div>
+     <small>${x.receipt.localDate} · ${esc(x.receipt.lines.map(l=>l.brand).join(' · '))}</small></div>`).join('')}
+   ${fresh.length>50?tr('First 50 shown','معاينة أول 50'):''}</div>
+   <small>${tr('Only use files from a trusted phone. This saves a local copy in this browser.','افتح ملفات من هاتف موثوق فقط. تُحفظ النسخة محلياً في هذا المتصفح.')}</small>
+   <button id="commit" class="solid">${isBackup?tr('Restore missing records','استعادة السجلات الناقصة'):tr('Save & download reply','حفظ وتنزيل الرد')}</button>`)
+  $('commit').onclick=async()=>{
+   if(busy)return
+   busy=true;$('commit').disabled=true
+   let added=0
+   try{
+    await transaction(true,(store,letters,abort)=>{
+     for(const row of incoming){
+      const q=store.get(row.id)
+      q.onsuccess=()=>{
+       if(q.result&&q.result.hash!==row.hash){abort(conflict());return}
+       if(!q.result){store.add(row);added++}
+      }
+     }
+     if(reply)letters.put(reply,'last')
+    })
+    $('modal').close()
+    if(reply){last=reply;saveReply()}
+    await refresh()
+    notify(added+tr(' saved · ',' محفوظ · ')+(incoming.length-added)+tr(' duplicates skipped.',' مكرر تم تخطيه.')+(reply?tr(' Load the reply on the phone.',' افتح ملف الرد على الهاتف.'):''))
+   }catch(e){$('modal').close();error(e)}
+   finally{busy=false}
+  }
+ }catch(e){error(e)}finally{busy=false}
+}
+function lineText(l){
+ if(!l.split)return l.qty+' × '+l.unit
+ return l.split.counts.map((n,i)=>n?n+' × '+[tr('Box','علبة'),tr('Strip','شريط'),tr('Tablet','قرص')][i]:'').filter(Boolean).join(' + ')
+}
+function inspect(x){
+ const r=x.receipt
+ dialog(tr('Receipt ','إيصال ')+shortId(r.id),`
+ <div class="row"><small>${r.localDate} · ${paidBy(r.payment)}</small><bdi class="price" dir="ltr">${money(r.totalM)}</bdi></div>
+ <small dir="ltr">${r.id}</small>
+ <div>${r.lines.map(l=>`<article class="check">
+  <div class="row"><strong dir="auto">${esc(l.brand)}</strong><strong dir="ltr">${money(l.lineTotalM)}</strong></div>
+  <small dir="auto">${esc(l.detail)}</small>
+  <div class="row"><bdi>${esc(lineText(l))}</bdi><bdi dir="ltr">${l.split?money(l.split.boxM)+' / '+tr('box','علبة'):money(l.unitM)+' / '+esc(l.unit)}</bdi></div>
+  ${l.split?`<small>${l.split.strips?l.split.strips+tr(' strips / box',' شريط في العلبة'):''} ${l.split.tablets?' · '+l.split.tablets+(l.split.strips?tr(' tablets / strip',' قرص في الشريط'):tr(' tablets / box',' قرص في العلبة')):''}</small>`:''}
+  <small dir="auto">${esc([l.externalId,l.barcode].filter(Boolean).join(' · '))||tr('Check item manually · No product code','راجع الصنف يدوياً · لا يوجد رمز')}</small>
+ </article>`).join('')}</div>
+ ${r.cashM!==null?`<div class="row"><span>${tr('Received','المستلم')} <bdi>${money(r.cashM)}</bdi></span><span>${tr('Change','الباقي')} <bdi>${money(r.changeM)}</bdi></span></div>`:''}
+ <div class="note">${tr('Enter the sale in your till first. This checklist does not post a sale or change stock.','أدخل البيع في منظومة الصيدلية أولاً. قائمة المراجعة هذه لا تنفذ بيعاً ولا تغيّر المخزون.')}</div>
+ ${x.recordedAt?`<div>${tr('Recorded','تم الترحيل')} · ${esc(new Date(x.recordedAt).toLocaleString())}<br><bdi>${esc(x.reference)}</bdi></div>`:`<label>${tr('Till receipt number (optional)','رقم إيصال المنظومة (اختياري)')}<input id="tillRef" maxlength="120" autocomplete="off"></label>`}
+ <button class="solid" id="post">${x.recordedAt?tr('Return to pending','إعادة لقائمة الانتظار'):tr('Mark as entered in till','تأكيد الإدخال في المنظومة')}</button>`)
+ $('post').onclick=async()=>{
+  if(busy)return
+  if(x.recordedAt&&!confirm(tr('Reopen this receipt for review?','إعادة هذا الإيصال للمراجعة؟')))return
+  busy=true
+  const newRecord={...x,reference:x.recordedAt?'':$('tillRef').value.trim(),recordedAt:x.recordedAt?null:when()}
+  try{
+   await transaction(true,(store,letters,abort)=>{
+    const read=store.get(x.id)
+    read.onsuccess=()=>{
+     if(!read.result||x.hash!==read.result.hash||read.result.recordedAt!==x.recordedAt){abort(tr('Record changed in another window.','تغيّر السجل في نافذة أخرى.'));return}
+     store.put(newRecord)
+    }
+   })
+   $('modal').close();await refresh();notify('')
+  }catch(e){$('modal').close();error(e);await refresh()}finally{busy=false}
+ }
+}
+
+
+function exportCSV(){
+ const csv=v=>{
+  let s=String(v??'').replace(/[\0\r\n]/g,' ')
+  if(/^\s*[=+@-]/.test(s))s="'"+s
+  return '"'+s.replaceAll('"','""')+'"'
+ }
+ const dec=m=>(m/1000).toFixed(3)
+ const rows=[['receipt_id','line_id','local_date','created_at','payment','product_code','barcode','name','details','quantity','unit','unit_price_lyd','line_total_lyd','full_box_lyd','strips_per_box','tablets_per_strip','tablets_per_box','boxes','strips','tablets','desk_status','till_reference']]
+ for(const x of subset){
+  const r=x.receipt
+  for(const l of r.lines){
+   const s=l.split
+   rows.push([r.id,l.id,r.localDate,r.createdAt,r.payment,l.externalId,l.barcode,l.brand,l.detail,l.qty,l.unit,dec(l.unitM),dec(l.lineTotalM),s?dec(s.boxM):'',s?.strips||'',s?.strips&&s.tablets?s.tablets:'',s?.tablets?(s.strips||1)*s.tablets:'',...(s?s.counts:['','','']),x.recordedAt?'recorded':'pending',x.reference])
+  }
+ }
+ save('Pharmacy-desk-'+when().slice(0,10)+'.csv','\ufeff'+rows.map(r=>r.map(csv).join(',')).join('\r\n'),'text/csv')
+}
+function draw(){
+ const needle=$('query').value.trim().toLowerCase(),d=$('day').value,kind=$('filter').value
+ subset=ledger.filter(x=>{
+  const r=x.receipt
+  if(d&&r.localDate!==d||kind==='done'&&!x.recordedAt||kind==='pending'&&x.recordedAt)return false
+  return !needle||[r.id,x.reference,...r.lines.flatMap(l=>[l.brand,l.barcode,l.externalId])].join(' ').toLowerCase().includes(needle)
+ })
+ $('found').textContent=subset.length+tr(' receipts',' إيصال')
+ $('sum').textContent=money(valueOf(subset))
+ $('csv').disabled=!subset.length
+ $('list').innerHTML=subset.slice(0,limit).map((x,i)=>{
+  const r=x.receipt
+  return `<button class="receipt" data-index="${i}">
+   <span><bdi>${shortId(r.id)}</bdi><small>${r.localDate} · ${paidBy(r.payment)}</small></span>
+   <span><bdi>${esc(r.lines.map(l=>l.brand).slice(0,2).join(' · '))}</bdi>${r.lines.length>2?' +'+(r.lines.length-2):''}
+    <small>${esc(lineText(r.lines[0]))}</small></span>
+   <span class="pill ${x.recordedAt?'done':''}">${labelStatus(x)}</span>
+   <bdi class="amount" dir="ltr">${money(r.totalM)}</bdi></button>`
+ }).join('')||`<p class="note">${tr('No matches. Clear the filters to see all receipts.','لا توجد نتائج. أزل التصفية لعرض جميع الإيصالات.')}</p>`
+ $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>inspect(subset[+b.dataset.index]))
+ $('more').hidden=subset.length<=limit
+}
+function render(){
+ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr'
+ $('lang').textContent=ar?'English':'العربية'
+ $('subtitle').textContent=tr('Desktop · Offline','الكمبيوتر · دون إنترنت')
+ $('headline').textContent=tr('Receipt reconciliation','مطابقة الإيصالات')
+ $('description').textContent=tr('Match phone receipts with entries in your pharmacy till.','طابق إيصالات الهاتف مع ما أدخلته في منظومة الصيدلية.')
+ $('backup').textContent=tr('Save backup','حفظ نسخة');$('backup').disabled=!ledger.length
+ $('pick').textContent=tr('Open file','فتح ملف')
+ $('last').innerHTML=last?`<div class="row"><div><b>${tr('Last transfer','آخر نقل')} · <bdi>${shortId(last.batch)}</bdi></b><small>${last.count}${tr(' receipts received. Send this reply to the phone.',' إيصال مستلم. أرسل الرد للهاتف.')}</small></div><button id="saveReply">${tr('Download reply again','تنزيل الرد مجدداً')}</button></div>`:''
+ if(last)$('saveReply').onclick=saveReply
+ const waiting=ledger.filter(x=>!x.recordedAt)
+ $('metrics').innerHTML=[[tr('To enter','بانتظار الإدخال'),waiting.length],[tr('Pending value','قيمة المعلّق'),money(valueOf(waiting))],[tr('Recorded in till','مرحل للمنظومة'),ledger.length-waiting.length]].map(([k,v])=>`<div><small>${k}</small><strong><bdi dir="ltr">${v}</bdi></strong></div>`).join('')
+ $('empty').hidden=!!ledger.length
+ $('ledger').hidden=!ledger.length
+ $('empty').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 15v5h18v-5M12 3v12M6 9l6 6 6-6"/></svg>
+ <h2>${tr('Drop a phone transfer here','اسحب ملف النقل من الهاتف هنا')}</h2>
+ <p>${tr('On the phone, open Counter → Receipts → Save transfer. Copy that JSON file to this computer.','من الهاتف افتح نقطة البيع ← الإيصالات ← حفظ ملف النقل. انسخ ملف JSON إلى هذا الكمبيوتر.')}</p>
+ <button onclick="$('file').click()">${tr('Choose transfer or backup','اختر ملف نقل أو نسخة احتياطية')}</button>`
+ $('title').textContent=tr('Receipts','الإيصالات')
+ $('query').placeholder=tr('Receipt, code, product or till reference','إيصال أو رمز أو صنف أو رقم المنظومة')
+ $('day').setAttribute('aria-label',tr('Receipt date','تاريخ الإيصال'))
+ const filter=$('filter').value
+ $('filter').innerHTML=[['all',tr('All receipts','جميع الإيصالات')],['pending',tr('To enter','بانتظار الإدخال')],['done',tr('Recorded','مرحّل')]].map(([k,v])=>`<option value="${k}" ${filter===k?'selected':''}>${v}</option>`).join('')
+ $('reset').textContent=tr('Clear','مسح')
+ $('csv').textContent=tr('Export filtered CSV','تصدير النتائج CSV')
+ $('more').textContent=tr('Show more','عرض المزيد')
+ $('guide').innerHTML=`<summary>${tr('How to reconcile and keep a backup','المطابقة والنسخ الاحتياطي')}</summary>
+ <p>${tr('After import, return the Received JSON file to the phone using Load reply. A reply confirms delivery to this browser only. Reimporting the original transfer recreates its reply without duplicating receipts.','أعد ملف Received للهاتف عبر فتح الرد. يؤكد الرد الاستلام في المتصفح فقط. يمكن إعادة استيراد ملف النقل للحصول على الرد مرة أخرى دون تكرار الإيصالات.')}</p>
+ <p>${tr('Open each pending receipt, enter it in the till and mark it recorded here. CSV exports show one row per line. Use line totals for split boxes. Exporting does not enter a sale.','افتح كل إيصال معلّق وانقله للمنظومة ثم أكد الإدخال هنا. ملف CSV يعرض صفاً لكل بند. استخدم إجمالي البند للعلب المجزأة. التصدير لا يسجّل عملية البيع.')}</p>
+ <p>${tr('Use the same browser profile and file location. Clearing browser data can erase this ledger. Save backups and keep files private. Restore by opening a backup. Only missing receipts are added.','استخدم المتصفح نفسه ومكان الملف نفسه. قد يؤدي مسح بيانات المتصفح إلى فقد السجل. احفظ نسخاً احتياطية خاصة. افتح النسخة لاستعادة الإيصالات الناقصة فقط.')}</p>`
+ draw()
+}
+$('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('desk-lang',ar?'ar':'en')}catch{}notify('');render()}
+$('pick').onclick=()=>$('file').click()
+$('file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''}
+$('backup').onclick=()=>backup().catch(error)
+$('csv').onclick=exportCSV
+$('query').oninput=$('day').onchange=$('filter').onchange=()=>{limit=60;draw()}
+$('reset').onclick=()=>{$('query').value=$('day').value='';$('filter').value='all';limit=60;draw()}
+$('more').onclick=()=>{limit+=60;draw()}
+document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')})
+document.addEventListener('dragleave',()=>document.body.classList.remove('drag'))
+document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');if(!$('modal').open)readFile(e.dataTransfer.files[0])})
+window.addEventListener('focus',()=>{if(db&&!busy&&!$('modal').open)refresh().catch(error)})
+render()
+openLedger().then(async d=>{db=d;await refresh();document.body.dataset.ready='yes'}).catch(error)
+
+
+</script></body></html>
+

@@ -1,6 +1,6 @@
 {
-  "versionCode": 75,
-  "versionName": "7.5",
+  "versionCode": 80,
+  "versionName": "8.0",
   "publish": false,
-  "notes": "Adds private lot expiry reminders and comparable price changes with history. Includes guided catalog matching."
+  "notes": "Offline desktop reconciliation with receipt acknowledgments, expiry review, price changes and guided catalog import."
 }
